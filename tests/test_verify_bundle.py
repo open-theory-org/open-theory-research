@@ -131,6 +131,113 @@ class VerifyBundleTest(unittest.TestCase):
             self.assertFalse(f6["ok"])
             self.assertGreater(f6["metric_diffs_count"], 0)
 
+            # Helper to re-sign a tampered metrics.json to test semantic anti-self-deception checks
+            def _resign_metrics(payload: dict) -> dict:
+                (bdir / "metrics.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                mm = json.loads(orig_manifest)
+                mm["files_sha256"]["metrics.json"] = vb.sha256_file(bdir / "metrics.json")
+                bb = {k: v for k, v in mm.items() if k != "bundle_sha256"}
+                mm["bundle_sha256"] = vb.sha256_bytes(json.dumps(bb, indent=2, sort_keys=True).encode("utf-8"))
+                (bdir / "manifest.json").write_text(json.dumps(mm, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                return vb.check_bundle(bdir)
+
+            # Forgery 7: hardcoded tightness_ratio without (proved_rhs, empirical_lhs)
+            f7 = _resign_metrics({
+                "findings": [{
+                    "target_id": "t.hardcoded",
+                    "claim_kind": "quantitative_bound",
+                    "bound_satisfied": True,
+                    "tightness_ratio": 1.15,
+                }]
+            })
+            self.assertFalse(f7["ok"])
+            self.assertFalse(f7["checks"]["finding_honesty"])
+
+            # Forgery 8: lied tightness_ratio inconsistent with proved_rhs / empirical_lhs
+            f8 = _resign_metrics({
+                "findings": [{
+                    "target_id": "t.lied_ratio",
+                    "claim_kind": "quantitative_bound",
+                    "bound_satisfied": True,
+                    "empirical_lhs": 1.0,
+                    "proved_rhs": 50.0,
+                    "tightness_ratio": 1.2,
+                }]
+            })
+            self.assertFalse(f8["ok"])
+            self.assertFalse(f8["checks"]["finding_honesty"])
+
+            # Forgery 9: lied bound_satisfied=true when empirical_lhs > proved_rhs
+            f9 = _resign_metrics({
+                "findings": [{
+                    "target_id": "t.lied_bound",
+                    "claim_kind": "quantitative_bound",
+                    "bound_satisfied": True,
+                    "empirical_lhs": 10.0,
+                    "proved_rhs": 5.0,
+                    "tightness_ratio": 0.5,
+                }]
+            })
+            self.assertFalse(f9["ok"])
+            self.assertFalse(f9["checks"]["finding_honesty"])
+
+            # Forgery 10a: qualitative_separation smuggling a numeric tightness_ratio
+            f10a = _resign_metrics({
+                "findings": [{
+                    "target_id": "t.qual_ratio",
+                    "claim_kind": "qualitative_separation",
+                    "bound_satisfied": True,
+                    "task_learned": True,
+                    "tightness_ratio": 1.25,
+                }]
+            })
+            self.assertFalse(f10a["ok"])
+            self.assertFalse(f10a["checks"]["finding_honesty"])
+
+            # Forgery 10b: unlearned model (task_learned=false) claiming bound_satisfied=true
+            f10b = _resign_metrics({
+                "findings": [{
+                    "target_id": "t.unlearned_chance",
+                    "claim_kind": "qualitative_separation",
+                    "bound_satisfied": True,
+                    "task_learned": False,
+                    "tightness_ratio": None,
+                }]
+            })
+            self.assertFalse(f10b["ok"])
+            self.assertFalse(f10b["checks"]["finding_honesty"])
+
+            # Clean honest bundle with both quantitative_bound & qualitative_separation passes!
+            clean_ok = _resign_metrics({
+                "findings": [
+                    {
+                        "target_id": "t.honest_quant",
+                        "claim_kind": "quantitative_bound",
+                        "bound_satisfied": True,
+                        "task_learned": True,
+                        "empirical_lhs": 2.0,
+                        "proved_rhs": 2.4,
+                        "tightness_ratio": 1.2,
+                    },
+                    {
+                        "target_id": "t.honest_qual",
+                        "claim_kind": "qualitative_separation",
+                        "bound_satisfied": True,
+                        "task_learned": True,
+                        "tightness_ratio": None,
+                    },
+                    {
+                        "target_id": "t.honest_unlearned",
+                        "claim_kind": "qualitative_separation",
+                        "bound_satisfied": False,
+                        "task_learned": False,
+                        "tightness_ratio": None,
+                    },
+                ]
+            })
+            self.assertTrue(clean_ok["ok"], f"Honest findings rejected: {clean_ok}")
+            self.assertTrue(clean_ok["checks"]["finding_honesty"])
+
 
 if __name__ == "__main__":
     unittest.main()

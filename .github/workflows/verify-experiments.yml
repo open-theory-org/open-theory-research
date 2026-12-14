@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run bundle verifier unit tests (6 forgery checks)
+      - name: Run bundle verifier unit tests (10 forgery & anti-self-deception checks)
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Audit SHA-256 integrity, zero-pickle, seed commitment & assurance honesty on all bundles

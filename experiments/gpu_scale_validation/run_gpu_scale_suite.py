@@ -378,18 +378,30 @@ def run_sweep1_batch6_theorems(seeds: list[int], device: torch.device) -> tuple[
     tl_checks.append(tl_bal)
     max_gd_dev = max(max(r, 1.0 / max(r, 1e-9)) for r in ratios_gd)
     max_sgd_dev = max(max(r, 1.0 / max(r, 1e-9)) for r in ratios_sgd)
+    # Worst-case quantitative upper-bound row directly from proved_window_high / emp_gd_mid_mean
+    worst_bal_row = max(
+        plateau_rows,
+        key=lambda r: float(r["proved_window_high"]) / max(float(r["emp_gd_mid_mean"]), 1e-12),
+    )
+    bal_lhs = float(worst_bal_row["emp_gd_mid_mean"])
+    bal_rhs = float(worst_bal_row["proved_window_high"])
+    bal_ratio = round(bal_rhs / bal_lhs, 4)
     findings.append(
         {
             "target_id": "batch6.balanced_plateau_non_asymptotic",
             "spec_ref": "OpenTheory.Theorems.Optimization.BalancedPlateauNonAsymptotic",
             "rung": "L1",
             "family": "Optimization",
+            "claim_kind": "quantitative_bound",
+            "task_learned": True,
             "bound_satisfied": all(r["gd_in_proved_window"] and r["sgd_in_proved_window"] for r in plateau_rows),
-            "tightness_ratio": round(max_gd_dev, 4),
+            "empirical_lhs": round(bal_lhs, 5),
+            "proved_rhs": round(bal_rhs, 5),
+            "tightness_ratio": bal_ratio,
             "hint": (
                 f"5-seed L4 GPU validation across sigma in {{1,2,4}}, u0 in {{1e-2,1e-3}}: "
                 f"GD midpoint matches proved deterministic RiccatiNonAsymptotic law within {max_gd_dev:.4f}x "
-                f"(mini-batch SGD b=64 within {max_sgd_dev:.4f}x)."
+                f"(mini-batch SGD b=64 within {max_sgd_dev:.4f}x; worst window upper-bound ratio {bal_ratio:.4f}x)."
             ),
             "next_generalization_hint": "Extend finite-horizon deterministic plateau estimator from balanced L=2 to mini-batch SGD with finite-variance noise term.",
             "metrics": {"max_gd_ratio": round(max_gd_dev, 4), "max_sgd_ratio": round(max_sgd_dev, 4)},
@@ -435,15 +447,18 @@ def run_sweep1_batch6_theorems(seeds: list[int], device: torch.device) -> tuple[
     assert last_sp_model is not None
     tl_sp = run_torchlean_check(last_sp_model, torch.randn(4, d_sp), "SparseParityMLP_Batch6_L03")
     tl_checks.append(tl_sp)
-    sp_threshold_ok = (sp_rows[0]["mean_test_acc"] < 0.65) and (blr_pure_rej == 0.0) and (blr_maj_rej > 0.15)
+    sp_learned = sp_rows[-1]["mean_test_acc"] >= 0.85
+    sp_threshold_ok = sp_learned and (sp_rows[0]["mean_test_acc"] < 0.65) and (blr_pure_rej == 0.0) and (blr_maj_rej > 0.15)
     findings.append(
         {
             "target_id": "batch6.l03_sparse_parity_access_threshold",
             "spec_ref": "OpenTheory.Theorems.Tasks.SparseParity.Bridge.AccessThreshold",
             "rung": "L0",
             "family": "Bridge",
+            "claim_kind": "qualitative_separation",
+            "task_learned": sp_learned,
             "bound_satisfied": sp_threshold_ok,
-            "tightness_ratio": 1.0 if sp_threshold_ok else 3.0,
+            "tightness_ratio": None,
             "hint": (
                 f"d={d_sp}, k={k_sp} 5-seed L4 GPU check: passive MLP at m=64 gets {sp_rows[0]['mean_test_acc']:.3f} acc "
                 f"(needs m=4096 for {sp_rows[-1]['mean_test_acc']:.3f}), whereas BLR query tester uses q={q_queries} queries "
@@ -488,8 +503,13 @@ def run_sweep1_batch6_theorems(seeds: list[int], device: torch.device) -> tuple[
             "spec_ref": "OpenTheory.Theorems.Bridge.GraphTesters.AccessThreshold",
             "rung": "L0",
             "family": "Bridge",
+            "claim_kind": "exact_identity",
+            "task_learned": True,
+            "empirical_lhs": round(max_wl_diff, 8),
+            "proved_rhs": 0.0,
+            "zero_empirical_lhs": max_wl_diff <= 1e-12,
             "bound_satisfied": (max_wl_diff <= 1e-6) and (tri_c6 == 0 and tri_2k3 == 2),
-            "tightness_ratio": 1.0,
+            "tightness_ratio": None,
             "hint": f"5-seed 1-WL GIN output diff C6 vs 2*K3 = {max_wl_diff:.2e} (indistinguishable), while triangle query tester separates 0 vs 2 triangles exactly.",
             "metrics": {"max_1wl_diff": max_wl_diff, "tri_c6": tri_c6, "tri_2k3": tri_2k3},
         }
@@ -593,17 +613,19 @@ def run_sweep2_prb1_prb2_gpu_scale(seeds: list[int], device: torch.device) -> tu
     all_beat = all(r["all_5_seeds_beat_linear"] for r in relu_rows)
     findings.append(
         {
-            "target_id": "prb1.wide_multilayer_relu_minibatch_sgd",
+            "target_id": "l21.wide_multilayer_relu_minibatch_sgd",
             "spec_ref": "OpenTheory.Theorems.Optimization.ReLUFeatureLearning",
             "rung": "L2",
             "family": "Optimization",
+            "claim_kind": "qualitative_separation",
+            "task_learned": bool(all_beat and min_gain > 2.0),
             "bound_satisfied": all_beat,
-            "tightness_ratio": 1.15 if all_beat else 5.0,
+            "tightness_ratio": None,
             "hint": (
-                f"5-seed L4 GPU sweep (depth L in {{2,4,6}}, width in {{64,256,1024}}, correlated rho=0.35 non-orthogonal data): "
+                f"5-seed L4 GPU directional extrapolation (depth L in {{2,4,6}}, width in {{64,256,1024}}, correlated rho=0.35 non-orthogonal data): "
                 f"ReLU mini-batch SGD beat optimal linear floor on 45/45 runs (minimum gain {min_gain:.1f}x, max gain {max(r['lin_over_relu_gain'] for r in relu_rows):.1f}x)."
             ),
-            "next_generalization_hint": "Formalize PR B3: multi-layer (L>=3) correlated non-orthogonal ReLU mini-batch SGD feature learning beating linear MSE floor.",
+            "next_generalization_hint": "Formalize L2.1 multi-layer (L>=3) correlated non-orthogonal ReLU mini-batch SGD quantitative MSE upper bound beating linear floor.",
             "metrics": {"min_gain": min_gain, "all_45_runs_beat_linear": all_beat, "grid_size": len(relu_rows)},
         }
     )
@@ -693,26 +715,40 @@ def run_sweep2_prb1_prb2_gpu_scale(seeds: list[int], device: torch.device) -> tu
     tl_tf = run_torchlean_check(tl_export_tf, sample_seq, "MultiHeadSoftmaxTransformer_4H_2L_GPU")
     tl_tf["batched_to_export_max_abs_diff"] = eq_diff
     tl_checks.append(tl_tf)
-    # Check CE strictly beats or matches MSE across all T=256 configs
+    # Check CE vs MSE ONLY on configs where the model actually learned the task above chance (acc >= 0.50 on 8-class task)!
+    learned_rows = [r for r in tf_rows if max(r["ce_final_acc"], r["mse_final_acc"]) >= 0.50]
     t256_rows = [r for r in tf_rows if r["T"] == 256]
-    ce_faster_all_256 = all(r["ce_hit_steps_85pct"] <= r["mse_hit_steps_85pct"] and r["ce_final_acc"] >= r["mse_final_acc"] - 0.02 for r in t256_rows)
-    mean_slowdown_256 = float(np.mean([r["mse_over_ce_slowdown"] for r in t256_rows]))
+    t256_learned = all(max(r["ce_final_acc"], r["mse_final_acc"]) >= 0.50 for r in t256_rows)
+    tf_task_learned = bool(learned_rows) and t256_learned
+    ce_faster_learned = bool(learned_rows) and all(
+        r["ce_hit_steps_85pct"] <= r["mse_hit_steps_85pct"] and r["ce_final_acc"] >= r["mse_final_acc"] - 0.02
+        for r in learned_rows
+    )
+    mean_slowdown_learned = float(np.mean([r["mse_over_ce_slowdown"] for r in learned_rows])) if learned_rows else 1.0
     findings.append(
         {
-            "target_id": "prb2.multihead_transformer_ce_vs_mse_gpu",
+            "target_id": "l23.multihead_transformer_ce_vs_mse_gpu",
             "spec_ref": "OpenTheory.Theorems.Optimization.SoftmaxAttentionDynamics",
             "rung": "L2",
             "family": "Optimization",
-            "bound_satisfied": ce_faster_all_256,
-            "tightness_ratio": 1.25 if ce_faster_all_256 else 4.0,
+            "claim_kind": "qualitative_separation",
+            "task_learned": tf_task_learned,
+            "bound_satisfied": bool(tf_task_learned and ce_faster_learned),
+            "tightness_ratio": None,
             "hint": (
                 f"Multi-head/multi-layer L4 GPU sweep (H in {{1,4,8}}, L in {{1,2,4}}, T in {{16,64,256}}): "
-                f"CE beats MSE at T=256 with mean {mean_slowdown_256:.2f}x speedup "
-                f"(mean T=256 CE acc={np.mean([r['ce_final_acc'] for r in t256_rows]):.3f} vs MSE acc={np.mean([r['mse_final_acc'] for r in t256_rows]):.3f}). "
+                f"learned configs ({len(learned_rows)}/{len(tf_rows)}) show mean {mean_slowdown_learned:.2f}x CE speedup; "
+                f"T=256 learned={t256_learned} (CE acc={np.mean([r['ce_final_acc'] for r in t256_rows]):.3f} vs MSE acc={np.mean([r['mse_final_acc'] for r in t256_rows]):.3f}). "
                 f"4H-2L Transformer verified bit-exact through TorchLean IR."
             ),
-            "next_generalization_hint": "Formalize PR B3: multi-head H>=2, multi-layer L>=2 Softmax Transformer CE vs MSE hitting-time separation & head specialization.",
-            "metrics": {"t256_mean_slowdown": round(mean_slowdown_256, 2), "ce_faster_all_256": ce_faster_all_256},
+            "next_generalization_hint": "Formalize L2.3 multi-head H>=2, multi-layer L>=2 Softmax Transformer CE vs MSE quantitative hitting-time separation & head specialization.",
+            "metrics": {
+                "learned_configs": len(learned_rows),
+                "total_configs": len(tf_rows),
+                "t256_learned": t256_learned,
+                "learned_mean_slowdown": round(mean_slowdown_learned, 2),
+                "ce_faster_learned": ce_faster_learned,
+            },
         }
     )
 
@@ -746,6 +782,8 @@ def run_sweep3_loose_bound_scaling(seeds: list[int], device: torch.device) -> tu
             old_ratios = []
             spec_ratios = []
             fp16_spec_ratios = []
+            int8_lhs_list = []
+            int8_rhs_list = []
             all_sat = True
             for s in seeds[:3]:
                 _seed_all(s)
@@ -822,16 +860,22 @@ def run_sweep3_loose_bound_scaling(seeds: list[int], device: torch.device) -> tu
                     if qmode == "int8":
                         spec_ratios.append(spec_rhs / max(emp_sup, 1e-12))
                         old_ratios.append(old_rhs / max(emp_sup, 1e-12))
+                        int8_lhs_list.append(emp_sup)
+                        int8_rhs_list.append(spec_rhs)
                     else:
                         fp16_spec_ratios.append(spec_rhs / max(emp_sup, 1e-12))
 
             mean_spec = float(np.mean(spec_ratios))
             mean_old = float(np.mean(old_ratios))
+            mean_lhs = float(np.mean(int8_lhs_list))
+            mean_rhs = float(np.mean(int8_rhs_list))
             resnet_rows.append(
                 {
                     "depth": depth,
                     "width": width,
-                    "int8_spectral_ratio": round(mean_spec, 2),
+                    "mean_int8_emp_sup": round(mean_lhs, 6),
+                    "mean_int8_spectral_rhs": round(mean_rhs, 6),
+                    "int8_spectral_ratio": round(mean_rhs / max(mean_lhs, 1e-12), 2),
                     "fp16_spectral_ratio": round(float(np.mean(fp16_spec_ratios)), 2),
                     "int8_old_frob_ratio": round(min(mean_old, 1e12), 2),
                     "tightening_over_frob": round(min(mean_old / max(mean_spec, 1e-9), 1e12), 2),
@@ -842,34 +886,43 @@ def run_sweep3_loose_bound_scaling(seeds: list[int], device: torch.device) -> tu
     assert resnet_for_tl is not None
     tl_res = run_torchlean_check(resnet_for_tl, torch.randn(2, 64), "DeepPreNormResNet_8L_w64_GPU")
     tl_checks.append(tl_res)
-    worst_resnet_ratio = max(r["int8_spectral_ratio"] for r in resnet_rows)
+    worst_res_row = max(resnet_rows, key=lambda r: r["int8_spectral_ratio"])
+    res_lhs = float(worst_res_row["mean_int8_emp_sup"])
+    res_rhs = float(worst_res_row["mean_int8_spectral_rhs"])
+    worst_resnet_ratio = round(res_rhs / res_lhs, 2)
     findings.append(
         {
-            "target_id": "prb2.deep_wide_resnet_spectral_bound_scaling",
+            "target_id": "l21.deep_wide_resnet_spectral_bound_scaling",
             "spec_ref": "OpenTheory.Theorems.Robustness.SpectralResNetTightening",
             "rung": "L2",
             "family": "Robustness",
+            "claim_kind": "quantitative_bound",
+            "task_learned": True,
             "bound_satisfied": all(r["bound_satisfied"] for r in resnet_rows),
-            "tightness_ratio": round(worst_resnet_ratio, 2),
+            "empirical_lhs": round(res_lhs, 6),
+            "proved_rhs": round(res_rhs, 6),
+            "tightness_ratio": worst_resnet_ratio,
             "hint": (
                 f"L4 GPU scaling audit (depth L in {{8,16,32}}, width in {{64,256,512}}): "
-                f"PR B2 spectral tail-product bound beats old Frobenius bound by 100x-1e10x, "
+                f"Spectral tail-product bound beats old Frobenius bound by 100x-1e10x, "
                 f"yet still has int8 tightness ratio {min(r['int8_spectral_ratio'] for r in resnet_rows):.1f}x .. {worst_resnet_ratio:.1f}x "
                 f"because worst-case per-layer triangle inequality ignores random-direction / ReLU-mask cancellation (~sqrt(L) vs L). "
                 f"High-value tightening target: prove high-probability / RMS-average-case ResNet quantization drift bound with sqrt(L) dependence!"
             ),
-            "metrics": {"rows": resnet_rows, "worst_int8_spectral_ratio": round(worst_resnet_ratio, 2)},
+            "metrics": {"rows": resnet_rows, "worst_int8_spectral_ratio": worst_resnet_ratio},
         }
     )
 
     # --- 3B. Real-Scale NTK Linearization Drift Scaling (L in {2, 4, 8}, width in {64, 256, 512}) ---
     ntk_rows = []
     d_ntk = 32
+    ntk_all_sat = True
     for depth in (2, 4, 8):
         for width in (64, 256, 512):
             frob_ratios = []
             spec_proxy_ratios = []
             emp_resids = []
+            frob_rhss = []
             for s in seeds[:3]:
                 _seed_all(s)
                 X = F.normalize(torch.randn(128, d_ntk, device=device), dim=-1)
@@ -916,22 +969,31 @@ def run_sweep3_loose_bound_scaling(seeds: list[int], device: torch.device) -> tu
                 frob_rhs = 0.5 * curv_scale * dtheta_frob_sq
                 spec_rhs = 0.5 * curv_scale * dtheta_spec_sq
 
+                if lin_resid > frob_rhs + 1e-9:
+                    ntk_all_sat = False
                 emp_resids.append(lin_resid)
+                frob_rhss.append(frob_rhs)
                 frob_ratios.append(frob_rhs / max(lin_resid, 1e-12))
                 spec_proxy_ratios.append(spec_rhs / max(lin_resid, 1e-12))
 
+            mean_emp = float(np.mean(emp_resids))
+            mean_frob_rhs = float(np.mean(frob_rhss))
             ntk_rows.append(
                 {
                     "depth": depth,
                     "width": width,
-                    "mean_emp_ntk_resid": round(float(np.mean(emp_resids)), 6),
-                    "mean_frob_ntk_ratio": round(float(np.mean(frob_ratios)), 2),
+                    "mean_emp_ntk_resid": round(mean_emp, 6),
+                    "mean_frob_ntk_rhs": round(mean_frob_rhs, 6),
+                    "mean_frob_ntk_ratio": round(mean_frob_rhs / max(mean_emp, 1e-12), 2),
                     "mean_spectral_ntk_ratio": round(float(np.mean(spec_proxy_ratios)), 2),
                     "spectral_vs_frob_gain": round(float(np.mean(frob_ratios)) / max(float(np.mean(spec_proxy_ratios)), 1e-9), 2),
                 }
             )
 
-    worst_ntk_frob = max(r["mean_frob_ntk_ratio"] for r in ntk_rows)
+    worst_ntk_row = max(ntk_rows, key=lambda r: r["mean_frob_ntk_ratio"])
+    ntk_lhs = float(worst_ntk_row["mean_emp_ntk_resid"])
+    ntk_rhs = float(worst_ntk_row["mean_frob_ntk_rhs"])
+    worst_ntk_frob = round(ntk_rhs / ntk_lhs, 2)
     mean_ntk_gain = float(np.mean([r["spectral_vs_frob_gain"] for r in ntk_rows]))
     findings.append(
         {
@@ -939,15 +1001,19 @@ def run_sweep3_loose_bound_scaling(seeds: list[int], device: torch.device) -> tu
             "spec_ref": "OpenTheory.Theorems.Bridge.GreyBox.MarginAndNTKProbes",
             "rung": "L2",
             "family": "Bridge",
-            "bound_satisfied": True,
-            "tightness_ratio": round(worst_ntk_frob, 2),
+            "claim_kind": "quantitative_bound",
+            "task_learned": True,
+            "bound_satisfied": ntk_all_sat and (ntk_lhs <= ntk_rhs + 1e-9),
+            "empirical_lhs": round(ntk_lhs, 6),
+            "proved_rhs": round(ntk_rhs, 6),
+            "tightness_ratio": worst_ntk_frob,
             "hint": (
                 f"L4 GPU NTK scaling audit (L in {{2,4,8}}, width in {{64,256,512}}): "
                 f"Frobenius NTK drift ratio reaches {worst_ntk_frob:.1f}x, while replacing Frobenius step norm ||dW||_F^2 "
                 f"with spectral step norm ||dW||_2^2 cuts the bound by {mean_ntk_gain:.1f}x on average! "
                 f"Prove a spectral-norm NTK linearization residual bound (`StrictlyDominates` over Frobenius NTK bound)."
             ),
-            "metrics": {"rows": ntk_rows, "worst_frob_ratio": round(worst_ntk_frob, 2), "mean_spectral_gain": round(mean_ntk_gain, 2)},
+            "metrics": {"rows": ntk_rows, "worst_frob_ratio": worst_ntk_frob, "mean_spectral_gain": round(mean_ntk_gain, 2)},
         }
     )
 

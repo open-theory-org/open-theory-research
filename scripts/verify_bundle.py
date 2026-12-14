@@ -37,6 +37,121 @@ from typing import Any
 DISALLOWED_PICKLE_EXTS = {".pt", ".pth", ".pkl", ".pickle", ".ckpt"}
 SCHEMA_VERSION = "opentheory.experiment_bundle.v1"
 DEFAULT_TORCHLEAN_COMMIT = "1c08e752b722e3fd331bb487253ec5880ca0703c"
+VALID_CLAIM_KINDS = {"quantitative_bound", "qualitative_separation", "exact_identity"}
+
+
+def _is_finite_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+
+
+def check_findings_honesty(mdata: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Anti-self-deception audit on `metrics.json`.
+
+    Bans hardcoded `tightness_ratio` values without explicit `(proved_rhs, empirical_lhs)`,
+    verifies `tightness_ratio == proved_rhs / empirical_lhs`, verifies `bound_satisfied`
+    agrees with the numeric inequality, bans numeric ratios on `qualitative_separation`
+    findings, and bans unlearned models (`task_learned == False`) from claiming victory.
+    """
+    errors: list[str] = []
+
+    def _audit_entry(label: str, obj: dict[str, Any]) -> None:
+        ck = obj.get("claim_kind")
+        if ck is not None and ck not in VALID_CLAIM_KINDS:
+            errors.append(f"{label}: invalid claim_kind={ck!r} (expected one of {sorted(VALID_CLAIM_KINDS)})")
+
+        lhs = float(obj["empirical_lhs"]) if _is_finite_number(obj.get("empirical_lhs")) else None
+        rhs = float(obj["proved_rhs"]) if _is_finite_number(obj.get("proved_rhs")) else None
+        ratio = float(obj["tightness_ratio"]) if _is_finite_number(obj.get("tightness_ratio")) else None
+        zero_lhs = bool(obj.get("zero_empirical_lhs")) or (lhs is not None and abs(lhs) <= 1e-12)
+        bound_sat = obj.get("bound_satisfied")
+        task_learned = obj.get("task_learned")
+
+        if task_learned is False:
+            if bound_sat is True:
+                errors.append(f"{label}: claims bound_satisfied=true while task_learned=false (unlearned model)")
+            if ratio is not None:
+                errors.append(f"{label}: emits numeric tightness_ratio={ratio} while task_learned=false")
+
+        if ck == "qualitative_separation" and ratio is not None:
+            errors.append(f"{label}: qualitative_separation must have tightness_ratio=null (got {ratio})")
+
+        if ratio is not None:
+            if zero_lhs:
+                errors.append(f"{label}: numeric tightness_ratio={ratio} forbidden when empirical_lhs == 0")
+            elif lhs is None or rhs is None:
+                errors.append(
+                    f"{label}: hardcoded tightness_ratio={ratio} without numeric proved_rhs and empirical_lhs"
+                )
+            elif lhs <= 0.0:
+                errors.append(f"{label}: empirical_lhs={lhs} must be > 0 when tightness_ratio is numeric")
+            else:
+                expected = rhs / lhs
+                if abs(ratio - expected) > max(1e-2, 2e-2 * abs(expected)):
+                    errors.append(
+                        f"{label}: tightness_ratio={ratio} disagrees with proved_rhs/empirical_lhs={expected:.4f}"
+                    )
+
+        if lhs is not None and rhs is not None and bound_sat is True:
+            tol = max(1e-6, 1e-6 * max(1.0, abs(rhs)))
+            if ck == "exact_identity":
+                id_tol = max(1e-5, 1e-4 * max(1.0, abs(rhs)))
+                if abs(lhs - rhs) > id_tol:
+                    errors.append(
+                        f"{label}: exact_identity claims bound_satisfied=true but |lhs-rhs|={abs(lhs - rhs):.3e} > {id_tol:.3e}"
+                    )
+            else:
+                direction = str(obj.get("bound_direction") or "upper")
+                if direction == "lower":
+                    if lhs < rhs - tol:
+                        errors.append(f"{label}: lower bound claims bound_satisfied=true but lhs={lhs} < rhs={rhs}")
+                else:
+                    if lhs > rhs + tol:
+                        errors.append(f"{label}: upper bound claims bound_satisfied=true but lhs={lhs} > rhs={rhs}")
+
+    findings = mdata.get("findings")
+    if isinstance(findings, list):
+        for i, f in enumerate(findings):
+            if isinstance(f, dict):
+                tid = f.get("target_id") or f"findings[{i}]"
+                _audit_entry(f"finding:{tid}", f)
+
+    if any(k in mdata for k in ("tightness_ratio", "claim_kind", "proved_rhs", "empirical_lhs", "task_learned")):
+        _audit_entry("metrics", mdata)
+
+    # Also cross-check explicit (rhs, lhs, ratio) triples inside `suites[]` (e.g. flagship suite format)
+    suite_triples = (
+        ("proved_archcut_rhs", "emp_out_defect", "archcut_tightness_ratio"),
+        ("proved_ntk_drift_rhs", "emp_ntk_lin_residual", "ntk_tightness_ratio"),
+        ("proved_subspace_msq_rhs", "emp_subspace_msq_residual", "subspace_tightness_ratio"),
+        ("poincare_rhs", "poincare_lhs", "poincare_tightness_ratio"),
+        ("dobrushin_t5_proved_rhs", "dobrushin_t5_emp_tv", "dobrushin_tightness_ratio"),
+        ("proved_exp_on_ball_rhs", "emp_max_ball_drift", "tightness_ratio"),
+        ("deepresnet8_new_spectral_rhs", "deepresnet8_emp_sup_drift", "deepresnet8_new_spectral_ratio"),
+    )
+    suites = mdata.get("suites")
+    if isinstance(suites, list):
+        for s in suites:
+            if not isinstance(s, dict):
+                continue
+            sname = str(s.get("suite") or "suite")
+            objs = [s] + [r for r in s.get("rows", []) if isinstance(r, dict)]
+            for idx, obj in enumerate(objs):
+                for rhs_k, lhs_k, ratio_k in suite_triples:
+                    if ratio_k in obj and _is_finite_number(obj.get(ratio_k)):
+                        if not (_is_finite_number(obj.get(rhs_k)) and _is_finite_number(obj.get(lhs_k))):
+                            errors.append(f"{sname}[{idx}]: {ratio_k} present without numeric ({rhs_k}, {lhs_k})")
+                        else:
+                            lhs_v = float(obj[lhs_k])
+                            rhs_v = float(obj[rhs_k])
+                            if lhs_v > 1e-12:
+                                exp_r = rhs_v / lhs_v
+                                got_r = float(obj[ratio_k])
+                                if abs(got_r - exp_r) > max(1e-2, 2e-2 * abs(exp_r)):
+                                    errors.append(
+                                        f"{sname}[{idx}]: {ratio_k}={got_r} disagrees with {rhs_k}/{lhs_k}={exp_r:.4f}"
+                                    )
+
+    return len(errors) == 0, errors
 
 
 def sha256_file(path: Path) -> str:
@@ -241,18 +356,26 @@ def check_bundle(bundle_dir: Path) -> dict[str, Any]:
         errors.append(f"invalid assurance_level: {level!r}")
     checks["assurance_honesty"] = honest
 
-    # 6. Non-degeneracy check on metrics.json
+    # 6. Non-degeneracy & anti-self-deception finding honesty check on metrics.json
     metrics_path = bdir / "metrics.json"
     metrics_ok = metrics_path.is_file()
+    mdata: dict[str, Any] = {}
     if metrics_ok:
         try:
-            mdata = json.loads(metrics_path.read_text(encoding="utf-8"))
-            metrics_ok = isinstance(mdata, dict) and len(mdata) > 0
+            parsed = json.loads(metrics_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict) and len(parsed) > 0:
+                mdata = parsed
+            else:
+                metrics_ok = False
         except json.JSONDecodeError:
             metrics_ok = False
     checks["metrics_present"] = metrics_ok
     if not metrics_ok:
         errors.append("metrics.json missing or empty/invalid JSON object")
+    else:
+        honest_findings, finding_errs = check_findings_honesty(mdata)
+        checks["finding_honesty"] = honest_findings
+        errors.extend(finding_errs)
 
     return {
         "ok": len(errors) == 0,
