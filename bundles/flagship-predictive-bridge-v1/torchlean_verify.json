@@ -8,7 +8,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 1.7763568394002505e-15,
+      "float64_max_abs_diff": 2.6645352591003757e-15,
       "model": "CompositionalRingMLP_1stage",
       "structure_ok": true,
       "types_ok": true
@@ -18,7 +18,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 2.220446049250313e-15,
+      "float64_max_abs_diff": 3.552713678800501e-15,
       "model": "CompositionalRingMLP_2stage",
       "structure_ok": true,
       "types_ok": true
@@ -28,7 +28,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 4.884981308350689e-15,
+      "float64_max_abs_diff": 7.105427357601002e-15,
       "model": "CompositionalRingMLP_3stage",
       "structure_ok": true,
       "types_ok": true

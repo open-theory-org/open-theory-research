@@ -139,7 +139,7 @@ def make_chained_mod_dataset(p: int, n_stages: int, seed: int = 0) -> tuple[torc
     else:
         grid = rng.integers(0, p, size=(1500, n_inputs))
     labels = np.sum(grid, axis=1) % p
-    X = np.zeros((len(grid), n_inputs * p), dtype=np.float32)
+    X = np.zeros((len(grid), n_inputs * p), dtype=np.float64)
     for k in range(n_inputs):
         X[np.arange(len(grid)), k * p + grid[:, k]] = 1.0
     return torch.from_numpy(X), torch.from_numpy(labels.astype(np.int64))
@@ -159,7 +159,7 @@ def run_suite1_compositional_and_archcut() -> dict[str, Any]:
         X_tr, y_tr = X[perm[:n_tr]], y[perm[:n_tr]]
         X_te, y_te = X[perm[n_tr:]], y[perm[n_tr:]]
 
-        model = CompositionalRingMLP(X.shape[1], width=48, p=p)
+        model = CompositionalRingMLP(X.shape[1], width=48, p=p).double()
         opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=0.1)
         for _ in range(450):
             opt.zero_grad()
@@ -264,7 +264,7 @@ def run_suite2_real_text_ntk_and_cascade() -> dict[str, Any]:
 
     xs, ys = [], []
     for i in range(len(text) - ctx):
-        vec = np.zeros(ctx * vocab, dtype=np.float32)
+        vec = np.zeros(ctx * vocab, dtype=np.float64)
         for j in range(ctx):
             vec[j * vocab + stoi[text[i + j]]] = 1.0
         xs.append(vec)
@@ -274,7 +274,7 @@ def run_suite2_real_text_ntk_and_cascade() -> dict[str, Any]:
     X_tr, y_tr = X[:220], y[:220]
     X_te, y_te = X[220:], y[220:]
 
-    model = RealTextNextCharNet(vocab=vocab, ctx=ctx, width=48)
+    model = RealTextNextCharNet(vocab=vocab, ctx=ctx, width=48).double()
     opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-2)
     for _ in range(250):
         opt.zero_grad()
