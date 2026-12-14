@@ -97,8 +97,8 @@
       "dyadic_bitwise_compare_ok": true,
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
-      "float64_compare_status": "failed",
-      "float64_max_abs_diff": 5.551115123125783e-17,
+      "float64_compare_status": "compared",
+      "float64_max_abs_diff": 0.0,
       "model": "CausalMLP_IPW_PR3A",
       "structure_ok": true,
       "types_ok": true

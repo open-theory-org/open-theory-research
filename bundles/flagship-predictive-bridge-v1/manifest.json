@@ -1,15 +1,15 @@
 {
   "assurance_level": "specified",
-  "bundle_sha256": "fb084494700d92f441ea7d67144f555bfd8b024a15a06f83969a5fef61da2982",
+  "bundle_sha256": "804b1d59998ac0d358ee5a90df80cb37e9e347faf4d90a18d38d06bb2a3ea58a",
   "counterexample_found": false,
-  "created_at": "2026-12-14T15:58:09Z",
+  "created_at": "2026-12-14T16:43:28Z",
   "exp_id": "flagship-predictive-bridge-v1",
   "files_sha256": {
     "experiment_script.py": "91954987bcfead63e426c1ac04a3466f9f096c4a265d38bdc16ec781919a1cc6",
-    "metrics.json": "487b8a9c8041e25f069e5a803f46e267361170a9ada8967f5e9012f48de3bb27",
+    "metrics.json": "4a277d3fac67d29d2f351714214d8f1446ea0f66bc17ff529f2296f24ba51999",
     "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stdout.log": "5c31db57f5503b969190a5a6cab2c6158392b9d5f1a9eb57448591e6f2910d20",
-    "torchlean_verify.json": "5ac2eeb10f46d49e99752203887be9023e4f6476d99d843611cdaa850dd36c92"
+    "torchlean_verify.json": "f9eb03a227b368f4b3b15ddaf8210e8f9013903f4be9e170ec471195286af804"
   },
   "provenance": {
     "derived_seeds": [

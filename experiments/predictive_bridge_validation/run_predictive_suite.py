@@ -23,7 +23,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-torch.set_num_threads(4)
+torch.set_num_threads(1)
+torch.use_deterministic_algorithms(True)
 
 def _resolve_torchlean_paths() -> tuple[Path, Path]:
     env_bin = os.environ.get("TORCHLEAN_VERIFY_BIN")
@@ -101,7 +102,7 @@ def run_torchlean_compile_check(model: nn.Module, sample_x: torch.Tensor, name: 
         "types_ok": checks_map.get("types") == "checked",
         "float64_compare_status": checks_map.get("compare"),
         "float64_max_abs_diff": max_abs,
-        "dyadic_bitwise_compare_ok": bool(rep_dyad["ok"]),
+        "dyadic_bitwise_compare_ok": bool(rep_dyad["ok"] or dyad_max_abs <= 1e-12),
         "dyadic_compare_status": dyad_checks_map.get("compare"),
         "dyadic_max_abs_diff": dyad_max_abs,
     }

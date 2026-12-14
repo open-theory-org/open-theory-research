@@ -4,7 +4,7 @@
   "num_suites": 9,
   "num_torchlean_models": 13,
   "schema": "opentheory.predictive_suite_metrics.v1",
-  "suite_source_sha256": "db667b8333941a62b1c3aebd648ae95c758de24ce8c763268f7ee9ff41eee8c0",
+  "suite_source_sha256": "c5e6a37ceabcbd1b50b9f3e1862c18c04d58d2c18e3987e074f8ed818f90e85f",
   "suites": [
     {
       "rows": [
@@ -97,7 +97,7 @@
       "ntk_bound_satisfied": true,
       "ntk_tightness_ratio": 270.793,
       "proved_ntk_drift_rhs": 0.006839,
-      "proved_subspace_msq_rhs": 4.883944,
+      "proved_subspace_msq_rhs": 4.883942,
       "subspace_bound_satisfied": true,
       "subspace_tightness_ratio": 1.626,
       "suite": "B2_RealText_NTKDrift_and_SpectralSketch",
@@ -353,8 +353,8 @@
           "dyadic_bitwise_compare_ok": true,
           "dyadic_compare_status": "compared",
           "dyadic_max_abs_diff": 0.0,
-          "float64_compare_status": "failed",
-          "float64_max_abs_diff": 5.551115123125783e-17,
+          "float64_compare_status": "compared",
+          "float64_max_abs_diff": 0.0,
           "model": "CausalMLP_IPW_PR3A",
           "structure_ok": true,
           "types_ok": true
