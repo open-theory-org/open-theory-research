@@ -1,0 +1,42 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "bfd3fe2a02f2013c956b7ea0f928ff8f6cadf7b4f7a60f1ba993dfe52fa5202d",
+  "counterexample_found": false,
+  "created_at": "2026-12-14T15:54:20Z",
+  "exp_id": "gpu-scale-validation-v1",
+  "files_sha256": {
+    "experiment_script.py": "7e76210e358bb59885a2a5200aa98b7fb07c6924ff90eafcfe0e3f729d5e33d6",
+    "metrics.json": "0f0609cf15f3bfb88a80410b4988d2bf2176c4cec22a313fca9a4df668ce296c",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "738aaab4301774252cbaf85298cfad0eaaf5dbeffd7ebd930289026836542061",
+    "torchlean_verify.json": "b9941be2f03aaa44118fc670f5aca56e63df94940012d5090d8d742c933368b8"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1553311013,
+      1084546030,
+      51442989,
+      534785532,
+      1345191580
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "07bfe5f1e152c233ae39d9d41f40a6dcfb532e79",
+    "script_exit_code": 0,
+    "seed": 1553311013,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Export.Core.PhaseBFeatureLearning",
+  "target_id": "gpu.scale_validation_batch6_prb12",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

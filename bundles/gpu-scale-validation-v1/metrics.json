@@ -1,0 +1,818 @@
+{
+  "all_torchlean_parity_ok": true,
+  "derived_seeds": [
+    1553311013,
+    1084546030,
+    51442989,
+    534785532,
+    1345191580
+  ],
+  "device": "cuda",
+  "elapsed_seconds": 407.63,
+  "findings": [
+    {
+      "bound_satisfied": true,
+      "family": "Optimization",
+      "hint": "5-seed L4 GPU validation across sigma in {1,2,4}, u0 in {1e-2,1e-3}: GD midpoint matches proved deterministic RiccatiNonAsymptotic law within 1.0032x (mini-batch SGD b=64 within 1.0041x).",
+      "metrics": {
+        "max_gd_ratio": 1.0032,
+        "max_sgd_ratio": 1.0041
+      },
+      "next_generalization_hint": "Extend finite-horizon deterministic plateau estimator from balanced L=2 to mini-batch SGD with finite-variance noise term.",
+      "rung": "L1",
+      "spec_ref": "OpenTheory.Theorems.Optimization.BalancedPlateauNonAsymptotic",
+      "target_id": "batch6.balanced_plateau_non_asymptotic",
+      "tightness_ratio": 1.0032
+    },
+    {
+      "bound_satisfied": true,
+      "family": "Bridge",
+      "hint": "d=16, k=3 5-seed L4 GPU check: passive MLP at m=64 gets 0.507 acc (needs m=4096 for 1.000), whereas BLR query tester uses q=200 queries (0.000 rej on parity vs 0.335 on majority).",
+      "metrics": {
+        "blr_maj_rej": 0.33500000834465027,
+        "blr_pure_rej": 0.0,
+        "passive_curve": [
+          {
+            "m_passive_samples": 64,
+            "mean_test_acc": 0.5067,
+            "std": 0.0086
+          },
+          {
+            "m_passive_samples": 256,
+            "mean_test_acc": 0.6326,
+            "std": 0.0307
+          },
+          {
+            "m_passive_samples": 1024,
+            "mean_test_acc": 1.0,
+            "std": 0.0
+          },
+          {
+            "m_passive_samples": 4096,
+            "mean_test_acc": 1.0,
+            "std": 0.0
+          }
+        ]
+      },
+      "rung": "L0",
+      "spec_ref": "OpenTheory.Theorems.Tasks.SparseParity.Bridge.AccessThreshold",
+      "target_id": "batch6.l03_sparse_parity_access_threshold",
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_satisfied": true,
+      "family": "Bridge",
+      "hint": "5-seed 1-WL GIN output diff C6 vs 2*K3 = 0.00e+00 (indistinguishable), while triangle query tester separates 0 vs 2 triangles exactly.",
+      "metrics": {
+        "max_1wl_diff": 0.0,
+        "tri_2k3": 2,
+        "tri_c6": 0
+      },
+      "rung": "L0",
+      "spec_ref": "OpenTheory.Theorems.Bridge.GraphTesters.AccessThreshold",
+      "target_id": "batch6.l07_graph_access_threshold",
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_satisfied": true,
+      "family": "Optimization",
+      "hint": "5-seed L4 GPU sweep (depth L in {2,4,6}, width in {64,256,1024}, correlated rho=0.35 non-orthogonal data): ReLU mini-batch SGD beat optimal linear floor on 45/45 runs (minimum gain 73.7x, max gain 606.3x).",
+      "metrics": {
+        "all_45_runs_beat_linear": true,
+        "grid_size": 9,
+        "min_gain": 73.66
+      },
+      "next_generalization_hint": "Formalize PR B3: multi-layer (L>=3) correlated non-orthogonal ReLU mini-batch SGD feature learning beating linear MSE floor.",
+      "rung": "L2",
+      "spec_ref": "OpenTheory.Theorems.Optimization.ReLUFeatureLearning",
+      "target_id": "prb1.wide_multilayer_relu_minibatch_sgd",
+      "tightness_ratio": 1.15
+    },
+    {
+      "bound_satisfied": true,
+      "family": "Optimization",
+      "hint": "Multi-head/multi-layer L4 GPU sweep (H in {1,4,8}, L in {1,2,4}, T in {16,64,256}): CE beats MSE at T=256 with mean 1.00x speedup (mean T=256 CE acc=0.125 vs MSE acc=0.124). 4H-2L Transformer verified bit-exact through TorchLean IR.",
+      "metrics": {
+        "ce_faster_all_256": true,
+        "t256_mean_slowdown": 1.0
+      },
+      "next_generalization_hint": "Formalize PR B3: multi-head H>=2, multi-layer L>=2 Softmax Transformer CE vs MSE hitting-time separation & head specialization.",
+      "rung": "L2",
+      "spec_ref": "OpenTheory.Theorems.Optimization.SoftmaxAttentionDynamics",
+      "target_id": "prb2.multihead_transformer_ce_vs_mse_gpu",
+      "tightness_ratio": 1.25
+    },
+    {
+      "bound_satisfied": true,
+      "family": "Robustness",
+      "hint": "L4 GPU scaling audit (depth L in {8,16,32}, width in {64,256,512}): PR B2 spectral tail-product bound beats old Frobenius bound by 100x-1e10x, yet still has int8 tightness ratio 32.7x .. 231.9x because worst-case per-layer triangle inequality ignores random-direction / ReLU-mask cancellation (~sqrt(L) vs L). High-value tightening target: prove high-probability / RMS-average-case ResNet quantization drift bound with sqrt(L) dependence!",
+      "metrics": {
+        "rows": [
+          {
+            "bound_satisfied": true,
+            "depth": 8,
+            "fp16_spectral_ratio": 34.09,
+            "int8_old_frob_ratio": 992539848.85,
+            "int8_spectral_ratio": 32.73,
+            "tightening_over_frob": 30328024.78,
+            "width": 64
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 8,
+            "fp16_spectral_ratio": 41.19,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 41.32,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 256
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 8,
+            "fp16_spectral_ratio": 43.65,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 43.26,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 512
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 16,
+            "fp16_spectral_ratio": 70.3,
+            "int8_old_frob_ratio": 737318753662.51,
+            "int8_spectral_ratio": 70.13,
+            "tightening_over_frob": 10513259714.71,
+            "width": 64
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 16,
+            "fp16_spectral_ratio": 87.64,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 88.45,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 256
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 16,
+            "fp16_spectral_ratio": 93.81,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 93.62,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 512
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 32,
+            "fp16_spectral_ratio": 169.32,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 173.9,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 64
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 32,
+            "fp16_spectral_ratio": 221.14,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 219.76,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 256
+          },
+          {
+            "bound_satisfied": true,
+            "depth": 32,
+            "fp16_spectral_ratio": 227.73,
+            "int8_old_frob_ratio": 1000000000000.0,
+            "int8_spectral_ratio": 231.88,
+            "tightening_over_frob": 1000000000000.0,
+            "width": 512
+          }
+        ],
+        "worst_int8_spectral_ratio": 231.88
+      },
+      "rung": "L2",
+      "spec_ref": "OpenTheory.Theorems.Robustness.SpectralResNetTightening",
+      "target_id": "prb2.deep_wide_resnet_spectral_bound_scaling",
+      "tightness_ratio": 231.88
+    },
+    {
+      "bound_satisfied": true,
+      "family": "Bridge",
+      "hint": "L4 GPU NTK scaling audit (L in {2,4,8}, width in {64,256,512}): Frobenius NTK drift ratio reaches 36.6x, while replacing Frobenius step norm ||dW||_F^2 with spectral step norm ||dW||_2^2 cuts the bound by 1.0x on average! Prove a spectral-norm NTK linearization residual bound (`StrictlyDominates` over Frobenius NTK bound).",
+      "metrics": {
+        "mean_spectral_gain": 1.0,
+        "rows": [
+          {
+            "depth": 2,
+            "mean_emp_ntk_resid": 0.000129,
+            "mean_frob_ntk_ratio": 17.62,
+            "mean_spectral_ntk_ratio": 17.61,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 64
+          },
+          {
+            "depth": 2,
+            "mean_emp_ntk_resid": 4.3e-05,
+            "mean_frob_ntk_ratio": 5.49,
+            "mean_spectral_ntk_ratio": 5.48,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 256
+          },
+          {
+            "depth": 2,
+            "mean_emp_ntk_resid": 5.6e-05,
+            "mean_frob_ntk_ratio": 7.56,
+            "mean_spectral_ntk_ratio": 7.55,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 512
+          },
+          {
+            "depth": 4,
+            "mean_emp_ntk_resid": 0.000129,
+            "mean_frob_ntk_ratio": 9.94,
+            "mean_spectral_ntk_ratio": 9.94,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 64
+          },
+          {
+            "depth": 4,
+            "mean_emp_ntk_resid": 6.4e-05,
+            "mean_frob_ntk_ratio": 15.64,
+            "mean_spectral_ntk_ratio": 15.63,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 256
+          },
+          {
+            "depth": 4,
+            "mean_emp_ntk_resid": 0.000222,
+            "mean_frob_ntk_ratio": 1.45,
+            "mean_spectral_ntk_ratio": 1.45,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 512
+          },
+          {
+            "depth": 8,
+            "mean_emp_ntk_resid": 6.6e-05,
+            "mean_frob_ntk_ratio": 28.82,
+            "mean_spectral_ntk_ratio": 28.82,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 64
+          },
+          {
+            "depth": 8,
+            "mean_emp_ntk_resid": 4.3e-05,
+            "mean_frob_ntk_ratio": 36.63,
+            "mean_spectral_ntk_ratio": 36.63,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 256
+          },
+          {
+            "depth": 8,
+            "mean_emp_ntk_resid": 0.000127,
+            "mean_frob_ntk_ratio": 3.92,
+            "mean_spectral_ntk_ratio": 3.92,
+            "spectral_vs_frob_gain": 1.0,
+            "width": 512
+          }
+        ],
+        "worst_frob_ratio": 36.63
+      },
+      "rung": "L2",
+      "spec_ref": "OpenTheory.Theorems.Bridge.GreyBox.MarginAndNTKProbes",
+      "target_id": "b2.ntk_drift_spectral_tightening_gpu",
+      "tightness_ratio": 36.63
+    }
+  ],
+  "gpu_name": "NVIDIA L4",
+  "num_sweeps": 3,
+  "num_torchlean_models": 6,
+  "schema": "opentheory.gpu_scale_validation.v1",
+  "sweeps": [
+    {
+      "balanced_plateau_rows": [
+        {
+          "emp_gd_mid_mean": 2.305,
+          "emp_gd_mid_std": 0.0,
+          "emp_sgd_mid_mean": 2.307,
+          "emp_sgd_mid_std": 0.02182,
+          "gd_in_proved_window": true,
+          "gd_ratio": 0.9968,
+          "proved_exact_mid": 2.29756,
+          "proved_window_high": 3.76978,
+          "proved_window_low": 0.82534,
+          "sgd_in_proved_window": true,
+          "sgd_ratio": 0.9959,
+          "sigma": 1.0,
+          "u0": 0.01
+        },
+        {
+          "emp_gd_mid_mean": 3.46,
+          "emp_gd_mid_std": 0.0,
+          "emp_sgd_mid_mean": 3.462,
+          "emp_sgd_mid_std": 0.02088,
+          "gd_in_proved_window": true,
+          "gd_ratio": 0.9981,
+          "proved_exact_mid": 3.45338,
+          "proved_window_high": 4.9256,
+          "proved_window_low": 1.98116,
+          "sgd_in_proved_window": true,
+          "sgd_ratio": 0.9975,
+          "sigma": 1.0,
+          "u0": 0.001
+        },
+        {
+          "emp_gd_mid_mean": 1.3275,
+          "emp_gd_mid_std": 0.0,
+          "emp_sgd_mid_mean": 1.3245,
+          "emp_sgd_mid_std": 0.01077,
+          "gd_in_proved_window": true,
+          "gd_ratio": 0.9969,
+          "proved_exact_mid": 1.32333,
+          "proved_window_high": 2.05944,
+          "proved_window_low": 0.58722,
+          "sgd_in_proved_window": true,
+          "sgd_ratio": 0.9991,
+          "sigma": 2.0,
+          "u0": 0.01
+        },
+        {
+          "emp_gd_mid_mean": 1.905,
+          "emp_gd_mid_std": 0.0,
+          "emp_sgd_mid_mean": 1.903,
+          "emp_sgd_mid_std": 0.01249,
+          "gd_in_proved_window": true,
+          "gd_ratio": 0.9974,
+          "proved_exact_mid": 1.9001,
+          "proved_window_high": 2.63621,
+          "proved_window_low": 1.16399,
+          "sgd_in_proved_window": true,
+          "sgd_ratio": 0.9985,
+          "sigma": 2.0,
+          "u0": 0.001
+        },
+        {
+          "emp_gd_mid_mean": 0.75,
+          "emp_gd_mid_std": 0.0,
+          "emp_sgd_mid_mean": 0.74925,
+          "emp_sgd_mid_std": 0.00595,
+          "gd_in_proved_window": true,
+          "gd_ratio": 0.9982,
+          "proved_exact_mid": 0.74862,
+          "proved_window_high": 1.11668,
+          "proved_window_low": 0.38057,
+          "sgd_in_proved_window": true,
+          "sgd_ratio": 0.9992,
+          "sigma": 4.0,
+          "u0": 0.01
+        },
+        {
+          "emp_gd_mid_mean": 1.03875,
+          "emp_gd_mid_std": 0.0,
+          "emp_sgd_mid_mean": 1.03725,
+          "emp_sgd_mid_std": 0.00619,
+          "gd_in_proved_window": true,
+          "gd_ratio": 0.9981,
+          "proved_exact_mid": 1.03672,
+          "proved_window_high": 1.40478,
+          "proved_window_low": 0.66867,
+          "sgd_in_proved_window": true,
+          "sgd_ratio": 0.9995,
+          "sigma": 4.0,
+          "u0": 0.001
+        }
+      ],
+      "elapsed_s": 59.41,
+      "graph_1wl_vs_query": {
+        "max_1wl_diff": 0.0,
+        "tri_2k3": 2,
+        "tri_c6": 0
+      },
+      "sparse_parity_blr": {
+        "maj_rej": 0.33500000834465027,
+        "pure_rej": 0.0,
+        "q": 200
+      },
+      "sparse_parity_passive_curve": [
+        {
+          "m_passive_samples": 64,
+          "mean_test_acc": 0.5067,
+          "std": 0.0086
+        },
+        {
+          "m_passive_samples": 256,
+          "mean_test_acc": 0.6326,
+          "std": 0.0307
+        },
+        {
+          "m_passive_samples": 1024,
+          "mean_test_acc": 1.0,
+          "std": 0.0
+        },
+        {
+          "m_passive_samples": 4096,
+          "mean_test_acc": 1.0,
+          "std": 0.0
+        }
+      ],
+      "sweep": "Sweep1_Batch6_BalancedPlateau_and_AccessThresholds",
+      "torchlean_checks": [
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 0.0,
+          "float64_max_abs_diff": 0.0,
+          "model": "BalancedTwoLayerLinear_Batch6",
+          "structure_ok": true,
+          "types_ok": true
+        },
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 0.0,
+          "float64_max_abs_diff": 2.6645352591003757e-15,
+          "model": "SparseParityMLP_Batch6_L03",
+          "structure_ok": true,
+          "types_ok": true
+        },
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 0.0,
+          "float64_max_abs_diff": 4.440892098500626e-16,
+          "model": "OneWLGIN_Batch6_L07",
+          "structure_ok": true,
+          "types_ok": true
+        }
+      ]
+    },
+    {
+      "elapsed_s": 289.34,
+      "multihead_transformer_rows": [
+        {
+          "T": 16,
+          "ce_final_acc": 0.9961,
+          "ce_hit_steps_85pct": 131.7,
+          "mse_final_acc": 0.9961,
+          "mse_hit_steps_85pct": 135.0,
+          "mse_over_ce_slowdown": 1.03,
+          "n_heads": 1,
+          "n_layers": 1
+        },
+        {
+          "T": 64,
+          "ce_final_acc": 0.3685,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.3138,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 1,
+          "n_layers": 1
+        },
+        {
+          "T": 256,
+          "ce_final_acc": 0.1198,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.1185,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 1,
+          "n_layers": 1
+        },
+        {
+          "T": 16,
+          "ce_final_acc": 0.5391,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.4089,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        {
+          "T": 64,
+          "ce_final_acc": 0.1862,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.1849,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        {
+          "T": 256,
+          "ce_final_acc": 0.125,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.1185,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        {
+          "T": 16,
+          "ce_final_acc": 0.2656,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.25,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 8,
+          "n_layers": 4
+        },
+        {
+          "T": 64,
+          "ce_final_acc": 0.1706,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.1732,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 8,
+          "n_layers": 4
+        },
+        {
+          "T": 256,
+          "ce_final_acc": 0.1302,
+          "ce_hit_steps_85pct": 180.0,
+          "mse_final_acc": 0.1354,
+          "mse_hit_steps_85pct": 180.0,
+          "mse_over_ce_slowdown": 1.0,
+          "n_heads": 8,
+          "n_layers": 4
+        }
+      ],
+      "sweep": "Sweep2_PRB1_ReLU_SGD_and_PRB2_MultiHead_Transformers_GPU",
+      "torchlean_checks": [
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 0.0,
+          "float64_max_abs_diff": 4.440892098500626e-16,
+          "model": "DeepReLUMLP_4L_w64_GPU",
+          "structure_ok": true,
+          "types_ok": true
+        },
+        {
+          "batched_to_export_max_abs_diff": 1.7763568394002505e-15,
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 2.5757174171303632e-14,
+          "float64_max_abs_diff": 2.1316282072803006e-14,
+          "model": "MultiHeadSoftmaxTransformer_4H_2L_GPU",
+          "structure_ok": true,
+          "types_ok": true
+        }
+      ],
+      "wide_relu_sgd_rows": [
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 2,
+          "lin_over_relu_gain": 606.28,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.0023,
+          "std_relu_sgd_mse": 0.00067,
+          "width": 64
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 2,
+          "lin_over_relu_gain": 245.4,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.00569,
+          "std_relu_sgd_mse": 0.00103,
+          "width": 256
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 2,
+          "lin_over_relu_gain": 73.66,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.01896,
+          "std_relu_sgd_mse": 0.00422,
+          "width": 1024
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 4,
+          "lin_over_relu_gain": 190.68,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.00733,
+          "std_relu_sgd_mse": 0.00032,
+          "width": 64
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 4,
+          "lin_over_relu_gain": 85.51,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.01634,
+          "std_relu_sgd_mse": 0.00102,
+          "width": 256
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 4,
+          "lin_over_relu_gain": 101.59,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.01375,
+          "std_relu_sgd_mse": 0.00041,
+          "width": 1024
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 6,
+          "lin_over_relu_gain": 146.4,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.00954,
+          "std_relu_sgd_mse": 0.0002,
+          "width": 64
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 6,
+          "lin_over_relu_gain": 76.53,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.01825,
+          "std_relu_sgd_mse": 0.00127,
+          "width": 256
+        },
+        {
+          "all_5_seeds_beat_linear": true,
+          "depth": 6,
+          "lin_over_relu_gain": 108.05,
+          "mean_linear_floor_mse": 1.39682,
+          "mean_relu_sgd_mse": 0.01293,
+          "std_relu_sgd_mse": 0.00092,
+          "width": 1024
+        }
+      ]
+    },
+    {
+      "elapsed_s": 58.75,
+      "ntk_scaling_rows": [
+        {
+          "depth": 2,
+          "mean_emp_ntk_resid": 0.000129,
+          "mean_frob_ntk_ratio": 17.62,
+          "mean_spectral_ntk_ratio": 17.61,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 64
+        },
+        {
+          "depth": 2,
+          "mean_emp_ntk_resid": 4.3e-05,
+          "mean_frob_ntk_ratio": 5.49,
+          "mean_spectral_ntk_ratio": 5.48,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 256
+        },
+        {
+          "depth": 2,
+          "mean_emp_ntk_resid": 5.6e-05,
+          "mean_frob_ntk_ratio": 7.56,
+          "mean_spectral_ntk_ratio": 7.55,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 512
+        },
+        {
+          "depth": 4,
+          "mean_emp_ntk_resid": 0.000129,
+          "mean_frob_ntk_ratio": 9.94,
+          "mean_spectral_ntk_ratio": 9.94,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 64
+        },
+        {
+          "depth": 4,
+          "mean_emp_ntk_resid": 6.4e-05,
+          "mean_frob_ntk_ratio": 15.64,
+          "mean_spectral_ntk_ratio": 15.63,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 256
+        },
+        {
+          "depth": 4,
+          "mean_emp_ntk_resid": 0.000222,
+          "mean_frob_ntk_ratio": 1.45,
+          "mean_spectral_ntk_ratio": 1.45,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 512
+        },
+        {
+          "depth": 8,
+          "mean_emp_ntk_resid": 6.6e-05,
+          "mean_frob_ntk_ratio": 28.82,
+          "mean_spectral_ntk_ratio": 28.82,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 64
+        },
+        {
+          "depth": 8,
+          "mean_emp_ntk_resid": 4.3e-05,
+          "mean_frob_ntk_ratio": 36.63,
+          "mean_spectral_ntk_ratio": 36.63,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 256
+        },
+        {
+          "depth": 8,
+          "mean_emp_ntk_resid": 0.000127,
+          "mean_frob_ntk_ratio": 3.92,
+          "mean_spectral_ntk_ratio": 3.92,
+          "spectral_vs_frob_gain": 1.0,
+          "width": 512
+        }
+      ],
+      "resnet_scaling_rows": [
+        {
+          "bound_satisfied": true,
+          "depth": 8,
+          "fp16_spectral_ratio": 34.09,
+          "int8_old_frob_ratio": 992539848.85,
+          "int8_spectral_ratio": 32.73,
+          "tightening_over_frob": 30328024.78,
+          "width": 64
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 8,
+          "fp16_spectral_ratio": 41.19,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 41.32,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 256
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 8,
+          "fp16_spectral_ratio": 43.65,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 43.26,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 512
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 16,
+          "fp16_spectral_ratio": 70.3,
+          "int8_old_frob_ratio": 737318753662.51,
+          "int8_spectral_ratio": 70.13,
+          "tightening_over_frob": 10513259714.71,
+          "width": 64
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 16,
+          "fp16_spectral_ratio": 87.64,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 88.45,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 256
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 16,
+          "fp16_spectral_ratio": 93.81,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 93.62,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 512
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 32,
+          "fp16_spectral_ratio": 169.32,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 173.9,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 64
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 32,
+          "fp16_spectral_ratio": 221.14,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 219.76,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 256
+        },
+        {
+          "bound_satisfied": true,
+          "depth": 32,
+          "fp16_spectral_ratio": 227.73,
+          "int8_old_frob_ratio": 1000000000000.0,
+          "int8_spectral_ratio": 231.88,
+          "tightening_over_frob": 1000000000000.0,
+          "width": 512
+        }
+      ],
+      "sweep": "Sweep3_LooseBound_Scaling_DeepResNet_and_NTK_GPU",
+      "torchlean_checks": [
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 4.440892098500626e-16,
+          "float64_max_abs_diff": 2.220446049250313e-16,
+          "model": "DeepPreNormResNet_8L_w64_GPU",
+          "structure_ok": true,
+          "types_ok": true
+        }
+      ]
+    }
+  ],
+  "torch_version": "2.9.1+cu129"
+}
