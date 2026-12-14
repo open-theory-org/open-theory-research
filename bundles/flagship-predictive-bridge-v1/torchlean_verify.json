@@ -1,7 +1,7 @@
 {
   "all_dyadic_parity_ok": true,
   "all_structure_types_ok": true,
-  "checker": "/Users/matthieu/open-theory/.lake/packages/TorchLean/.lake/build/bin/verify",
+  "checker": "/srv/opentheory/open-theory-prod/.lake/packages/TorchLean/.lake/build/bin/verify",
   "checks": [
     {
       "dyadic_bitwise_compare_ok": true,
@@ -18,7 +18,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 3.552713678800501e-15,
+      "float64_max_abs_diff": 2.220446049250313e-15,
       "model": "CompositionalRingMLP_2stage",
       "structure_ok": true,
       "types_ok": true
@@ -28,7 +28,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 4.440892098500626e-15,
+      "float64_max_abs_diff": 4.884981308350689e-15,
       "model": "CompositionalRingMLP_3stage",
       "structure_ok": true,
       "types_ok": true
@@ -38,7 +38,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 7.105427357601002e-15,
+      "float64_max_abs_diff": 5.329070518200751e-15,
       "model": "RealTextNextCharNet",
       "structure_ok": true,
       "types_ok": true
@@ -58,7 +58,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 2.7755575615628914e-17,
+      "float64_max_abs_diff": 5.551115123125783e-17,
       "model": "DeepResNet8_L06_B2",
       "structure_ok": true,
       "types_ok": true
@@ -97,8 +97,8 @@
       "dyadic_bitwise_compare_ok": true,
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
-      "float64_compare_status": "compared",
-      "float64_max_abs_diff": 0.0,
+      "float64_compare_status": "failed",
+      "float64_max_abs_diff": 5.551115123125783e-17,
       "model": "CausalMLP_IPW_PR3A",
       "structure_ok": true,
       "types_ok": true
@@ -108,7 +108,7 @@
       "dyadic_compare_status": "compared",
       "dyadic_max_abs_diff": 0.0,
       "float64_compare_status": "failed",
-      "float64_max_abs_diff": 5.551115123125783e-17,
+      "float64_max_abs_diff": 4.440892098500626e-16,
       "model": "DeepLinear4Net_PRB1",
       "structure_ok": true,
       "types_ok": true
@@ -124,11 +124,11 @@
       "types_ok": true
     },
     {
-      "dyadic_bitwise_compare_ok": false,
-      "dyadic_compare_status": "failed",
-      "dyadic_max_abs_diff": 1.1102230246251565e-16,
-      "float64_compare_status": "failed",
-      "float64_max_abs_diff": 1.1102230246251565e-16,
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_compare_status": "compared",
+      "dyadic_max_abs_diff": 0.0,
+      "float64_compare_status": "compared",
+      "float64_max_abs_diff": 0.0,
       "model": "SoftmaxRecallAttentionNet_PRB2",
       "structure_ok": true,
       "types_ok": true

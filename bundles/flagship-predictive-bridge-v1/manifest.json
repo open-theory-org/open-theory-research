@@ -1,15 +1,15 @@
 {
   "assurance_level": "specified",
-  "bundle_sha256": "c99315c881dc6b2f8ef1f3753bd3d834b64bf2a5b352d5baa3b9813bffa0bb95",
+  "bundle_sha256": "fb084494700d92f441ea7d67144f555bfd8b024a15a06f83969a5fef61da2982",
   "counterexample_found": false,
-  "created_at": "2026-12-14T15:04:32Z",
+  "created_at": "2026-12-14T15:58:09Z",
   "exp_id": "flagship-predictive-bridge-v1",
   "files_sha256": {
     "experiment_script.py": "91954987bcfead63e426c1ac04a3466f9f096c4a265d38bdc16ec781919a1cc6",
-    "metrics.json": "e4345833556e2fbc9181c4c5b60ec99099e0deb72b43467b343a9f61585771a3",
+    "metrics.json": "487b8a9c8041e25f069e5a803f46e267361170a9ada8967f5e9012f48de3bb27",
     "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stdout.log": "5c31db57f5503b969190a5a6cab2c6158392b9d5f1a9eb57448591e6f2910d20",
-    "torchlean_verify.json": "091e1e79bf8785030197d0a7eff0a34ccf55e4e321d6692e6d1bf857f24550ee"
+    "torchlean_verify.json": "5ac2eeb10f46d49e99752203887be9023e4f6476d99d843611cdaa850dd36c92"
   },
   "provenance": {
     "derived_seeds": [
@@ -35,7 +35,7 @@
     "deterministic_mode": true,
     "device": "cpu",
     "lean_kernel_certificate_checked": false,
-    "python_runtime": "3.12.16",
+    "python_runtime": "3.12.3",
     "pytorch_autograd_outside_kernel": true,
     "torchlean_ir_parity_checked": true
   }

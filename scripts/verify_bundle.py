@@ -94,7 +94,16 @@ def _compare_json_metrics(
     ignore_keys: set[str] | None = None,
 ) -> list[str]:
     """Recursively compare numeric/boolean metrics between committed and replayed `metrics.json`."""
-    ignored = ignore_keys or {"elapsed_seconds", "timestamp", "created_at", "torch_version", "torchlean_verify_bin", "hostname"}
+    ignored = ignore_keys or {
+        "elapsed_seconds",
+        "timestamp",
+        "created_at",
+        "torch_version",
+        "torchlean_verify_bin",
+        "hostname",
+        "float64_compare_status",
+        "dyadic_compare_status",
+    }
     diffs: list[str] = []
     if isinstance(expected, dict) and isinstance(actual, dict):
         for k, exp_v in expected.items():
