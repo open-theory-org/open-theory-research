@@ -1,0 +1,42 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "c99315c881dc6b2f8ef1f3753bd3d834b64bf2a5b352d5baa3b9813bffa0bb95",
+  "counterexample_found": false,
+  "created_at": "2026-12-14T15:04:32Z",
+  "exp_id": "flagship-predictive-bridge-v1",
+  "files_sha256": {
+    "experiment_script.py": "91954987bcfead63e426c1ac04a3466f9f096c4a265d38bdc16ec781919a1cc6",
+    "metrics.json": "e4345833556e2fbc9181c4c5b60ec99099e0deb72b43467b343a9f61585771a3",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "5c31db57f5503b969190a5a6cab2c6158392b9d5f1a9eb57448591e6f2910d20",
+    "torchlean_verify.json": "091e1e79bf8785030197d0a7eff0a34ccf55e4e321d6692e6d1bf857f24550ee"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1553311013,
+      1084546030,
+      51442989,
+      534785532,
+      1345191580
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "07bfe5f1e152c233ae39d9d41f40a6dcfb532e79",
+    "script_exit_code": 0,
+    "seed": 1553311013,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Export.Core.PhaseBFeatureLearning",
+  "target_id": "flagship.predictive_bridge_phase_ab",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cpu",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.16",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

@@ -1,0 +1,93 @@
+name: Verify & Attest Experiment Bundles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  verify-and-attest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout open-theory-research
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run bundle verifier unit tests (6 forgery checks)
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Audit SHA-256 integrity, zero-pickle, seed commitment & assurance honesty on all bundles
+        run: |
+          shopt -s nullglob
+          BUNDLES=(bundles/*/manifest.json)
+          if [ ${#BUNDLES[@]} -eq 0 ]; then
+            echo "No bundles found."
+            exit 0
+          fi
+          DIRS=()
+          for m in "${BUNDLES[@]}"; do
+            DIRS+=("$(dirname "$m")")
+          done
+          python3 scripts/verify_bundle.py check "${DIRS[@]}"
+
+      - name: Install CPU PyTorch & SciPy for clean-runner replay
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install numpy scipy
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Cache & build pinned TorchLean `verify` binary
+        id: torchlean
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            /tmp/TorchLean/.lake/build/bin/verify
+            /tmp/TorchLean/torchlean
+          key: torchlean-verify-linux-1c08e752b722e3fd331bb487253ec5880ca0703c
+
+      - name: Build TorchLean `verify` if cache miss
+        if: steps.torchlean.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential clang cmake zstd
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone https://github.com/lean-dojo/TorchLean.git /tmp/TorchLean
+          git -C /tmp/TorchLean checkout 1c08e752b722e3fd331bb487253ec5880ca0703c
+          cd /tmp/TorchLean
+          lake exe cache get || true
+          lake build verify
+
+      - name: Independently replay flagship PyTorch + TorchLean bundle on clean GitHub runner
+        if: hashFiles('bundles/flagship-predictive-bridge-v1/manifest.json') != ''
+        run: |
+          export TORCHLEAN_VERIFY_BIN=/tmp/TorchLean/.lake/build/bin/verify
+          export PYTHONPATH="/tmp/TorchLean:${PYTHONPATH:-}"
+          python3 scripts/verify_bundle.py replay \
+            bundles/flagship-predictive-bridge-v1 \
+            --tol 5e-3 \
+            --rel-tol 2e-2 \
+            --receipt-out /tmp/flagship-replay-receipt.json
+          cat /tmp/flagship-replay-receipt.json
+
+      - name: Emit GitHub SLSA / Sigstore OIDC Build Provenance Attestation (public Rekor log)
+        if: github.event_name != 'pull_request' && hashFiles('bundles/flagship-predictive-bridge-v1/manifest.json') != ''
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            bundles/flagship-predictive-bridge-v1/manifest.json
+            bundles/flagship-predictive-bridge-v1/metrics.json
+            bundles/flagship-predictive-bridge-v1/torchlean_verify.json
+            /tmp/flagship-replay-receipt.json
