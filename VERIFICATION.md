@@ -59,3 +59,12 @@ Fixed 3-point grids (`T ∈ {16, 64, 256}`) can mask fragile pockets of a theore
 
 ### Blind Zero-Shot Oracle Test (for Certified Optimal Design)
 For rungs that unlock **Certified Optimal Design** (starting with sealed `L0.1` ModArith and `L0.2` AlgebraicGroups), bundles additionally draw `>= 20` unseen `(data_params, budget/error constraints)` instances from `SHA-256(spec_ref)`, predict the winning `(arch*, width*, opt*, lr*, wd*, steps*)` **before training**, run all competing families on CUDA, and record empirical selection regret vs. the brute-force empirical oracle.
+
+## 5. Closed-Loop 1-Way Lean → PyTorch → CUDA → Lean Provenance (`lean_compiled_models.json`)
+
+To eliminate any manual Lean-to-Python architecture translation gap, verifiable bundles compile theorem architectures **directly from Lean** via `open-theory/tools/export_pytorch.lean` → TorchLean `Export.IRPyTorch.emit` (`scripts/lean_compiler.py`):
+
+1. **Single source of truth (`Lean → PyTorch`):** `tools/export_pytorch.lean` lowers `OpenTheory.Objects.Architecture.Arch` terms into TorchLean `NN.IR.Graph`, validates `checkWellFormed` + `checkShapes`, evaluates `Arch.apply` inside Lean on `x_ref`, and emits exact IEEE-754 hex-weight PyTorch `nn.Module`s under `lean_generated/*.py`.
+2. **Closed-loop numerical closure:** Before GPU training, Python asserts `‖model(x_ref) - lean_ref_out‖_∞ <= 1e-12` against the exact 64-bit IEEE-754 Lean output, and asserts PyTorch `SGD`/`Momentum`/`Adam`/`AdamW` 1-step updates match TorchLean `Optim.*.update` (`<= 1e-12`).
+3. **Round-trip IR verification (`PyTorch → Lean`):** `torchlean.verify` re-checks the compiled/trained module back against Lean IR (`structure`, `types`, `compare`).
+4. **Cryptographic audit (`verify_bundle.py check`):** When `lean_compiled_models.json` is present, `verify_bundle.py` verifies `open_theory_commit` equality with `manifest.json`, `ir_well_formed` & `ir_well_shaped`, `lean_arch_ref_max_abs_diff <= 1e-12`, `optim_parity <= 1e-12`, and exact `SHA-256` matching of every generated `.py` file inside `manifest.json`.

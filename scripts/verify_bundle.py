@@ -434,6 +434,80 @@ def check_bundle(bundle_dir: Path) -> dict[str, Any]:
         checks["finding_honesty"] = honest_findings
         errors.extend(finding_errs)
 
+    # 7. Closed-loop 1-way Lean Arch -> TorchLean IRPyTorch -> PyTorch provenance check (when present)
+    lc_path = bdir / "lean_compiled_models.json"
+    if lc_path.is_file():
+        lc_ok = True
+        try:
+            lc = json.loads(lc_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            lc = None
+            lc_ok = False
+            errors.append("lean_compiled_models.json is invalid JSON")
+        if isinstance(lc, dict):
+            if lc.get("format") != "opentheory.lean_codegen_provenance.v1":
+                lc_ok = False
+                errors.append(f"lean_compiled_models.json has invalid format={lc.get('format')!r}")
+            if lc.get("ok") is not True:
+                lc_ok = False
+                errors.append("lean_compiled_models.json has ok != true")
+            ot_manifest = prov.get("open_theory_commit")
+            ot_lc = lc.get("open_theory_commit")
+            if ot_manifest and ot_lc and ot_manifest != ot_lc:
+                lc_ok = False
+                errors.append(
+                    f"lean_compiled_models.json open_theory_commit={ot_lc!r} disagrees with manifest={ot_manifest!r}"
+                )
+            models = lc.get("models")
+            if not isinstance(models, list) or len(models) == 0:
+                lc_ok = False
+                errors.append("lean_compiled_models.json must declare a non-empty `models` list")
+            else:
+                for idx, rec in enumerate(models):
+                    if not isinstance(rec, dict):
+                        lc_ok = False
+                        errors.append(f"lean_compiled_models.json models[{idx}] must be an object")
+                        continue
+                    key = rec.get("key") or f"models[{idx}]"
+                    if rec.get("ok") is not True or rec.get("ir_well_formed") is not True or rec.get("ir_well_shaped") is not True:
+                        lc_ok = False
+                        errors.append(f"lean_codegen:{key}: IR self-check not passed (ok/well_formed/well_shaped)")
+                    ref_diff = rec.get("lean_arch_ref_max_abs_diff")
+                    if not _is_finite_number(ref_diff) or float(ref_diff) > 1e-12:
+                        lc_ok = False
+                        errors.append(f"lean_codegen:{key}: lean_arch_ref_max_abs_diff={ref_diff!r} exceeds 1e-12")
+                    rel_py = rec.get("rel_py_path")
+                    decl_sha = rec.get("py_sha256")
+                    if not isinstance(rel_py, str) or not (bdir / rel_py).is_file():
+                        lc_ok = False
+                        errors.append(f"lean_codegen:{key}: missing generated PyTorch module {rel_py!r}")
+                    else:
+                        actual_py_sha = sha256_file(bdir / rel_py)
+                        if actual_py_sha != decl_sha:
+                            lc_ok = False
+                            errors.append(
+                                f"lean_codegen:{key}: py_sha256 mismatch for {rel_py}: declared={decl_sha} actual={actual_py_sha}"
+                            )
+                        if (manifest.get("files_sha256") or {}).get(rel_py) != actual_py_sha:
+                            lc_ok = False
+                            errors.append(f"lean_codegen:{key}: {rel_py} not hash-pinned in manifest files_sha256")
+            opt_p = lc.get("optim_parity")
+            if opt_p is not None:
+                if not isinstance(opt_p, dict) or opt_p.get("ok") is not True:
+                    lc_ok = False
+                    errors.append("lean_codegen: optim_parity failed (ok != true)")
+                else:
+                    diffs = opt_p.get("max_abs_diffs")
+                    if not isinstance(diffs, dict) or not diffs:
+                        lc_ok = False
+                        errors.append("lean_codegen: optim_parity missing max_abs_diffs")
+                    else:
+                        for okind, dval in diffs.items():
+                            if not _is_finite_number(dval) or float(dval) > 1e-12:
+                                lc_ok = False
+                                errors.append(f"lean_codegen: optim_parity[{okind}] diff={dval!r} > 1e-12")
+        checks["lean_codegen_provenance"] = lc_ok
+
     return {
         "ok": len(errors) == 0,
         "exp_id": manifest.get("exp_id"),

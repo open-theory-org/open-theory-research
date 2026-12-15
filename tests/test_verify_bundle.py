@@ -318,6 +318,94 @@ class VerifyBundleTest(unittest.TestCase):
         })
         self.assertFalse(ok_n)
 
+    def test_lean_codegen_provenance_and_forgeries(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / "demo_lc.py"
+            script.write_text(
+                _HONEST_SCRIPT
+                + """
+import hashlib
+gen_dir = out_dir / "lean_generated"
+gen_dir.mkdir(exist_ok=True)
+py_file = gen_dir / "glu.py"
+py_file.write_text("import torch\\nclass LeanGLU(torch.nn.Module): pass\\n", encoding="utf-8")
+py_sha = hashlib.sha256(py_file.read_bytes()).hexdigest()
+lc = {
+    "format": "opentheory.lean_codegen_provenance.v1",
+    "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+    "open_theory_commit": "07bfe5f1e152c233ae39d9d41f40a6dcfb532e79",
+    "ok": True,
+    "models_compiled": 1,
+    "ref_tol": 1e-12,
+    "models": [{
+        "key": "glu",
+        "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 22 22 11",
+        "class_name": "LeanGLU",
+        "rel_py_path": "lean_generated/glu.py",
+        "py_sha256": py_sha,
+        "ir_node_count": 5,
+        "ir_well_formed": True,
+        "ir_well_shaped": True,
+        "lean_arch_ref_max_abs_diff": 1.1e-15,
+        "batch_broadcast_max_abs_diff": 0.0,
+        "ok": True,
+    }],
+    "optim_parity": {"ok": True, "tol": 1e-12, "max_abs_diffs": {"sgd": 0.0, "adamw": 0.0}},
+}
+(out_dir / "lean_compiled_models.json").write_text(json.dumps(lc, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+""",
+                encoding="utf-8",
+            )
+            bundles = root / "bundles"
+            rep = vb.package_bundle(
+                exp_id="exp-lc-v1",
+                target_id="demo.lc",
+                spec_ref="OpenTheory.Theorems.Demo.lc",
+                script_path=script,
+                out_root=bundles,
+                open_theory_commit="07bfe5f1e152c233ae39d9d41f40a6dcfb532e79",
+                num_seeds=3,
+            )
+            self.assertTrue(rep["ok"], f"Valid lean_codegen bundle failed: {rep}")
+            self.assertTrue(rep["checks"]["lean_codegen_provenance"])
+
+            bdir = bundles / "exp-lc-v1"
+            orig_manifest = (bdir / "manifest.json").read_text(encoding="utf-8")
+            orig_lc = json.loads((bdir / "lean_compiled_models.json").read_text(encoding="utf-8"))
+
+            def _resign_lc(payload: dict) -> dict:
+                (bdir / "lean_compiled_models.json").write_text(
+                    json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
+                mm = json.loads(orig_manifest)
+                mm["files_sha256"]["lean_compiled_models.json"] = vb.sha256_file(bdir / "lean_compiled_models.json")
+                bb = {k: v for k, v in mm.items() if k != "bundle_sha256"}
+                mm["bundle_sha256"] = vb.sha256_bytes(json.dumps(bb, indent=2, sort_keys=True).encode("utf-8"))
+                (bdir / "manifest.json").write_text(json.dumps(mm, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                return vb.check_bundle(bdir)
+
+            # Forgery 1: huge Lean Arch.apply vs PyTorch ref discrepancy
+            bad1 = json.loads(json.dumps(orig_lc))
+            bad1["models"][0]["lean_arch_ref_max_abs_diff"] = 1e-3
+            r1 = _resign_lc(bad1)
+            self.assertFalse(r1["ok"])
+            self.assertFalse(r1["checks"]["lean_codegen_provenance"])
+
+            # Forgery 2: mismatched open_theory_commit
+            bad2 = json.loads(json.dumps(orig_lc))
+            bad2["open_theory_commit"] = "deadbeef"
+            r2 = _resign_lc(bad2)
+            self.assertFalse(r2["ok"])
+            self.assertFalse(r2["checks"]["lean_codegen_provenance"])
+
+            # Forgery 3: broken optimizer step parity
+            bad3 = json.loads(json.dumps(orig_lc))
+            bad3["optim_parity"]["max_abs_diffs"]["adamw"] = 0.05
+            r3 = _resign_lc(bad3)
+            self.assertFalse(r3["ok"])
+            self.assertFalse(r3["checks"]["lean_codegen_provenance"])
+
 
 if __name__ == "__main__":
     unittest.main()
