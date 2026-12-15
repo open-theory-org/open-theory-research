@@ -38,3 +38,24 @@ TORCHLEAN_VERIFY_BIN=/path/to/TorchLean/.lake/build/bin/verify \
 | Seed cherry-picking | Deterministic `derive_seeds(spec_ref)` (`SHA-256("opentheory-seed-v1:" + spec_ref + ":" + i)`) |
 | Pickle code-execution smuggling | Zero-pickle gate rejecting `.pt/.pth/.pkl/.pickle/.ckpt` (weights stored strictly as JSON lists) |
 | Degenerate / trivial test script | Short readable `experiment_script.py` snapshotted verbatim inside every bundle |
+| Hand-picked easy grid points or hidden violations | 4-pillar `family_sampling` audit (`scripts/family_sampler.py` + `verify_bundle.py`) |
+
+---
+
+## 4. 4-Pillar Randomized Family-Sampling & Blind Optimal-Design Protocol
+
+Fixed 3-point grids (`T ∈ {16, 64, 256}`) can mask fragile pockets of a theorem family `R`. Every new CUDA bundle that validates a predictive theorem or gates a `SEALED_OPTIMAL` rung must include a `family_sampling` receipt generated via `scripts/family_sampler.py` and audited mechanically by `scripts/verify_bundle.py`:
+
+1. **SHA-256 Region Fuzzing (`n_region_draws >= 20`, minimum gate `>= 10`):**
+   - Randomly sample `(architecture, depth, width, T, lr, wd, data_params)` across the theorem's entire valid region `R` (including non-power-of-2 dimensions and corner regimes) using `derive_family_rng(spec_ref, tag)` seeded strictly from `SHA-256("opentheory-family-v1:" + spec_ref + ":" + tag)`.
+2. **Full Tightness Distribution (`0` violations):**
+   - Report `(min, median, p95, max, worst_case)` across all sampled region draws and derived seeds.
+   - `verify_bundle.py` rejects any bundle claiming `bound_satisfied = true` with `violations > 0`, invalid quantile ordering, or a finding `tightness_ratio` that disguises a median as `worst_case`.
+   - Sealing a rung as `SEALED_OPTIMAL` requires `worst_case <= 3.0` (or explicit auto-queued tightening when loose).
+3. **Drop-One Boundary Stress Probes (`boundary_probes`):**
+   - Sample points just **outside** `R` (dropping one theorem hypothesis at a time, e.g., `wd > 1/Λ`, `L = 1`, non-smooth activation) to verify empirical boundary sharpness in real PyTorch.
+4. **Out-of-Range Scale Extrapolation (`extrapolation_probes`):**
+   - Draw `2×–4×` larger scale probes from the same `SHA-256(spec_ref)` stream to verify that the proved asymptotic scaling exponent holds out-of-range rather than merely fitting a small-scale constant.
+
+### Blind Zero-Shot Oracle Test (for Certified Optimal Design)
+For rungs that unlock **Certified Optimal Design** (starting with sealed `L0.1` ModArith and `L0.2` AlgebraicGroups), bundles additionally draw `>= 20` unseen `(data_params, budget/error constraints)` instances from `SHA-256(spec_ref)`, predict the winning `(arch*, width*, opt*, lr*, wd*, steps*)` **before training**, run all competing families on CUDA, and record empirical selection regret vs. the brute-force empirical oracle.
