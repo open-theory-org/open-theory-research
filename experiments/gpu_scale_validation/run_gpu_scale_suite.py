@@ -663,9 +663,10 @@ def run_sweep2_prb1_prb2_gpu_scale(seeds: list[int], device: torch.device) -> tu
                     _seed_all(s + 17)
                     model = MultiLayerSoftmaxTransformer(d_model, n_heads, n_layers, n_classes).to(device)
                     opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
-                    hit_step = 180
+                    max_steps = 450 if T >= 256 else 180
+                    hit_step = max_steps
                     acc = 0.0
-                    for step in range(1, 181):
+                    for step in range(1, max_steps + 1):
                         xb, yb = make_batch(128)
                         logits = model(xb)
                         if loss_kind == "ce":
@@ -679,8 +680,10 @@ def run_sweep2_prb1_prb2_gpu_scale(seeds: list[int], device: torch.device) -> tu
                         if step % 5 == 0:
                             with torch.no_grad():
                                 acc = float((model(X_val).argmax(dim=-1) == y_val).float().mean().item())
-                            if acc >= 0.85 and hit_step == 180:
+                            if acc >= 0.85 and hit_step == max_steps:
                                 hit_step = step
+                            if acc >= 0.92 and step >= 60:
+                                break
                     if loss_kind == "ce":
                         ce_steps_list.append(hit_step)
                         ce_final_acc.append(acc)
