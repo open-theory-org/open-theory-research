@@ -1,0 +1,53 @@
+[batch8-gpu-suite] device=cuda (NVIDIA L4) seeds=[627865249, 372594302, 1677750726, 1466684113, 950392316]
+[sweep1-resnet] random_init        L= 8 w= 64 int8: U_cd/pgd=  9.98x vs U_spec/pgd=  22.35x (gain= 2.24x, ||Phi||=1.059)
+[sweep1-resnet] random_init        L= 8 w= 64 fp16: U_cd/pgd=  9.29x vs U_spec/pgd=  20.79x (gain= 2.24x, ||Phi||=1.059)
+[sweep1-resnet] random_init        L= 8 w=256 int8: U_cd/pgd= 12.44x vs U_spec/pgd=  28.37x (gain= 2.28x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L= 8 w=256 fp16: U_cd/pgd= 10.79x vs U_spec/pgd=  24.60x (gain= 2.28x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L= 8 w=512 int8: U_cd/pgd= 13.69x vs U_spec/pgd=  31.24x (gain= 2.28x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L= 8 w=512 fp16: U_cd/pgd= 11.23x vs U_spec/pgd=  25.63x (gain= 2.28x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L=16 w= 64 int8: U_cd/pgd= 18.25x vs U_spec/pgd=  49.51x (gain= 2.71x, ||Phi||=1.059)
+[sweep1-resnet] random_init        L=16 w= 64 fp16: U_cd/pgd= 17.26x vs U_spec/pgd=  46.89x (gain= 2.72x, ||Phi||=1.059)
+[sweep1-resnet] random_init        L=16 w=256 int8: U_cd/pgd= 24.01x vs U_spec/pgd=  66.97x (gain= 2.79x, ||Phi||=1.060)
+[sweep1-resnet] random_init        L=16 w=256 fp16: U_cd/pgd= 19.52x vs U_spec/pgd=  54.43x (gain= 2.79x, ||Phi||=1.060)
+[sweep1-resnet] random_init        L=16 w=512 int8: U_cd/pgd= 25.89x vs U_spec/pgd=  72.43x (gain= 2.80x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L=16 w=512 fp16: U_cd/pgd= 20.89x vs U_spec/pgd=  58.49x (gain= 2.80x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L=32 w= 64 int8: U_cd/pgd= 36.90x vs U_spec/pgd= 129.01x (gain= 3.50x, ||Phi||=1.059)
+[sweep1-resnet] random_init        L=32 w= 64 fp16: U_cd/pgd= 33.59x vs U_spec/pgd= 117.47x (gain= 3.50x, ||Phi||=1.059)
+[sweep1-resnet] random_init        L=32 w=256 int8: U_cd/pgd= 47.85x vs U_spec/pgd= 173.47x (gain= 3.63x, ||Phi||=1.060)
+[sweep1-resnet] random_init        L=32 w=256 fp16: U_cd/pgd= 38.81x vs U_spec/pgd= 140.60x (gain= 3.62x, ||Phi||=1.060)
+[sweep1-resnet] random_init        L=32 w=512 int8: U_cd/pgd= 50.62x vs U_spec/pgd= 184.76x (gain= 3.65x, ||Phi||=1.061)
+[sweep1-resnet] random_init        L=32 w=512 fp16: U_cd/pgd= 43.42x vs U_spec/pgd= 158.32x (gain= 3.65x, ||Phi||=1.061)
+[sweep1-resnet] sgd_trained        L= 8 w= 64 int8: U_cd/pgd=  9.25x vs U_spec/pgd=  19.95x (gain= 2.16x, ||Phi||=1.045)
+[sweep1-resnet] sgd_trained        L= 8 w=256 int8: U_cd/pgd= 11.27x vs U_spec/pgd=  24.57x (gain= 2.18x, ||Phi||=1.049)
+[sweep1-resnet] sgd_trained        L=16 w= 64 int8: U_cd/pgd= 16.47x vs U_spec/pgd=  41.79x (gain= 2.54x, ||Phi||=1.042)
+[sweep1-resnet] sgd_trained        L=16 w=256 int8: U_cd/pgd= 20.26x vs U_spec/pgd=  52.36x (gain= 2.58x, ||Phi||=1.048)
+[sweep1-resnet] sgd_trained        L=32 w= 64 int8: U_cd/pgd= 30.34x vs U_spec/pgd=  95.23x (gain= 3.14x, ||Phi||=1.040)
+[sweep1-resnet] sgd_trained        L=32 w=256 int8: U_cd/pgd= 38.57x vs U_spec/pgd= 123.62x (gain= 3.21x, ||Phi||=1.047)
+[sweep1-resnet] contractive_damped L= 8 w= 64 int8: U_cd/pgd= 11.71x vs U_spec/pgd=  42.98x (gain= 3.67x, ||Phi||=0.683)
+[sweep1-resnet] contractive_damped L= 8 w=256 int8: U_cd/pgd= 23.83x vs U_spec/pgd=  94.73x (gain= 3.97x, ||Phi||=0.775)
+[sweep1-resnet] contractive_damped L=16 w= 64 int8: U_cd/pgd= 25.73x vs U_spec/pgd= 164.37x (gain= 6.39x, ||Phi||=0.560)
+[sweep1-resnet] contractive_damped L=16 w=256 int8: U_cd/pgd= 63.55x vs U_spec/pgd= 494.45x (gain= 7.78x, ||Phi||=0.630)
+[sweep1-resnet] contractive_damped L=32 w= 64 int8: U_cd/pgd= 67.31x vs U_spec/pgd= 916.38x (gain=13.61x, ||Phi||=0.420)
+[sweep1-resnet] contractive_damped L=32 w=256 int8: U_cd/pgd=211.41x vs U_spec/pgd=4270.90x (gain=20.20x, ||Phi||=0.476)
+[batch8-gpu-suite] Sweep 1 (CenteredDuhamelResNet) done in 516.65s
+[sweep2-ntk] softplus m= 64 (rank= 1.4): BoundA spec=18.32x (frob= 21.32x, gain= 1.2x) | BoundB spec=19.73x (frob=  27.42x, gain=  1.4x)
+[sweep2-ntk] softplus m=256 (rank= 3.0): BoundA spec=10.48x (frob= 17.66x, gain= 1.7x) | BoundB spec= 7.45x (frob=  21.15x, gain=  3.0x)
+[sweep2-ntk] softplus m=512 (rank= 4.0): BoundA spec= 7.73x (frob= 15.30x, gain= 2.0x) | BoundB spec= 6.70x (frob=  24.85x, gain=  4.0x)
+[sweep2-ntk] gelu     m= 64 (rank= 3.9): BoundA spec= 7.29x (frob= 14.50x, gain= 2.0x) | BoundB spec= 4.62x (frob=  18.14x, gain=  3.9x)
+[sweep2-ntk] gelu     m=256 (rank= 8.3): BoundA spec= 4.20x (frob= 12.09x, gain= 2.9x) | BoundB spec= 2.63x (frob=  21.82x, gain=  8.3x)
+[sweep2-ntk] gelu     m=512 (rank= 8.2): BoundA spec= 7.94x (frob= 22.99x, gain= 2.9x) | BoundB spec= 4.55x (frob=  38.22x, gain=  8.2x)
+[sweep2-ntk] tanh     m= 64 (rank= 1.1): BoundA spec=16.04x (frob= 17.01x, gain= 1.1x) | BoundB spec=23.55x (frob=  26.48x, gain=  1.1x)
+[sweep2-ntk] tanh     m=256 (rank= 1.3): BoundA spec=22.18x (frob= 25.61x, gain= 1.1x) | BoundB spec=34.02x (frob=  45.34x, gain=  1.3x)
+[sweep2-ntk] tanh     m=512 (rank= 1.4): BoundA spec=20.50x (frob= 24.02x, gain= 1.2x) | BoundB spec=32.73x (frob=  44.96x, gain=  1.4x)
+[sweep2-ntk] quad     m= 64 (rank= 8.9): BoundA spec= 2.27x (frob=  6.77x, gain= 3.0x) | BoundB spec= 1.14x (frob=  10.14x, gain=  8.9x)
+[sweep2-ntk] quad     m=256 (rank=11.7): BoundA spec= 3.42x (frob= 11.69x, gain= 3.4x) | BoundB spec= 1.80x (frob=  20.99x, gain= 11.7x)
+[sweep2-ntk] quad     m=512 (rank=13.7): BoundA spec= 3.89x (frob= 14.22x, gain= 3.7x) | BoundB spec= 1.96x (frob=  26.13x, gain= 13.7x)
+[batch8-gpu-suite] Sweep 2 (SpectralNTKProbes) done in 2.88s
+[sweep3-rope-l23] T= 16: L2-AdamW=0.9434 (hit90=333.3), L1-AdamW=0.1530, L2-SGD=0.0397
+[sweep3-rope-l23] T= 64: L2-AdamW=1.0000 (hit90=233.3), L1-AdamW=0.0983, L2-SGD=0.0384
+[sweep3-rope-l23] T=256: L2-AdamW=0.9980 (hit90=316.7), L1-AdamW=0.0742, L2-SGD=0.0397
+[batch8-gpu-suite] Sweep 3 (L2.3 RoPE+AllTok Transformer) done in 520.83s
+[batch8-gpu-suite] COMPLETE in 1040.49s | torchlean_models=3 parity_ok=True | findings=3
+  - l21.centered_duhamel_resnet_tightening_gpu: learned=True sat=True ratio=50.67 | CenteredDuhamelResNetTightening (L in {8,16,32}, width in {64,256,512}): strictly satisfies U_CD <= U_spec and emp_
+  - b2.spectral_ntk_probes_tightening_gpu: learned=True sat=True ratio=22.18 | SpectralNTKProbes on smooth 2-layer MLPs (Softplus/GELU/tanh/quad, d=64, m in {64,256,512}) under high-rank Adam up
+  - l23.full_param_causal_transformer_rope_alltok_gpu: learned=True sat=True ratio=None | Full-parameter 4-head causal RoPE PyTorch Transformer (d_model=64, V=32, all-token causal LM training, strictly eva

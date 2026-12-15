@@ -1,0 +1,42 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "28fbf984c9806eceb44a8aac93dcd5f2a417faf3981a8c82c004729920ef3ada",
+  "counterexample_found": false,
+  "created_at": "2026-12-15T10:38:44Z",
+  "exp_id": "batch8-resnet-ntk-l23-rope-v1",
+  "files_sha256": {
+    "experiment_script.py": "e2b472b7474d4cf8f020e42541f98ef63afa427ed1198db63bff52ea5c10fd8a",
+    "metrics.json": "d507f910d1091d9165ddc2f0ffb2e8cea85eac271d676d15b22d8b64c8fb9da9",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "a72bd1788a25a68b7351f2c8f154f8e874b47e0a274293b2f5833793409ecb8e",
+    "torchlean_verify.json": "2151f0e3ce917a9600f914fe37d43bcfbd7ee6b690be3d41fad0051ac4f8f7d2"
+  },
+  "provenance": {
+    "derived_seeds": [
+      627865249,
+      372594302,
+      1677750726,
+      1466684113,
+      950392316
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "ff4a8ad6a1c493bfb4960d6c525e89ac1537a387",
+    "script_exit_code": 0,
+    "seed": 627865249,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Export.Core.Batch8ResNetNTKL23RoPE",
+  "target_id": "batch8.resnet_ntk_l23_rope_gpu",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}
