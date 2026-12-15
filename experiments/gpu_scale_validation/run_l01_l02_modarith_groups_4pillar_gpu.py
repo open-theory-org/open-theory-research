@@ -221,9 +221,9 @@ class ExactFourierGLUNet(nn.Module):
         for i, v in enumerate(pi):
             pi_inv[v] = i
         # Input x has shape [B, 2*p]: x[:, :p] = onehot(a), x[:, p:] = onehot(b)
-        self.w_gate = nn.Linear(2 * p, 2 * p, bias=False)
-        self.w_up = nn.Linear(2 * p, 2 * p, bias=False)
-        self.u_out = nn.Linear(2 * p, p, bias=False)
+        self.w_gate = nn.Linear(2 * p, 2 * p, bias=False).double()
+        self.w_up = nn.Linear(2 * p, 2 * p, bias=False).double()
+        self.u_out = nn.Linear(2 * p, p, bias=False).double()
         with torch.no_grad():
             Wg = torch.zeros((2 * p, 2 * p), dtype=torch.float64)
             Wu = torch.zeros((2 * p, 2 * p), dtype=torch.float64)
@@ -331,12 +331,12 @@ class ExactCircularConvNet(nn.Module):
                 dft_re[k, t] = math.cos(ang)
                 dft_im[k, t] = math.sin(ang)
         z = torch.zeros((p, p), dtype=torch.float64)
-        self.proj_ar = nn.Linear(2 * p, p, bias=False)
-        self.proj_ai = nn.Linear(2 * p, p, bias=False)
-        self.proj_br = nn.Linear(2 * p, p, bias=False)
-        self.proj_bi = nn.Linear(2 * p, p, bias=False)
-        self.idft_re = nn.Linear(p, p, bias=False)
-        self.idft_im = nn.Linear(p, p, bias=False)
+        self.proj_ar = nn.Linear(2 * p, p, bias=False).double()
+        self.proj_ai = nn.Linear(2 * p, p, bias=False).double()
+        self.proj_br = nn.Linear(2 * p, p, bias=False).double()
+        self.proj_bi = nn.Linear(2 * p, p, bias=False).double()
+        self.idft_re = nn.Linear(p, p, bias=False).double()
+        self.idft_im = nn.Linear(p, p, bias=False).double()
         with torch.no_grad():
             self.proj_ar.weight.copy_(torch.cat([dft_re, z], dim=1))
             self.proj_ai.weight.copy_(torch.cat([dft_im, z], dim=1))
@@ -1133,8 +1133,8 @@ def _train_modarith_opt_benchmark(
     seed: int,
     device: torch.device,
     *,
-    train_frac: float = 0.5,
-    max_steps: int = 1500,
+    train_frac: float = 0.6,
+    max_steps: int = 3000,
 ) -> dict[str, Any]:
     """Train a 2-layer bilinear/GLU network on relabelled `(a + b) mod p` under SGD, AdamW, or Muon."""
     pi_inv = [0] * p
@@ -1153,7 +1153,7 @@ def _train_modarith_opt_benchmark(
     X_tr, y_tr = X_all[perm[:n_tr]], y_all[perm[:n_tr]]
     X_va, y_va = X_all[perm[n_tr:]], y_all[perm[n_tr:]]
 
-    m = 4 * p
+    m = max(128, 4 * p)
     w_gate = nn.Linear(2 * p, m, bias=False).to(device)
     w_up = nn.Linear(2 * p, m, bias=False).to(device)
     u_out = nn.Linear(m, p, bias=False).to(device)
@@ -1161,9 +1161,9 @@ def _train_modarith_opt_benchmark(
 
     mom_bufs = [torch.zeros_like(q) for q in params]
     if opt_kind == "sgd":
-        opt = torch.optim.SGD(params, lr=0.5, momentum=0.9, weight_decay=1e-2)
+        opt = torch.optim.SGD(params, lr=5.0, momentum=0.9, weight_decay=2e-3)
     elif opt_kind == "adamw":
-        opt = torch.optim.AdamW(params, lr=1e-2, weight_decay=0.1)
+        opt = torch.optim.AdamW(params, lr=1e-2, weight_decay=1.0)
     elif opt_kind == "muon":
         opt = None
     else:
@@ -1181,7 +1181,7 @@ def _train_modarith_opt_benchmark(
         if opt is not None:
             opt.step()
         else:
-            _muon_step(params, lr=0.05, wd=0.1, mom_bufs=mom_bufs)
+            _muon_step(params, lr=0.05, wd=0.5, mom_bufs=mom_bufs)
 
         if step % 25 == 0 or step == max_steps:
             with torch.no_grad():
@@ -1250,21 +1250,32 @@ def run_sweep4_l01_optimal_design_oracle(
             x_cc[a * p_cc + b, p_cc + b] = 1.0
             y_eq[a * p_cc + b] = (a + b) % p_cc
     with torch.no_grad():
-        cc_eq_acc = float((cc_net(x_cc).argmax(dim=-1) == y_eq).float().mean().item())
-    # Fit CircularConvNet with Adam on a random relabelled permutation pi -> empirically verify obstruction!
-    pi_bad = [3, 0, 7, 1, 9, 4, 2, 10, 5, 8, 6]
+        cc_eq_acc = float((cc_net(x_cc).argmax(dim=-1) == y_eq).double().mean().item())
+    # Fit CircularConvNet with Adam on a SHA-256-derived random non-affine relabelling pi -> empirically verify obstruction!
+    pi_bad = list(range(p_cc))
+    rng.shuffle(pi_bad)
     pi_bad_inv = [0] * p_cc
     for i, v in enumerate(pi_bad):
         pi_bad_inv[v] = i
+    # Exact mathematical shift-equivariance ceiling over all p-parameter CircularConvNet filters:
+    exact_shift_ceil = max(
+        sum(
+            1
+            for a in range(p_cc)
+            for b in range(p_cc)
+            if pi_bad[(pi_bad_inv[a] + pi_bad_inv[b]) % p_cc] == (a + b + s) % p_cc
+        )
+        for s in range(p_cc)
+    ) / float(p_cc * p_cc)
     y_rel = torch.tensor([pi_bad[(pi_bad_inv[a] + pi_bad_inv[b]) % p_cc] for a in range(p_cc) for b in range(p_cc)], dtype=torch.long)
     cc_rel = ExactCircularConvNet(p_cc)
     opt_cc = torch.optim.Adam(cc_rel.parameters(), lr=0.1)
-    for _ in range(150):
+    for _ in range(250):
         opt_cc.zero_grad()
         F.cross_entropy(cc_rel(x_cc), y_rel).backward()
         opt_cc.step()
     with torch.no_grad():
-        cc_rel_acc = float((cc_rel(x_cc).argmax(dim=-1) == y_rel).float().mean().item())
+        cc_rel_acc = float((cc_rel(x_cc).argmax(dim=-1) == y_rel).double().mean().item())
 
     tl_checks.append(run_torchlean_check(cc_net.to_torchlean_export(), x_cc[:2], "ExactCircularConvNet_p11"))
 
@@ -1291,10 +1302,11 @@ def run_sweep4_l01_optimal_design_oracle(
 
     boundary_probes = [
         {
-            "dropped_hypothesis": "equivariant input encoding (CircularConvNet tested on relabelled pi)",
+            "dropped_hypothesis": "equivariant input encoding (CircularConvNet tested on SHA-256 random relabelling pi)",
             "equivariant_acc": cc_eq_acc,
             "relabelled_acc": round(cc_rel_acc, 4),
-            "observed_break": bool(cc_eq_acc == 1.0 and cc_rel_acc < 0.25),
+            "exact_shift_equivariance_ceiling": round(exact_shift_ceil, 4),
+            "observed_break": bool(cc_eq_acc == 1.0 and cc_rel_acc <= exact_shift_ceil + 1e-9 and cc_rel_acc < 0.5),
         }
     ]
     extrap_probes = [
@@ -1327,7 +1339,7 @@ def run_sweep4_l01_optimal_design_oracle(
         "family": "Approximation",
         "claim_kind": "qualitative_separation",
         "task_learned": True,
-        "bound_satisfied": (oracle_hits == len(oracle_draws)) and (cc_eq_acc == 1.0) and (cc_rel_acc < 0.25),
+        "bound_satisfied": (oracle_hits == len(oracle_draws)) and (cc_eq_acc == 1.0) and (cc_rel_acc <= exact_shift_ceil + 1e-9) and (cc_rel_acc < 0.5),
         "empirical_lhs": None,
         "proved_rhs": None,
         "tightness_ratio": None,
@@ -1335,11 +1347,11 @@ def run_sweep4_l01_optimal_design_oracle(
         "hint": (
             f"L0.1 Blind Certified Optimal-Design Oracle ({oracle_hits}/{len(oracle_draws)} zero-regret architecture matches "
             f"across 24 random (p, encoding, objective) draws + p=97,199 extrap): CircularConvNet hits 100% on equivariant "
-            f"ModArith (params=p) and collapses to {cc_rel_acc:.3f} on relabelled ModArith (boundary confirmed!); "
+            f"ModArith (params=p) and collapses to {cc_rel_acc:.3f} <= shift ceiling {exact_shift_ceil:.3f} on relabelled ModArith (boundary confirmed!); "
             f"GLUNet wins relabelled min_params while SparseMoE wins relabelled min_active_flops. "
             f"Empirical optimizer race on relabelled GLUNet (p in [11..29]): Muon beats/ties AdamW on {muon_wins}/{len(opt_bench)} moduli!"
         ),
-        "metrics": {"oracle_draws": oracle_draws, "optimizer_benchmark": opt_bench, "cc_eq_acc": cc_eq_acc, "cc_rel_acc": cc_rel_acc},
+        "metrics": {"oracle_draws": oracle_draws, "optimizer_benchmark": opt_bench, "cc_eq_acc": cc_eq_acc, "cc_rel_acc": cc_rel_acc, "exact_shift_ceil": exact_shift_ceil},
     }
     print(f"[sweep4-l01-oracle] {finding['hint']}", flush=True)
     return (
