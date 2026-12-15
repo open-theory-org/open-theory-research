@@ -1,0 +1,16 @@
+[l01-l02-4pillar] device=cuda (NVIDIA L4) seeds=[800654711, 675900196, 804350215, 663813909, 2038634598]
+[sweep1-l01-goldilocks] L0.1 ModArith GoldilocksHighProb 4-Pillar Fuzzing (24 random draws p in [5..43] + extrap p=67,97): 0/26 violations, null-space decay exact (<1e-13), hitting-time tightness min=1.22x, median=1.54x, p95=2.00x, worst=2.50x! Both drop-one boundary probes broke as predicted; ExactFourierGLUNet(p=11) verified 100% exact (max_err=1.98e-14) & bit-exact in TorchLean.
+[sweep2-l01-ntk] L0.1 ModArith NTK additive MSE floors (20 random draws p in [5..37] + extrap p=67,97): 0 violations; Task-1 lower bound (p-1)/p is EXACT to 6 digits (min=1.000000, median=1.000000, worst=1.000000); Task-2 (q not div p) floor (p-1)/(2p) strictly satisfied on all 20 draws; dropping additive restriction via ExactFourierGLUNet collapses MSE from 0.909 to 1.64e-30!
+[sweep3-l02-groups] L0.2 AlgebraicGroups 4-Pillar Gauge Equivariance across 9 Abelian & Non-Abelian groups (Z_7..S_4 + D_16 extrap, 24 random draws across SGD/Momentum/Adam/AdamW): 0 violations, max logit discrepancy = 2.22e-13 (exact IEEE-754 parity!); dropping init gauge transformation breaks equivalence (diff=2.706); GroupOneHotMLP(A_4) verified bit-exact in TorchLean.
+[sweep4-opt-bench] p=11: SGD(hit99=None, acc=0.2917) | AdamW(hit99=None, acc=0.3333) | Muon(hit99=1150, acc=1.0)
+[sweep4-opt-bench] p=13: SGD(hit99=None, acc=0.4265) | AdamW(hit99=None, acc=0.4559) | Muon(hit99=725, acc=1.0)
+[sweep4-opt-bench] p=17: SGD(hit99=None, acc=0.9397) | AdamW(hit99=None, acc=0.7672) | Muon(hit99=525, acc=1.0)
+[sweep4-opt-bench] p=19: SGD(hit99=None, acc=0.8403) | AdamW(hit99=None, acc=0.8889) | Muon(hit99=550, acc=0.9931)
+[sweep4-opt-bench] p=23: SGD(hit99=None, acc=0.217) | AdamW(hit99=None, acc=0.9575) | Muon(hit99=400, acc=0.9953)
+[sweep4-opt-bench] p=29: SGD(hit99=None, acc=0.1607) | AdamW(hit99=None, acc=0.9881) | Muon(hit99=400, acc=0.994)
+[sweep4-l01-oracle] L0.1 Blind Certified Optimal-Design Oracle (24/24 zero-regret architecture matches across 24 random (p, encoding, objective) draws + p=97,199 extrap): CircularConvNet hits 100% on equivariant ModArith (params=p) and collapses to 0.231 <= shift ceiling 0.231 on relabelled ModArith (boundary confirmed!); GLUNet wins relabelled min_params while SparseMoE wins relabelled min_active_flops. Empirical optimizer race on relabelled GLUNet (p in [11..29]): Muon beats/ties AdamW on 6/6 moduli!
+[l01-l02-4pillar] COMPLETE in 82.16s | torchlean_models=3 parity_ok=True | findings=4
+  - l01.modarith_goldilocks_gd_4pillar_gpu: learned=True sat=True ratio=2.5 | L0.1 ModArith GoldilocksHighProb 4-Pillar Fuzzing (24 random draws p in [5..43] + extrap p=67,97): 0/26 violations, null
+  - l01.modarith_ntk_additive_floor_4pillar_gpu: learned=True sat=True ratio=1.0 | L0.1 ModArith NTK additive MSE floors (20 random draws p in [5..37] + extrap p=67,97): 0 violations; Task-1 lower bound 
+  - l02.algebraic_groups_gauge_equivariance_4pillar_gpu: learned=True sat=True ratio=None | L0.2 AlgebraicGroups 4-Pillar Gauge Equivariance across 9 Abelian & Non-Abelian groups (Z_7..S_4 + D_16 extrap, 24 rando
+  - l01.modarith_certified_optimal_design_oracle_gpu: learned=True sat=True ratio=None | L0.1 Blind Certified Optimal-Design Oracle (24/24 zero-regret architecture matches across 24 random (p, encoding, object

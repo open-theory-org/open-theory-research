@@ -1,0 +1,42 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "8279e4cf9d1ee70d5660f0ff17e50693473f0e522b8ad7835e5313711cf11a96",
+  "counterexample_found": false,
+  "created_at": "2026-12-15T12:52:25Z",
+  "exp_id": "l01-l02-modarith-groups-4pillar-v1",
+  "files_sha256": {
+    "experiment_script.py": "e3459fc4b93b4910eac0a71ea0bf1e9899a63dc81f3e8b49e0b00d08588500c3",
+    "metrics.json": "dd767145a0a41c8d5ba5ec39c855db13ee6444ed8ae96def4b69bb8f5a5af430",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "b7711564dd8340b11e1ba79343d0f4362c9e3a08635cb16439c6a65dbae27e02",
+    "torchlean_verify.json": "adab24382f4f0cf5e1aed64dff4c58eca6c29c59ec6319a3aaa89c9447331913"
+  },
+  "provenance": {
+    "derived_seeds": [
+      800654711,
+      675900196,
+      804350215,
+      663813909,
+      2038634598
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "0acdfb8",
+    "script_exit_code": 0,
+    "seed": 800654711,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Export.Tasks.ModArith",
+  "target_id": "l01_l02.modarith_groups_4pillar_gpu",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}
