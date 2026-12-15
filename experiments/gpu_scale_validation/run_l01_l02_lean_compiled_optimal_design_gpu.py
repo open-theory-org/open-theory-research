@@ -282,6 +282,8 @@ def _run_goldilocks_sharp_draw(
     null0 = W0 - _fourier_sym_proj(W0)
     max_null_err = 0.0
     emp_hit: int | None = None
+    acc_before_all: bool | None = None
+    acc_at_exact_all = False
     acc_before: float | None = None
     acc_at_exact = 0.0
     min_margin_exact = -1.0
@@ -294,21 +296,25 @@ def _run_goldilocks_sharp_draw(
         pred_null = ((1.0 - eta * wd) ** t) * null0
         max_null_err = max(max_null_err, float((null_t - pred_null).abs().max().item()))
         logits_t = Phi @ W.t()
-        acc_t = float((logits_t.argmax(dim=-1) == targets).double().mean().item())
-        if emp_hit is None and acc_t == 1.0:
+        correct_vec = logits_t.argmax(dim=-1) == targets
+        all_ok = bool(correct_vec.all().item())
+        acc_t = float(correct_vec.sum().item()) / float(targets.numel())
+        if emp_hit is None and all_ok:
             emp_hit = t
         if t == proved_step_exact - 1:
             acc_before = acc_t
+            acc_before_all = all_ok
         if t == proved_step_exact:
             acc_at_exact = acc_t
+            acc_at_exact_all = all_ok
             top2 = logits_t.topk(2, dim=-1).values
             min_margin_exact = float((top2[:, 0] - top2[:, 1]).min().item())
 
-    assert emp_hit is not None
+    assert emp_hit is not None, f"emp_hit None for p={p} r={r} D0={D0} acc_at_exact={acc_at_exact}"
     ratio_exact = float(proved_step_exact) / float(emp_hit)
     ratio_old = float(proved_step_old) / float(emp_hit)
     # Verify BOTH sufficiency (100% at t = proved_step_exact) AND necessity (< 100% at t - 1 when D0 > 0 and t > 1)!
-    necessity_ok = (acc_before is None) or (D0 == 0.0) or (acc_before < 1.0)
+    necessity_ok = (acc_before_all is None) or (D0 == 0.0) or (not acc_before_all)
     return {
         "p": p,
         "eta": round(eta, 4),
@@ -325,7 +331,7 @@ def _run_goldilocks_sharp_draw(
         "min_margin_at_exact_bound": round(min_margin_exact, 5),
         "max_null_decay_err": max_null_err,
         "bound_satisfied": bool(
-            acc_at_exact == 1.0
+            acc_at_exact_all
             and necessity_ok
             and min_margin_exact > 0.0
             and max_null_err <= 1e-11
@@ -355,9 +361,10 @@ def run_sweep1_sharp_log_goldilocks(
             all_y[a * 11 + b] = pi11[(pi11_inv[a] + pi11_inv[b]) % 11]
     with torch.no_grad():
         logits = glu(all_x)
-        glu_acc = float((logits.argmax(dim=-1) == all_y).double().mean().item())
+        glu_all_ok = bool((logits.argmax(dim=-1) == all_y).all().item())
+        glu_acc = float((logits.argmax(dim=-1) == all_y).sum().item()) / float(all_y.numel())
         glu_err = float((logits - 11.0 * F.one_hot(all_y, 11).double()).abs().max().item())
-    assert glu_acc == 1.0 and glu_err < 1e-11, f"Lean-compiled GLUNet failed: acc={glu_acc}, err={glu_err}"
+    assert glu_all_ok and glu_err < 1e-11, f"Lean-compiled GLUNet failed: acc={glu_acc}, err={glu_err}"
 
     tl_checks = [run_torchlean_roundtrip_check(glu, all_x[:2], "LeanFourierGLUNet_p11")]
 
@@ -537,7 +544,8 @@ def run_sweep2_certified_optimal_design_oracle(
             x_cc[a * 11 + b, 11 + b] = 1.0
             y_eq[a * 11 + b] = (a + b) % 11
     with torch.no_grad():
-        cc_eq_acc = float((cc(x_cc).argmax(dim=-1) == y_eq).double().mean().item())
+        cc_eq_all_ok = bool((cc(x_cc).argmax(dim=-1) == y_eq).all().item())
+        cc_eq_acc = float((cc(x_cc).argmax(dim=-1) == y_eq).sum().item()) / float(y_eq.numel())
 
     # Round-trip all Lean-compiled candidate architectures through `torchlean.verify`!
     tl_checks.append(run_torchlean_roundtrip_check(cc, x_cc[:2], "LeanCircularConvNet_p11"))
@@ -573,7 +581,7 @@ def run_sweep2_certified_optimal_design_oracle(
         F.cross_entropy(F.linear(conv_feats, kern[idx_c]), y_rel).backward()
         opt_k.step()
     with torch.no_grad():
-        cc_rel_acc = float((F.linear(conv_feats, kern[idx_c]).argmax(dim=-1) == y_rel).double().mean().item())
+        cc_rel_acc = float((F.linear(conv_feats, kern[idx_c]).argmax(dim=-1) == y_rel).sum().item()) / float(y_rel.numel())
 
     boundary_probes = [
         {
@@ -581,7 +589,7 @@ def run_sweep2_certified_optimal_design_oracle(
             "equivariant_acc": cc_eq_acc,
             "relabelled_acc": round(cc_rel_acc, 6),
             "exact_shift_ceiling": round(exact_shift_ceil, 6),
-            "observed_break": bool(cc_eq_acc == 1.0 and cc_rel_acc <= exact_shift_ceil + 1e-12 and cc_rel_acc < 0.5),
+            "observed_break": bool(cc_eq_all_ok and cc_rel_acc <= exact_shift_ceil + 1e-12 and cc_rel_acc < 0.5),
         }
     ]
     extrap_probes = [
