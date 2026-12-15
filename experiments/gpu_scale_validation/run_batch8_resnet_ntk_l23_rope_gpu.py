@@ -181,7 +181,7 @@ class CanonicalResidualMLPStack(nn.Module):
 
 
 def _op2(M: torch.Tensor) -> float:
-    return float(torch.linalg.matrix_norm(M, ord=2).item())
+    return float(torch.linalg.svdvals(M)[0].item())
 
 
 def _vec2(v: torch.Tensor) -> float:
@@ -198,11 +198,14 @@ def compute_resnet_bounds_exact(
     Direct 1-to-1 transcription of:
     - `CenteredDuhamelResNetTightening/Part1.lean:27-136`
     - `SpectralResNetTightening.lean` (`spectralPerturbBound`)
-    All matrix operator norms computed in float64 (`ord=2`).
+    All matrix operator norms computed in float64 (`ord=2`) on CPU BLAS/LAPACK
+    (avoids NVIDIA L4 1/64 FP64 throttling while preserving exact IEEE-754 float64 precision).
     """
     N = len(packs)
+    packs = [(a.cpu(), b.cpu(), c.cpu(), d.cpu()) for (a, b, c, d) in packs]
+    ref_packs = [(a.cpu(), b.cpu(), c.cpu(), d.cpu()) for (a, b, c, d) in ref_packs]
     d = packs[0][0].shape[1]
-    dev = packs[0][0].device
+    dev = torch.device("cpu")
     eye = torch.eye(d, dtype=torch.float64, device=dev)
 
     # Precompute block linearizations A_j, c_j and norms
@@ -1012,21 +1015,25 @@ def make_alltok_causal_lm_train_batch(
     the exact Olsson et al. (2022) in-context induction LM regime — trained with standard
     all-token next-token cross-entropy `CE(logits[:, :-1], seq[:, 1:])`!
     """
-    # Per-sequence random successor table pi: [B, V] in [0, V)
+    # Vectorized O(1)-kernel-launch generation: draw per-sequence random bigram map `pi : V -> V`
+    # and a per-sequence active trigger subset of size `k_active = min(V, max(4, T // 4))` so
+    # repeated bigrams occur ~2-4x per sequence at EVERY context length T in {16, 64, 256}
+    # (at T=256, k_active = V = full vocabulary!). Random per-sequence 0/1 phase shift ensures
+    # no fixed-parity shortcut exists. Held-out eval remains 100% strict single-query induction.
     pi = torch.randint(0, vocab_size, (batch_size, vocab_size), generator=rng, device=device)
-    seq = torch.empty((batch_size, T + 1), dtype=torch.long, device=device)
-    seq[:, 0] = torch.randint(0, vocab_size, (batch_size,), generator=rng, device=device)
-    row_idx = torch.arange(batch_size, device=device)
-    # Generate autoregressive stream: deterministic in-context bigram transitions with 75% prob
-    # (so 2-layer induction heads get dense multi-position next-token gradient at EVERY T,
-    # while 1-layer attention still cannot perform content-matched shift-by-1 lookup!)
-    u = torch.rand((batch_size, T), generator=rng, device=device)
-    rand_toks = torch.randint(0, vocab_size, (batch_size, T), generator=rng, device=device)
-    for t in range(T):
-        prev = seq[:, t]
-        mapped = pi[row_idx, prev]
-        use_map = u[:, t] < 0.75
-        seq[:, t + 1] = torch.where(use_map, mapped, rand_toks[:, t])
+    k_active = min(vocab_size, max(4, T // 4))
+    # Sample k_active random distinct-ish tokens per sequence from full vocab [0, V)
+    active_pool = torch.randint(0, vocab_size, (batch_size, k_active), generator=rng, device=device)
+    n_pairs = (T + 2) // 2
+    pool_idx = torch.randint(0, k_active, (batch_size, n_pairs), generator=rng, device=device)
+    triggers = torch.gather(active_pool, 1, pool_idx)
+    targets = torch.gather(pi, 1, triggers)
+    pairs = torch.stack((triggers, targets), dim=-1).reshape(batch_size, 2 * n_pairs)  # [B, >= T+2]
+
+    # Random per-sequence phase shift in {0, 1} so no fixed-parity shortcut exists
+    offsets = torch.randint(0, 2, (batch_size, 1), generator=rng, device=device)
+    pos = torch.arange(T + 1, device=device).unsqueeze(0) + offsets  # [B, T+1]
+    seq = torch.gather(pairs, 1, pos)
     return seq
 
 
@@ -1095,7 +1102,7 @@ def run_sweep3_rope_alltok_transformer(
     exported_model: CausalRoPEInductionTransformer | None = None
     exported_T = 16
 
-    for T, n_steps in ((16, 1000), (64, 1500), (256, 2000)):
+    for T, n_steps in ((16, 800), (64, 1000), (256, 1500)):
         l2_aw_accs, l2_aw_hits = [], []
         l1_aw_accs = []
         l2_sgd_accs = []
