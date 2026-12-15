@@ -238,6 +238,86 @@ class VerifyBundleTest(unittest.TestCase):
             self.assertTrue(clean_ok["ok"], f"Honest findings rejected: {clean_ok}")
             self.assertTrue(clean_ok["checks"]["finding_honesty"])
 
+    def test_four_pillar_family_sampling_and_forgeries(self) -> None:
+        import family_sampler as fs
+
+        spec = "OpenTheory.Theorems.Optimization.DemoFamily"
+        rng1 = fs.derive_family_rng(spec, "region")
+        rng2 = fs.derive_family_rng(spec, "region")
+        self.assertEqual([rng1.random() for _ in range(5)], [rng2.random() for _ in range(5)])
+
+        ratios = [1.05 + 0.03 * i for i in range(20)]  # max = 1.62
+        receipt = fs.make_family_sampling_receipt(
+            spec_ref=spec,
+            n_region_draws=20,
+            n_seeds=5,
+            ratios=ratios,
+            violations=0,
+            bound_direction="upper",
+            boundary_probes=[{"dropped_hypothesis": "wd < 1/Lambda", "observed_break": True}],
+            extrapolation_probes=[{"scale_mult": 4, "bound_satisfied": True, "tightness_ratio": 1.62}],
+        )
+        ok, errs = vb.check_findings_honesty({
+            "findings": [{
+                "target_id": "t.fuzzed",
+                "claim_kind": "quantitative_bound",
+                "bound_satisfied": True,
+                "task_learned": True,
+                "empirical_lhs": 1.0,
+                "proved_rhs": 1.62,
+                "tightness_ratio": 1.62,
+                "family_sampling": receipt,
+            }]
+        })
+        self.assertTrue(ok, f"Valid 4-pillar receipt rejected: {errs}")
+
+        # Forgery A: hiding violations while claiming bound_satisfied=True
+        bad_viol = dict(receipt, violations=1)
+        ok_v, _ = vb.check_findings_honesty({
+            "findings": [{
+                "target_id": "t.fuzzed",
+                "claim_kind": "quantitative_bound",
+                "bound_satisfied": True,
+                "task_learned": True,
+                "empirical_lhs": 1.0,
+                "proved_rhs": 1.62,
+                "tightness_ratio": 1.62,
+                "family_sampling": bad_viol,
+            }]
+        })
+        self.assertFalse(ok_v)
+
+        # Forgery B: reporting median as tightness_ratio instead of worst_case
+        ok_m, _ = vb.check_findings_honesty({
+            "findings": [{
+                "target_id": "t.fuzzed",
+                "claim_kind": "quantitative_bound",
+                "bound_satisfied": True,
+                "task_learned": True,
+                "empirical_lhs": 1.0,
+                "proved_rhs": 1.25,
+                "tightness_ratio": 1.25,
+                "family_sampling": receipt,
+            }]
+        })
+        self.assertFalse(ok_m)
+
+        # Forgery C: fewer than 10 region draws
+        bad_n = dict(receipt, n_region_draws=3)
+        ok_n, _ = vb.check_findings_honesty({
+            "findings": [{
+                "target_id": "t.fuzzed",
+                "claim_kind": "quantitative_bound",
+                "bound_satisfied": True,
+                "task_learned": True,
+                "empirical_lhs": 1.0,
+                "proved_rhs": 1.62,
+                "tightness_ratio": 1.62,
+                "family_sampling": bad_n,
+            }]
+        })
+        self.assertFalse(ok_n)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -118,6 +118,63 @@ def check_findings_honesty(mdata: dict[str, Any]) -> tuple[bool, list[str]]:
     if any(k in mdata for k in ("tightness_ratio", "claim_kind", "proved_rhs", "empirical_lhs", "task_learned")):
         _audit_entry("metrics", mdata)
 
+    # Audit optional 4-pillar `family_sampling` receipts (region fuzzing, distributional tightness,
+    # drop-one boundary stress probes, and scale-extrapolation probes) whenever declared.
+    def _audit_family_sampling(label: str, owner: dict[str, Any]) -> None:
+        fs = owner.get("family_sampling")
+        if fs is None:
+            return
+        if not isinstance(fs, dict):
+            errors.append(f"{label}: family_sampling must be a JSON object")
+            return
+        if fs.get("seed_derivation") != "sha256(spec_ref)":
+            errors.append(f"{label}: family_sampling.seed_derivation must be 'sha256(spec_ref)'")
+        n_draws = fs.get("n_region_draws")
+        if not isinstance(n_draws, int) or isinstance(n_draws, bool) or n_draws < 10:
+            errors.append(f"{label}: family_sampling.n_region_draws must be an integer >= 10 (got {n_draws!r})")
+        viol = fs.get("violations")
+        if not isinstance(viol, int) or isinstance(viol, bool) or viol < 0:
+            errors.append(f"{label}: family_sampling.violations must be a non-negative integer (got {viol!r})")
+        elif owner.get("bound_satisfied") is True and viol > 0:
+            errors.append(f"{label}: claims bound_satisfied=true despite family_sampling.violations={viol}")
+        td = fs.get("tightness_distribution")
+        if td is not None:
+            if not isinstance(td, dict):
+                errors.append(f"{label}: tightness_distribution must be a JSON object")
+            else:
+                req_keys = ("min", "median", "p95", "max", "worst_case")
+                if not all(_is_finite_number(td.get(k)) for k in req_keys):
+                    errors.append(f"{label}: tightness_distribution missing finite {req_keys}")
+                else:
+                    mn, med, p95, mx, wc = (float(td[k]) for k in req_keys)
+                    direction = str(td.get("bound_direction") or owner.get("bound_direction") or "upper")
+                    if direction == "lower":
+                        if not (mn <= p95 + 1e-6 and mn <= med + 1e-6 and med <= mx + 1e-6):
+                            errors.append(f"{label}: invalid lower-bound quantiles min={mn}, p95={p95}, median={med}, max={mx}")
+                        if abs(wc - mn) > 1e-5:
+                            errors.append(f"{label}: lower-bound worst_case={wc} disagrees with min={mn}")
+                    else:
+                        if not (mn <= med + 1e-6 and med <= p95 + 1e-6 and p95 <= mx + 1e-6):
+                            errors.append(f"{label}: invalid upper-bound quantiles min={mn}, median={med}, p95={p95}, max={mx}")
+                        if abs(wc - mx) > 1e-5:
+                            errors.append(f"{label}: upper-bound worst_case={wc} disagrees with max={mx}")
+                    if _is_finite_number(owner.get("tightness_ratio")):
+                        got_r = float(owner["tightness_ratio"])
+                        if abs(got_r - wc) > max(1e-2, 2e-2 * max(1.0, abs(wc))):
+                            errors.append(
+                                f"{label}: finding tightness_ratio={got_r} disagrees with family_sampling worst_case={wc}"
+                            )
+        for probe_key in ("boundary_probes", "extrapolation_probes"):
+            probes = fs.get(probe_key)
+            if probes is not None and not isinstance(probes, list):
+                errors.append(f"{label}: family_sampling.{probe_key} must be a list")
+
+    if isinstance(findings, list):
+        for i, f in enumerate(findings):
+            if isinstance(f, dict):
+                _audit_family_sampling(f"finding:{f.get('target_id') or i}", f)
+    _audit_family_sampling("metrics", mdata)
+
     # Also cross-check explicit (rhs, lhs, ratio) triples inside `suites[]` (e.g. flagship suite format)
     suite_triples = (
         ("proved_archcut_rhs", "emp_out_defect", "archcut_tightness_ratio"),
