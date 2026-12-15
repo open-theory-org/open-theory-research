@@ -1,0 +1,35 @@
+{
+  "all_dyadic_parity_ok": true,
+  "all_structure_types_ok": true,
+  "checker": "/srv/opentheory/TorchLean/.lake/build/bin/verify",
+  "checks": [
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 0.0,
+      "model": "TwoLayerCausalInduction_IsolatedKey_T16",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 0.0,
+      "model": "TwoLayerCausalInduction_FullBleed_T16",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 9.325873406851315e-15,
+      "float64_max_abs_diff": 1.7763568394002505e-14,
+      "model": "FullParam_CausalTransformer_L2_H4_D64_T16",
+      "single_seq_export_diff": 1.1819948011471126e-06,
+      "structure_ok": true,
+      "types_ok": true
+    }
+  ],
+  "format": "torchlean.verification.v1",
+  "models_checked": 3,
+  "ok": true
+}

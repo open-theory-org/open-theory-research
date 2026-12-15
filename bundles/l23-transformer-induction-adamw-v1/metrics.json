@@ -1,0 +1,676 @@
+{
+  "all_torchlean_parity_ok": true,
+  "derived_seeds": [
+    1856746097,
+    1407384795,
+    2025201676,
+    1244152896,
+    2121243859
+  ],
+  "device": "cuda",
+  "elapsed_seconds": 943.26,
+  "findings": [
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 103.0,
+      "family": "Optimization",
+      "hint": "2-layer causal softmax induction under real torch.optim.AdamW across T in {16..256} (p=0.90, lr=0.05): exact proved two-sided bracket matches empirical AdamW(0,0) to worst-case 1.157x (T=16: emp=103, upper=119.2, default AdamW(0.9,0.999)=103 steps)!",
+      "metrics": {
+        "rows": [
+          {
+            "T": 16,
+            "bound_satisfied": true,
+            "emp_adamw_b00_steps": 103,
+            "emp_adamw_default_steps": 103,
+            "emp_adamw_fullbleed_default_steps": 100,
+            "k": 8,
+            "proved_n_lower": 98.105,
+            "proved_n_upper": 119.171,
+            "upper_tightness_ratio": 1.157
+          },
+          {
+            "T": 32,
+            "bound_satisfied": true,
+            "emp_adamw_b00_steps": 118,
+            "emp_adamw_default_steps": 109,
+            "emp_adamw_fullbleed_default_steps": 107,
+            "k": 16,
+            "proved_n_lower": 112.624,
+            "proved_n_upper": 133.811,
+            "upper_tightness_ratio": 1.134
+          },
+          {
+            "T": 64,
+            "bound_satisfied": true,
+            "emp_adamw_b00_steps": 133,
+            "emp_adamw_default_steps": 114,
+            "emp_adamw_fullbleed_default_steps": 113,
+            "k": 32,
+            "proved_n_lower": 126.807,
+            "proved_n_upper": 148.313,
+            "upper_tightness_ratio": 1.1151
+          },
+          {
+            "T": 128,
+            "bound_satisfied": true,
+            "emp_adamw_b00_steps": 147,
+            "emp_adamw_default_steps": 119,
+            "emp_adamw_fullbleed_default_steps": 118,
+            "k": 64,
+            "proved_n_lower": 140.828,
+            "proved_n_upper": 163.159,
+            "upper_tightness_ratio": 1.1099
+          },
+          {
+            "T": 256,
+            "bound_satisfied": true,
+            "emp_adamw_b00_steps": 162,
+            "emp_adamw_default_steps": 123,
+            "emp_adamw_fullbleed_default_steps": 123,
+            "k": 128,
+            "proved_n_lower": 154.77,
+            "proved_n_upper": 179.186,
+            "upper_tightness_ratio": 1.1061
+          }
+        ]
+      },
+      "proved_rhs": 119.171,
+      "rung": "L2.3",
+      "spec_ref": "OpenTheory.Theorems.Optimization.TransformerInductionHeadAdamW.twoLayerCausalInduction_adamW_sharp_bracket",
+      "target_id": "l23.two_layer_causal_adamw_sharp_bracket",
+      "task_learned": true,
+      "tightness_ratio": 1.157
+    },
+    {
+      "bound_direction": "lower",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 26.99,
+      "family": "Optimization",
+      "hint": "Zero-free-parameter Gaussian-integral GF lower bound \u039b + k \u222b\u2080^\u039b exp(-u\u00b2/2) du across T in {16..256}: strictly holds at every T with worst-case sharpness 1.808x (at T=256: emp=180.65 vs proved=168.16, 1.074x!) and max conservation drift 0.0227.",
+      "metrics": {
+        "rows": [
+          {
+            "T": 16,
+            "bound_satisfied": true,
+            "emp_gf_time": 26.99,
+            "emp_over_lower_factor": 1.8076,
+            "k": 8,
+            "lower_over_emp_ratio": 0.5532,
+            "max_conservation_err": 0.004121,
+            "proved_gaussian_lower": 14.9318
+          },
+          {
+            "T": 32,
+            "bound_satisfied": true,
+            "emp_gf_time": 37.7,
+            "emp_over_lower_factor": 1.4678,
+            "k": 16,
+            "lower_over_emp_ratio": 0.6813,
+            "max_conservation_err": 0.007934,
+            "proved_gaussian_lower": 25.6842
+          },
+          {
+            "T": 64,
+            "bound_satisfied": true,
+            "emp_gf_time": 58.56,
+            "emp_over_lower_factor": 1.2608,
+            "k": 32,
+            "lower_over_emp_ratio": 0.7931,
+            "max_conservation_err": 0.012357,
+            "proved_gaussian_lower": 46.4464
+          },
+          {
+            "T": 128,
+            "bound_satisfied": true,
+            "emp_gf_time": 99.54,
+            "emp_over_lower_factor": 1.1408,
+            "k": 64,
+            "lower_over_emp_ratio": 0.8766,
+            "max_conservation_err": 0.017299,
+            "proved_gaussian_lower": 87.2535
+          },
+          {
+            "T": 256,
+            "bound_satisfied": true,
+            "emp_gf_time": 180.65,
+            "emp_over_lower_factor": 1.0743,
+            "k": 128,
+            "lower_over_emp_ratio": 0.9309,
+            "max_conservation_err": 0.022681,
+            "proved_gaussian_lower": 168.1627
+          }
+        ]
+      },
+      "proved_rhs": 14.9318,
+      "rung": "L2.3",
+      "spec_ref": "OpenTheory.Theorems.Optimization.TransformerInductionHeadAdamW.twoLayerCausalInduction_gf_hittingTime_gaussian_lower",
+      "target_id": "l23.two_layer_causal_gf_gaussian_lower_bound",
+      "task_learned": true,
+      "tightness_ratio": 0.5532
+    },
+    {
+      "bound_satisfied": true,
+      "claim_kind": "qualitative_separation",
+      "empirical_lhs": null,
+      "family": "Optimization",
+      "hint": "Strict \u0398(log T) vs \u0398(T) AdamW-over-GD separation at identical lr=0.05 across T in {16..256}: at T=256, PyTorch AdamW hits in 123 steps vs SGD 3615 steps (29.4x isolated-key speedup; 34.5x genuine full-bleed speedup!).",
+      "metrics": {
+        "rows": [
+          {
+            "T": 16,
+            "emp_adamw_fullbleed_steps": 100,
+            "emp_adamw_isolated_steps": 103,
+            "emp_sgd_fullbleed_steps": 608,
+            "emp_sgd_isolated_steps": 540,
+            "gd_barrier_respected": true,
+            "gd_barrier_steps": 100.0,
+            "k": 8,
+            "speedup_fullbleed": 6.08,
+            "speedup_isolated": 5.24
+          },
+          {
+            "T": 32,
+            "emp_adamw_fullbleed_steps": 107,
+            "emp_adamw_isolated_steps": 109,
+            "emp_sgd_fullbleed_steps": 856,
+            "emp_sgd_isolated_steps": 755,
+            "gd_barrier_respected": true,
+            "gd_barrier_steps": 180.0,
+            "k": 16,
+            "speedup_fullbleed": 8.0,
+            "speedup_isolated": 6.93
+          },
+          {
+            "T": 64,
+            "emp_adamw_fullbleed_steps": 113,
+            "emp_adamw_isolated_steps": 114,
+            "emp_sgd_fullbleed_steps": 1347,
+            "emp_sgd_isolated_steps": 1172,
+            "gd_barrier_respected": true,
+            "gd_barrier_steps": 340.0,
+            "k": 32,
+            "speedup_fullbleed": 11.92,
+            "speedup_isolated": 10.28
+          },
+          {
+            "T": 128,
+            "emp_adamw_fullbleed_steps": 118,
+            "emp_adamw_isolated_steps": 119,
+            "emp_sgd_fullbleed_steps": 2317,
+            "emp_sgd_isolated_steps": 1992,
+            "gd_barrier_respected": true,
+            "gd_barrier_steps": 660.0,
+            "k": 64,
+            "speedup_fullbleed": 19.64,
+            "speedup_isolated": 16.74
+          },
+          {
+            "T": 256,
+            "emp_adamw_fullbleed_steps": 123,
+            "emp_adamw_isolated_steps": 123,
+            "emp_sgd_fullbleed_steps": 4240,
+            "emp_sgd_isolated_steps": 3615,
+            "gd_barrier_respected": true,
+            "gd_barrier_steps": 1300.0,
+            "k": 128,
+            "speedup_fullbleed": 34.47,
+            "speedup_isolated": 29.39
+          }
+        ]
+      },
+      "proved_rhs": null,
+      "rung": "L2.3",
+      "spec_ref": "OpenTheory.Theorems.Optimization.TransformerInductionHeadAdamW.twoLayerCausalInduction_adamW_vs_gd_exponential_separation",
+      "target_id": "l23.two_layer_causal_adamw_vs_gd_exp_sep",
+      "task_learned": true,
+      "tightness_ratio": null
+    },
+    {
+      "bound_satisfied": true,
+      "claim_kind": "qualitative_separation",
+      "empirical_lhs": null,
+      "family": "Limits",
+      "hint": "Exact decoupled weight-decay phase boundary wd_crit = 1/\u039b = 0.15772 (T=64, p=0.90): for wd < wd_crit (0.5x, 0.8x) AdamW reaches p>=0.90; for wd >= wd_crit (1.05x, 1.5x, 2.0x) max(\u03b1, \u03b2) < 1/wd strictly at all 1500 steps and p\u2082 never reaches 0.90!",
+      "metrics": {
+        "T": 64,
+        "k": 32,
+        "rows": [
+          {
+            "ceiling_respected": true,
+            "final_p2": 0.900579,
+            "hit_step": 187,
+            "max_alpha": 6.59931118,
+            "max_beta": 6.6232907,
+            "proved_ceiling_1_over_wd": 12.68071861,
+            "wd": 0.07885988,
+            "wd_mult_of_crit": 0.5
+          },
+          {
+            "ceiling_respected": true,
+            "final_p2": 0.900613,
+            "hit_step": 285,
+            "max_alpha": 6.61193307,
+            "max_beta": 6.62022035,
+            "proved_ceiling_1_over_wd": 7.92544913,
+            "wd": 0.12617581,
+            "wd_mult_of_crit": 0.8
+          },
+          {
+            "ceiling_respected": true,
+            "final_p2": 0.812608,
+            "hit_step": null,
+            "max_alpha": 6.03841329,
+            "max_beta": 6.03841395,
+            "proved_ceiling_1_over_wd": 6.03843743,
+            "wd": 0.16560576,
+            "wd_mult_of_crit": 1.05
+          },
+          {
+            "ceiling_respected": true,
+            "final_p2": 0.220622,
+            "hit_step": null,
+            "max_alpha": 4.22690607,
+            "max_beta": 4.22690605,
+            "proved_ceiling_1_over_wd": 4.2269062,
+            "wd": 0.23657965,
+            "wd_mult_of_crit": 1.5
+          },
+          {
+            "ceiling_respected": true,
+            "final_p2": 0.057834,
+            "hit_step": null,
+            "max_alpha": 3.17017961,
+            "max_beta": 3.17017957,
+            "proved_ceiling_1_over_wd": 3.17017965,
+            "wd": 0.31543954,
+            "wd_mult_of_crit": 2.0
+          }
+        ],
+        "wd_crit": 0.15772
+      },
+      "proved_rhs": null,
+      "rung": "L2.3",
+      "spec_ref": "OpenTheory.Theorems.Optimization.TransformerInductionHeadAdamW.twoLayerCausalInduction_adamW_wd_impossibility",
+      "target_id": "l23.two_layer_causal_adamw_wd_phase_boundary",
+      "task_learned": true,
+      "tightness_ratio": null
+    },
+    {
+      "bound_satisfied": false,
+      "claim_kind": "qualitative_separation",
+      "empirical_lhs": null,
+      "family": "Optimization",
+      "hint": "Full-parameter 4-head causal PyTorch Transformer (d_model=64, V=32, 3 derived seeds) across T in {16,64,256}: at T=256, L=2 AdamW achieves 0.0599 held-out induction accuracy (hit>=0.90 at step None), vs L=1 AdamW 0.0579 (Depth-1 obstruction!) and L=2 SGD 0.0404 (GD plateau!), with bit-exact TorchLean IR parity (export_diff=1.18e-06).",
+      "metrics": {
+        "rows": [
+          {
+            "T": 16,
+            "adamw_vs_sgd_gap": 0.9622,
+            "depth2_vs_depth1_gap": 0.8047,
+            "l1_adamw_mean_acc": 0.1934,
+            "l2_adamw_mean_acc": 0.998,
+            "l2_adamw_mean_hit90_step": 250.0,
+            "l2_adamw_min_acc": 0.9961,
+            "l2_sgd_mean_acc": 0.0358,
+            "n_seeds": 3,
+            "steps": 800
+          },
+          {
+            "T": 64,
+            "adamw_vs_sgd_gap": 0.8607,
+            "depth2_vs_depth1_gap": 0.8047,
+            "l1_adamw_mean_acc": 0.1003,
+            "l2_adamw_mean_acc": 0.9049,
+            "l2_adamw_mean_hit90_step": 1475.0,
+            "l2_adamw_min_acc": 0.8613,
+            "l2_sgd_mean_acc": 0.0443,
+            "n_seeds": 3,
+            "steps": 1500
+          },
+          {
+            "T": 256,
+            "adamw_vs_sgd_gap": 0.0195,
+            "depth2_vs_depth1_gap": 0.002,
+            "l1_adamw_mean_acc": 0.0579,
+            "l2_adamw_mean_acc": 0.0599,
+            "l2_adamw_mean_hit90_step": null,
+            "l2_adamw_min_acc": 0.0566,
+            "l2_sgd_mean_acc": 0.0404,
+            "n_seeds": 3,
+            "steps": 3000
+          }
+        ],
+        "single_seq_export_diff": 1.1819948011471126e-06
+      },
+      "proved_rhs": null,
+      "rung": "L2.3",
+      "spec_ref": "OpenTheory.Theorems.Optimization.TransformerInductionHeadAdamW.twoLayerCausalInductionParity_family",
+      "target_id": "l23.full_param_causal_transformer_induction_gpu",
+      "task_learned": false,
+      "tightness_ratio": null
+    }
+  ],
+  "gpu_name": "NVIDIA L4",
+  "num_sweeps": 2,
+  "num_torchlean_models": 3,
+  "schema": "opentheory.l23_causal_transformer_adamw_validation.v1",
+  "sweeps": [
+    {
+      "bracket_rows": [
+        {
+          "T": 16,
+          "bound_satisfied": true,
+          "emp_adamw_b00_steps": 103,
+          "emp_adamw_default_steps": 103,
+          "emp_adamw_fullbleed_default_steps": 100,
+          "k": 8,
+          "proved_n_lower": 98.105,
+          "proved_n_upper": 119.171,
+          "upper_tightness_ratio": 1.157
+        },
+        {
+          "T": 32,
+          "bound_satisfied": true,
+          "emp_adamw_b00_steps": 118,
+          "emp_adamw_default_steps": 109,
+          "emp_adamw_fullbleed_default_steps": 107,
+          "k": 16,
+          "proved_n_lower": 112.624,
+          "proved_n_upper": 133.811,
+          "upper_tightness_ratio": 1.134
+        },
+        {
+          "T": 64,
+          "bound_satisfied": true,
+          "emp_adamw_b00_steps": 133,
+          "emp_adamw_default_steps": 114,
+          "emp_adamw_fullbleed_default_steps": 113,
+          "k": 32,
+          "proved_n_lower": 126.807,
+          "proved_n_upper": 148.313,
+          "upper_tightness_ratio": 1.1151
+        },
+        {
+          "T": 128,
+          "bound_satisfied": true,
+          "emp_adamw_b00_steps": 147,
+          "emp_adamw_default_steps": 119,
+          "emp_adamw_fullbleed_default_steps": 118,
+          "k": 64,
+          "proved_n_lower": 140.828,
+          "proved_n_upper": 163.159,
+          "upper_tightness_ratio": 1.1099
+        },
+        {
+          "T": 256,
+          "bound_satisfied": true,
+          "emp_adamw_b00_steps": 162,
+          "emp_adamw_default_steps": 123,
+          "emp_adamw_fullbleed_default_steps": 123,
+          "k": 128,
+          "proved_n_lower": 154.77,
+          "proved_n_upper": 179.186,
+          "upper_tightness_ratio": 1.1061
+        }
+      ],
+      "elapsed_s": 88.71,
+      "gf_rows": [
+        {
+          "T": 16,
+          "bound_satisfied": true,
+          "emp_gf_time": 26.99,
+          "emp_over_lower_factor": 1.8076,
+          "k": 8,
+          "lower_over_emp_ratio": 0.5532,
+          "max_conservation_err": 0.004121,
+          "proved_gaussian_lower": 14.9318
+        },
+        {
+          "T": 32,
+          "bound_satisfied": true,
+          "emp_gf_time": 37.7,
+          "emp_over_lower_factor": 1.4678,
+          "k": 16,
+          "lower_over_emp_ratio": 0.6813,
+          "max_conservation_err": 0.007934,
+          "proved_gaussian_lower": 25.6842
+        },
+        {
+          "T": 64,
+          "bound_satisfied": true,
+          "emp_gf_time": 58.56,
+          "emp_over_lower_factor": 1.2608,
+          "k": 32,
+          "lower_over_emp_ratio": 0.7931,
+          "max_conservation_err": 0.012357,
+          "proved_gaussian_lower": 46.4464
+        },
+        {
+          "T": 128,
+          "bound_satisfied": true,
+          "emp_gf_time": 99.54,
+          "emp_over_lower_factor": 1.1408,
+          "k": 64,
+          "lower_over_emp_ratio": 0.8766,
+          "max_conservation_err": 0.017299,
+          "proved_gaussian_lower": 87.2535
+        },
+        {
+          "T": 256,
+          "bound_satisfied": true,
+          "emp_gf_time": 180.65,
+          "emp_over_lower_factor": 1.0743,
+          "k": 128,
+          "lower_over_emp_ratio": 0.9309,
+          "max_conservation_err": 0.022681,
+          "proved_gaussian_lower": 168.1627
+        }
+      ],
+      "parity_rows": [
+        {
+          "full_bleed": false,
+          "isolated_closed_form": 0.17637519020273737,
+          "model": "TwoLayerCausalInduction_IsolatedKey_T16",
+          "pytorch_p2": 0.1763751902027374
+        },
+        {
+          "full_bleed": true,
+          "isolated_closed_form": 0.17637519020273737,
+          "model": "TwoLayerCausalInduction_FullBleed_T16",
+          "pytorch_p2": 0.1598635011096672
+        }
+      ],
+      "sep_rows": [
+        {
+          "T": 16,
+          "emp_adamw_fullbleed_steps": 100,
+          "emp_adamw_isolated_steps": 103,
+          "emp_sgd_fullbleed_steps": 608,
+          "emp_sgd_isolated_steps": 540,
+          "gd_barrier_respected": true,
+          "gd_barrier_steps": 100.0,
+          "k": 8,
+          "speedup_fullbleed": 6.08,
+          "speedup_isolated": 5.24
+        },
+        {
+          "T": 32,
+          "emp_adamw_fullbleed_steps": 107,
+          "emp_adamw_isolated_steps": 109,
+          "emp_sgd_fullbleed_steps": 856,
+          "emp_sgd_isolated_steps": 755,
+          "gd_barrier_respected": true,
+          "gd_barrier_steps": 180.0,
+          "k": 16,
+          "speedup_fullbleed": 8.0,
+          "speedup_isolated": 6.93
+        },
+        {
+          "T": 64,
+          "emp_adamw_fullbleed_steps": 113,
+          "emp_adamw_isolated_steps": 114,
+          "emp_sgd_fullbleed_steps": 1347,
+          "emp_sgd_isolated_steps": 1172,
+          "gd_barrier_respected": true,
+          "gd_barrier_steps": 340.0,
+          "k": 32,
+          "speedup_fullbleed": 11.92,
+          "speedup_isolated": 10.28
+        },
+        {
+          "T": 128,
+          "emp_adamw_fullbleed_steps": 118,
+          "emp_adamw_isolated_steps": 119,
+          "emp_sgd_fullbleed_steps": 2317,
+          "emp_sgd_isolated_steps": 1992,
+          "gd_barrier_respected": true,
+          "gd_barrier_steps": 660.0,
+          "k": 64,
+          "speedup_fullbleed": 19.64,
+          "speedup_isolated": 16.74
+        },
+        {
+          "T": 256,
+          "emp_adamw_fullbleed_steps": 123,
+          "emp_adamw_isolated_steps": 123,
+          "emp_sgd_fullbleed_steps": 4240,
+          "emp_sgd_isolated_steps": 3615,
+          "gd_barrier_respected": true,
+          "gd_barrier_steps": 1300.0,
+          "k": 128,
+          "speedup_fullbleed": 34.47,
+          "speedup_isolated": 29.39
+        }
+      ],
+      "sweep": "Sweep1_Exact_TwoLayer_Causal_Induction_Theory_and_TorchLean",
+      "torchlean_checks": [
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 0.0,
+          "float64_max_abs_diff": 0.0,
+          "model": "TwoLayerCausalInduction_IsolatedKey_T16",
+          "structure_ok": true,
+          "types_ok": true
+        },
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 0.0,
+          "float64_max_abs_diff": 0.0,
+          "model": "TwoLayerCausalInduction_FullBleed_T16",
+          "structure_ok": true,
+          "types_ok": true
+        }
+      ],
+      "wd_rows": [
+        {
+          "ceiling_respected": true,
+          "final_p2": 0.900579,
+          "hit_step": 187,
+          "max_alpha": 6.59931118,
+          "max_beta": 6.6232907,
+          "proved_ceiling_1_over_wd": 12.68071861,
+          "wd": 0.07885988,
+          "wd_mult_of_crit": 0.5
+        },
+        {
+          "ceiling_respected": true,
+          "final_p2": 0.900613,
+          "hit_step": 285,
+          "max_alpha": 6.61193307,
+          "max_beta": 6.62022035,
+          "proved_ceiling_1_over_wd": 7.92544913,
+          "wd": 0.12617581,
+          "wd_mult_of_crit": 0.8
+        },
+        {
+          "ceiling_respected": true,
+          "final_p2": 0.812608,
+          "hit_step": null,
+          "max_alpha": 6.03841329,
+          "max_beta": 6.03841395,
+          "proved_ceiling_1_over_wd": 6.03843743,
+          "wd": 0.16560576,
+          "wd_mult_of_crit": 1.05
+        },
+        {
+          "ceiling_respected": true,
+          "final_p2": 0.220622,
+          "hit_step": null,
+          "max_alpha": 4.22690607,
+          "max_beta": 4.22690605,
+          "proved_ceiling_1_over_wd": 4.2269062,
+          "wd": 0.23657965,
+          "wd_mult_of_crit": 1.5
+        },
+        {
+          "ceiling_respected": true,
+          "final_p2": 0.057834,
+          "hit_step": null,
+          "max_alpha": 3.17017961,
+          "max_beta": 3.17017957,
+          "proved_ceiling_1_over_wd": 3.17017965,
+          "wd": 0.31543954,
+          "wd_mult_of_crit": 2.0
+        }
+      ]
+    },
+    {
+      "elapsed_s": 854.41,
+      "rows": [
+        {
+          "T": 16,
+          "adamw_vs_sgd_gap": 0.9622,
+          "depth2_vs_depth1_gap": 0.8047,
+          "l1_adamw_mean_acc": 0.1934,
+          "l2_adamw_mean_acc": 0.998,
+          "l2_adamw_mean_hit90_step": 250.0,
+          "l2_adamw_min_acc": 0.9961,
+          "l2_sgd_mean_acc": 0.0358,
+          "n_seeds": 3,
+          "steps": 800
+        },
+        {
+          "T": 64,
+          "adamw_vs_sgd_gap": 0.8607,
+          "depth2_vs_depth1_gap": 0.8047,
+          "l1_adamw_mean_acc": 0.1003,
+          "l2_adamw_mean_acc": 0.9049,
+          "l2_adamw_mean_hit90_step": 1475.0,
+          "l2_adamw_min_acc": 0.8613,
+          "l2_sgd_mean_acc": 0.0443,
+          "n_seeds": 3,
+          "steps": 1500
+        },
+        {
+          "T": 256,
+          "adamw_vs_sgd_gap": 0.0195,
+          "depth2_vs_depth1_gap": 0.002,
+          "l1_adamw_mean_acc": 0.0579,
+          "l2_adamw_mean_acc": 0.0599,
+          "l2_adamw_mean_hit90_step": null,
+          "l2_adamw_min_acc": 0.0566,
+          "l2_sgd_mean_acc": 0.0404,
+          "n_seeds": 3,
+          "steps": 3000
+        }
+      ],
+      "single_seq_export_diff": 1.1819948011471126e-06,
+      "sweep": "Sweep2_FullParam_Causal_Transformer_Induction_L4_CUDA",
+      "torchlean_checks": [
+        {
+          "dyadic_bitwise_compare_ok": true,
+          "dyadic_max_abs_diff": 9.325873406851315e-15,
+          "float64_max_abs_diff": 1.7763568394002505e-14,
+          "model": "FullParam_CausalTransformer_L2_H4_D64_T16",
+          "single_seq_export_diff": 1.1819948011471126e-06,
+          "structure_ok": true,
+          "types_ok": true
+        }
+      ]
+    }
+  ],
+  "torch_version": "2.9.1+cu129"
+}

@@ -1,0 +1,42 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "41d5f1bd5b58583985f50bb5bfae79174eade6b5c9b439d08c0e354875cc22b1",
+  "counterexample_found": false,
+  "created_at": "2026-12-15T03:58:56Z",
+  "exp_id": "l23-transformer-induction-adamw-v1",
+  "files_sha256": {
+    "experiment_script.py": "08d4fa3334ef1d313e6350d2be3cf50e9f7cac1cd2b7dd7a0806fa59c3aae456",
+    "metrics.json": "8d829a6ca050f4335b475efddd321f673cbe262a553f833b45521b2d7d7c682d",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "8153966bea363e9fed641545607754d6a6d85b75fc708e7fd625c20608d0492c",
+    "torchlean_verify.json": "03808af804abf7cb4fa3e5f94428ad9103363090927723fa34069cb98dbfb298"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1856746097,
+      1407384795,
+      2025201676,
+      1244152896,
+      2121243859
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "e85f9d7",
+    "script_exit_code": 0,
+    "seed": 1856746097,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Export.Core.TransformerInductionHeadAdamW",
+  "target_id": "l23.two_layer_causal_transformer_adamw",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

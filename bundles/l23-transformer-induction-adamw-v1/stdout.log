@@ -1,0 +1,12 @@
+[l23-gpu-suite] device=cuda (NVIDIA L4) seeds=[1856746097, 1407384795, 2025201676, 1244152896, 2121243859]
+[l23-gpu-suite] Sweep 1 done in 88.71s
+[l23-gpu] T=16: L2-AdamW=0.9980 (hit90=250.0), L1-AdamW=0.1934, L2-SGD=0.0358
+[l23-gpu] T=64: L2-AdamW=0.9049 (hit90=1475.0), L1-AdamW=0.1003, L2-SGD=0.0443
+[l23-gpu] T=256: L2-AdamW=0.0599 (hit90=None), L1-AdamW=0.0579, L2-SGD=0.0404
+[l23-gpu-suite] Sweep 2 done in 854.41s
+[l23-gpu-suite] COMPLETE in 943.26s | torchlean_models=3 parity_ok=True | findings=5
+  - l23.two_layer_causal_adamw_sharp_bracket: learned=True sat=True ratio=1.157 | 2-layer causal softmax induction under real torch.optim.AdamW across T in {16..256} (p=0.90, lr=0.05): exact p
+  - l23.two_layer_causal_gf_gaussian_lower_bound: learned=True sat=True ratio=0.5532 | Zero-free-parameter Gaussian-integral GF lower bound Λ + k ∫₀^Λ exp(-u²/2) du across T in {16..256}: strictly 
+  - l23.two_layer_causal_adamw_vs_gd_exp_sep: learned=True sat=True ratio=None | Strict Θ(log T) vs Θ(T) AdamW-over-GD separation at identical lr=0.05 across T in {16..256}: at T=256, PyTorch
+  - l23.two_layer_causal_adamw_wd_phase_boundary: learned=True sat=True ratio=None | Exact decoupled weight-decay phase boundary wd_crit = 1/Λ = 0.15772 (T=64, p=0.90): for wd < wd_crit (0.5x, 0.
+  - l23.full_param_causal_transformer_induction_gpu: learned=False sat=False ratio=None | Full-parameter 4-head causal PyTorch Transformer (d_model=64, V=32, 3 derived seeds) across T in {16,64,256}: 
