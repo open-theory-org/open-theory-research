@@ -1,0 +1,7 @@
+[l01-l02-sealing] device=cuda (NVIDIA L4) seeds=[1979270084, 2064214281, 1453826653, 2051244979, 303255860] ot_commit=93a0d7a69fdd3f9fcc123c341379c701fe103a8e
+[l01-l02-sealing] Verified 6 Lean-compiled PyTorch modules (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-l01-iff] L0.1 Exact IFF Discrete Hitting-Time Law (explicitly superseding old 2.50x linear bound `l01.modarith_goldilocks_gd_4pillar_gpu`): 0/26 violations across p in [5..43] + p=67,97 extrap, exact 1.000000x integer step hit on EVERY draw (worst=1.000000x).
+[sweep2-l02-rob] L0.2 GroupOneHotMLP Perturbation Robustness: 0/26 violations across S_3..S_4 + D_16, D_32 extrap; exact sharpness ratio=1.000000x, max pi-gauge bound diff=0.00e+00, safe S_3 pop_err=0, boundary break pop_err=9>0.
+[sweep3-l02-bridge] L0.2 Bridge Sealing: Classical 5/8 Theorem verified across 8 non-abelian groups (S_3..S_4 + D_16, D_32) with EXACT 1.000000x sharp attainment on D_4 (40/64=0.625); Coupon-collector sample-only group-law tester (0 false positives) + Omega(|G|^2) TV bound verified across 24 draws (0 violations).
+[sweep4-l01-sgd-hb] L0.1 Exact Mini-Batch SGD Variance & Heavy-Ball Momentum Critical-Damping Laws: 0/26 violations across p in [5..43] + p=97,199 extrap; Heavy-Ball max_abs_err=1.78e-15 (ratio=1.000000x, 1-sqrt(r) < 1-r); 8192-replica CUDA SGD variance max_rel_err=0.0470.
+[l01-l02-sealing] COMPLETE in 7.92s | lean_compiled=6 roundtrip=6 ok=True

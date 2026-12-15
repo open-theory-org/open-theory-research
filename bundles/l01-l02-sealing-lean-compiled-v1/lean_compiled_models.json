@@ -1,0 +1,117 @@
+{
+  "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+  "format": "opentheory.lean_codegen_provenance.v1",
+  "models": [
+    {
+      "batch_broadcast_max_abs_diff": 4.440892098500626e-16,
+      "class_name": "LeanFourierGLUNet_p11",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "fourier_glu_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 22 22 11 [fourierGLUNet]",
+      "lean_arch_ref_max_abs_diff": 1.7763568394002505e-15,
+      "ok": true,
+      "py_sha256": "ebe6c8baa53570399e79b206be43f704f7f3e417307785674ccd40b8546b0915",
+      "rel_py_path": "lean_generated/fourier_glu_p11.py",
+      "rel_receipt_path": "lean_generated/fourier_glu_p11.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 2.7755575615628914e-17,
+      "class_name": "LeanModArithGLU_p17",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "glu_p17",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 34 68 17",
+      "lean_arch_ref_max_abs_diff": 3.469446951953614e-17,
+      "ok": true,
+      "py_sha256": "42550261ea125b8d050e1872ac766e8aef73f7a5e74887bed0dddc009cb46623",
+      "rel_py_path": "lean_generated/glu_p17.py",
+      "rel_receipt_path": "lean_generated/glu_p17.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 2.7755575615628914e-17,
+      "class_name": "LeanGroupQuadMLP_S3",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "quad_mlp_s3",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.quadMlp 12 24 6",
+      "lean_arch_ref_max_abs_diff": 2.7755575615628914e-17,
+      "ok": true,
+      "py_sha256": "5f85628569bae16a253ddba7f3026833e39a0bc76a2735630e3be86644d0284e",
+      "rel_py_path": "lean_generated/quad_mlp_s3.py",
+      "rel_receipt_path": "lean_generated/quad_mlp_s3.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 8.326672684688674e-17,
+      "class_name": "LeanGroupQuadMLP_D4",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "quad_mlp_d4",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.quadMlp 16 32 8",
+      "lean_arch_ref_max_abs_diff": 9.71445146547012e-17,
+      "ok": true,
+      "py_sha256": "936030ce5539fbc694625718efaa26be21b45f4dcb9bb29c07fc9866538aecdb",
+      "rel_py_path": "lean_generated/quad_mlp_d4.py",
+      "rel_receipt_path": "lean_generated/quad_mlp_d4.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 2.7755575615628914e-17,
+      "class_name": "LeanGroupActMLP_A4",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "group_mlp_a4",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 24 36 12 .relu",
+      "lean_arch_ref_max_abs_diff": 8.326672684688674e-17,
+      "ok": true,
+      "py_sha256": "22b9ccb572509ea5f1c63dd544ea3a11dc2202f2edffea8a7ffc8047b682e57b",
+      "rel_py_path": "lean_generated/group_mlp_a4.py",
+      "rel_receipt_path": "lean_generated/group_mlp_a4.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 6.106226635438361e-16,
+      "class_name": "LeanCircularConvNet_p11",
+      "frozen_linear_node_ids": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "ir_node_count": 15,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "circular_conv_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.circConvFourierNet 11",
+      "lean_arch_ref_max_abs_diff": 6.106226635438361e-16,
+      "ok": true,
+      "py_sha256": "514dab42a418470a4d067030e39fc1e3b1a4e58eab226884666ba80602dd2608",
+      "rel_py_path": "lean_generated/circular_conv_p11.py",
+      "rel_receipt_path": "lean_generated/circular_conv_p11.json"
+    }
+  ],
+  "models_compiled": 6,
+  "ok": true,
+  "open_theory_commit": "93a0d7a69fdd3f9fcc123c341379c701fe103a8e",
+  "optim_parity": {
+    "max_abs_diffs": {
+      "adam": 0.0,
+      "adamw": 0.0,
+      "momentum": 0.0,
+      "sgd": 0.0
+    },
+    "ok": true,
+    "tol": 1e-12
+  },
+  "ref_tol": 1e-12
+}

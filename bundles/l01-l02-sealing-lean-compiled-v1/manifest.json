@@ -1,0 +1,62 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "1f653744232163756affa1dd4348ee56793a68041af8f8f13e17d6cad3e7421b",
+  "counterexample_found": false,
+  "created_at": "2026-12-15T20:06:03Z",
+  "exp_id": "l01-l02-sealing-lean-compiled-v1",
+  "files_sha256": {
+    "experiment_script.py": "a658ef29305fe1929b6f970cb3a9eb6c129da3681ddf4888e6c69dda07a2be64",
+    "lean_compiled_models.json": "2485f2070f6c84ce794fcf6fa06398904dad748918923fe13428feaad50975dd",
+    "lean_generated/__pycache__/circular_conv_p11.cpython-312.pyc": "6b1035620e3060a4888b4709d9eec6546cfcf5d12a33079686498258e77b7338",
+    "lean_generated/__pycache__/fourier_glu_p11.cpython-312.pyc": "7d045abc6f7aa32e73733a3c417722375a5d121b914fe6a0715c628464bfd74d",
+    "lean_generated/__pycache__/glu_p17.cpython-312.pyc": "3f79e963a6b5ea8debc84aaa5811e5da2f622011072e8762e55dd3dbd5e5279f",
+    "lean_generated/__pycache__/group_mlp_a4.cpython-312.pyc": "fa165ca99be6b5912d23c4a6eb6b94c5e8537746ede17a2aad4f52f1a3f2f404",
+    "lean_generated/__pycache__/quad_mlp_d4.cpython-312.pyc": "9b71b3d739c93e26b44590ca5a9b876f68f33ef6dae2b2685ac3412ffcfaafe5",
+    "lean_generated/__pycache__/quad_mlp_s3.cpython-312.pyc": "dad4a11d7433779dad9e2a083bc26a93d2574454de66135747b754411ec16ca4",
+    "lean_generated/circular_conv_p11.json": "eb677a15321eb0fee0b228e0d766b36971ab69ba194489115449d7a06383c536",
+    "lean_generated/circular_conv_p11.py": "514dab42a418470a4d067030e39fc1e3b1a4e58eab226884666ba80602dd2608",
+    "lean_generated/fourier_glu_p11.json": "2506d1bb36b6ee8c12942dd2c992f7a177378d30c010025031711cc3bb5ed118",
+    "lean_generated/fourier_glu_p11.py": "ebe6c8baa53570399e79b206be43f704f7f3e417307785674ccd40b8546b0915",
+    "lean_generated/glu_p17.json": "9d41dcca3a2f4ac0c2bc672cfa605f646ba5ad23c01c0c721a55fcd25d855f77",
+    "lean_generated/glu_p17.py": "42550261ea125b8d050e1872ac766e8aef73f7a5e74887bed0dddc009cb46623",
+    "lean_generated/group_mlp_a4.json": "fba5d5073c8a3ed5d20cf5218129b644a6fdfa03ceb2ea1db0c7c84b7cb42bf7",
+    "lean_generated/group_mlp_a4.py": "22b9ccb572509ea5f1c63dd544ea3a11dc2202f2edffea8a7ffc8047b682e57b",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "lean_generated/quad_mlp_d4.json": "078caad35c366c9d587959c7695fee2223c40c4102ed8018affd64076b7f8a66",
+    "lean_generated/quad_mlp_d4.py": "936030ce5539fbc694625718efaa26be21b45f4dcb9bb29c07fc9866538aecdb",
+    "lean_generated/quad_mlp_s3.json": "25bdf1e55b08725851514479350067bde7df804d440b1e8eb302207702983836",
+    "lean_generated/quad_mlp_s3.py": "5f85628569bae16a253ddba7f3026833e39a0bc76a2735630e3be86644d0284e",
+    "metrics.json": "ab2727124a8f9a8081d8ea2f7a5219b69172126a131ff9a23844e505328e0bf6",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "4302831991f9a51a69b28cd2a84b42b48e38c5dc40a99f23c3fb5a82cb05f642",
+    "torchlean_verify.json": "661448e6b4b066b02f4e116df9cd23edc37f2e39c2ae8a7aa673b17a6cbd87cc"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1979270084,
+      2064214281,
+      1453826653,
+      2051244979,
+      303255860
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "93a0d7a69fdd3f9fcc123c341379c701fe103a8e",
+    "script_exit_code": 0,
+    "seed": 1979270084,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Tasks.AlgebraicGroups.groupOneHotMLP_perturbationRobustness_family",
+  "target_id": "l01_l02.sealing_lean_compiled_4pillar_gpu",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}
