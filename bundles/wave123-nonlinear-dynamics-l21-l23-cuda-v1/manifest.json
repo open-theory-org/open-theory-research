@@ -1,0 +1,52 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "372fccd3104e38ddda2472fbff965ed087ddc328fc4641f64f9a3cf819773c63",
+  "counterexample_found": false,
+  "created_at": "2026-12-16T20:33:56Z",
+  "exp_id": "wave123-nonlinear-dynamics-l21-l23-cuda-v1",
+  "files_sha256": {
+    "experiment_script.py": "c2fe9c5c807e482d68599a4429fa8240ef2e2ec9be6f4f5699bca612df5f722f",
+    "lean_compiled_models.json": "465f29af89f956888b623d557e6f392e6834db5651448a6ac536b9751f2fc6a2",
+    "lean_generated/glu_p11.json": "8061ba94cc2b6d7905284e3f32f84ebfa5f278b87b5125cb8f716b3142b6d8d4",
+    "lean_generated/glu_p11.py": "a27a5ab03de54982c8f1a6e02f8ad1fa027f3770c5f4f4945f981cb1df65ae4c",
+    "lean_generated/mlp_silu_p11.json": "953ef2f8891c35fdcdb39e0fd39a5a96a866a5b326aaec2100aa0697be9576af",
+    "lean_generated/mlp_silu_p11.py": "e4cd3bf9b60d07452931c53b97e566729bf8022838a24ec762807293129739fa",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "lean_generated/res_d16.json": "45f3f3cfc24391344fb84e04aaf68d9397c6de8039ae99c53ff4ea6bb9af84d6",
+    "lean_generated/res_d16.py": "ca2597469f6f7e5d601c385426adc1cc553b4b8e00981785e743f8b39ca639e6",
+    "lean_generated/res_d32.json": "82fe9451662b6d6ecea7e5cb55f777d4a41fa0b487fca363b2b446706e49a5d8",
+    "lean_generated/res_d32.py": "9ce1b98a74a11a0ef66176479f14f36cc8eeb963665d7a762f02490717ab1061",
+    "metrics.json": "d31b604fa205600ff56759d81298775ae5ee50ac0f43c8dddf2a96601e37f628",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "fe7faa5c62df946eb48a8ce90c1e21d15924d3273b6e974366372605999db0a7",
+    "torchlean_verify.json": "ae2d203911539249a0427468e5a6ae8984577f75295b9a8ff2b3c1d6ac21620b"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1999173130,
+      614307180,
+      1002998659,
+      594042292,
+      1565922571
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "d2ce029ed3e49ec2cccd495a8d23bebfc49d183d",
+    "script_exit_code": 0,
+    "seed": 1999173130,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Instances.ModArith.DeepAdamWGrokking.deepAdamWArbitraryDepthMemorization_theoremFamily",
+  "target_id": "l01.wave123_deep_adamw_arb_depth_and_coupon_barrier_gpu",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

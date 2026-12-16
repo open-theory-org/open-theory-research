@@ -1,0 +1,94 @@
+{
+  "all_dyadic_parity_ok": true,
+  "all_structure_types_ok": true,
+  "checker": "/srv/opentheory/TorchLean/.lake/build/bin/verify",
+  "checks": [
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 1.1102230246251565e-16,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "LeanCompiled_ZooActMLP_SiLU_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 7.105427357601002e-15,
+      "float64_max_abs_diff": 8.881784197001252e-15,
+      "model": "DeepSmoothMLP_L3_SiLU_p13",
+      "onehot_export_diff": 3.552713678800501e-15,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 3.3306690738754696e-16,
+      "model": "LeanCompiled_ZooGLUNet_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 4.440892098500626e-16,
+      "float64_max_abs_diff": 6.661338147750939e-16,
+      "model": "ExactLeanSoftmaxTransformer_9Mat_RoPE_p5",
+      "pair_export_diff": 7.216449660063518e-16,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "LeanCompiled_ZooResidualMLP_d16",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "LeanCompiled_ZooResidualMLP_d32",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 2.220446049250313e-16,
+      "float64_max_abs_diff": 4.440892098500626e-16,
+      "model": "CanonicalResidualMLPStack_L8_w64",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "batched_to_export_max_abs_diff": 7.105427357601002e-15,
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 2.842170943040401e-14,
+      "float64_max_abs_diff": 8.881784197001252e-14,
+      "model": "MultiHeadSoftmaxTransformer_4H_2L_d64_GPU",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 0.0,
+      "model": "TwoLayerCausalInductionFullBleed_T16",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 2.6645352591003757e-15,
+      "float64_max_abs_diff": 2.220446049250313e-15,
+      "model": "FullParam_CausalRoPETransformer_L2_H4_D64_T16",
+      "single_seq_export_diff": 0.0,
+      "structure_ok": true,
+      "types_ok": true
+    }
+  ],
+  "format": "torchlean.verification.v1",
+  "models_checked": 10,
+  "ok": true
+}

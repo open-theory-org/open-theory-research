@@ -1,0 +1,80 @@
+{
+  "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+  "format": "opentheory.lean_codegen_provenance.v1",
+  "models": [
+    {
+      "batch_broadcast_max_abs_diff": 3.8163916471489756e-17,
+      "class_name": "LeanSmoothSiLUMLP_p11",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_silu_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 22 64 11 .silu",
+      "lean_arch_ref_max_abs_diff": 5.551115123125783e-17,
+      "ok": true,
+      "py_sha256": "e4cd3bf9b60d07452931c53b97e566729bf8022838a24ec762807293129739fa",
+      "rel_py_path": "lean_generated/mlp_silu_p11.py",
+      "rel_receipt_path": "lean_generated/mlp_silu_p11.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 2.7755575615628914e-17,
+      "class_name": "LeanGatedFFN_p11",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "glu_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 22 44 11",
+      "lean_arch_ref_max_abs_diff": 4.163336342344337e-17,
+      "ok": true,
+      "py_sha256": "a27a5ab03de54982c8f1a6e02f8ad1fa027f3770c5f4f4945f981cb1df65ae4c",
+      "rel_py_path": "lean_generated/glu_p11.py",
+      "rel_receipt_path": "lean_generated/glu_p11.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 1.1102230246251565e-16,
+      "class_name": "LeanResidualBlock_d16",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "res_d16",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.residualMlp 16 16",
+      "lean_arch_ref_max_abs_diff": 2.220446049250313e-16,
+      "ok": true,
+      "py_sha256": "ca2597469f6f7e5d601c385426adc1cc553b4b8e00981785e743f8b39ca639e6",
+      "rel_py_path": "lean_generated/res_d16.py",
+      "rel_receipt_path": "lean_generated/res_d16.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 1.1102230246251565e-16,
+      "class_name": "LeanResidualBlock_d32",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "res_d32",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.residualMlp 32 32",
+      "lean_arch_ref_max_abs_diff": 1.1102230246251565e-16,
+      "ok": true,
+      "py_sha256": "9ce1b98a74a11a0ef66176479f14f36cc8eeb963665d7a762f02490717ab1061",
+      "rel_py_path": "lean_generated/res_d32.py",
+      "rel_receipt_path": "lean_generated/res_d32.json"
+    }
+  ],
+  "models_compiled": 4,
+  "ok": true,
+  "open_theory_commit": "d2ce029ed3e49ec2cccd495a8d23bebfc49d183d",
+  "optim_parity": {
+    "max_abs_diffs": {
+      "adam": 0.0,
+      "adamw": 0.0,
+      "momentum": 0.0,
+      "sgd": 0.0
+    },
+    "ok": true,
+    "tol": 1e-12
+  },
+  "ref_tol": 1e-12
+}
