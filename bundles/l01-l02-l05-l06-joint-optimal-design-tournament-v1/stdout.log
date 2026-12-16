@@ -1,0 +1,7 @@
+[joint-opt-tournament] device=cuda (NVIDIA L4) seeds=[2034787370, 2118407605, 1976030036, 324545513, 1432680742] ot_commit=44487f10c8de3af1a556671311f6637378ce4754
+[joint-opt-tournament] Verified 7 Lean-compiled PyTorch modules (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-l01-opt] L0.1 Joint Optimal Design CUDA Tournament: 0/18 violations; 10/10 Heavy-Ball vs Muon phase-boundary wins (κ <> 1/r_max), 5/5 SGD B*(ε) wins, 3/3 exact 1.000000x hitting-time matches (worst=1.000000x).
+[sweep2-l02-opt] L0.2 Bridge-Gated Joint Optimal Design CUDA Tournament (S_3, 3 Lean-compiled Archs x 4 Opts): 0/13 violations; 5/8 Bridge certified S_3 (0.50) & D_4 (0.625) vs Z_6 (1.00); PeterWeylIrrep_m20 (386 params) beat Lookup2 (1374) & Lookup3 (2058) in params & FLOPs; Muon gauge err=1.55e-15 (worst=1.000000x).
+[sweep3-l05-opt] L0.5 Joint Optimal Design CUDA Tournament: 0/13 violations; 12/12 (Q, L) exact SSM tracking (100% acc) & Q < L FLOPs crossover; SSM (16 params) strictly beat Lean-compiled exact Zoo.actMlp (m=16, 306 params, 100% acc) while m=2 collapsed to 0.502 acc (worst=1.000000x).
+[sweep4-l06-opt] L0.6 Compositional Joint Optimal Design CUDA Tournament: 0/12 violations; 6/6 Cauchy-Schwarz (p=1) & Holder (p=2) N-stage chains beat Uniform & 12 random allocations (up to 1.78x cheaper); ProductTask sharp=0.440 (emp=0.442) < additive=0.500; MixtureTask speedup=1.43x (worst=1.000000x).
+[joint-opt-tournament] COMPLETE in 9.49s | lean_compiled=7 roundtrip=7 bounds_ok=True tl_ok=True

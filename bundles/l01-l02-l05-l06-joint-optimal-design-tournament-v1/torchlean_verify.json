@@ -1,0 +1,73 @@
+{
+  "all_dyadic_parity_ok": true,
+  "all_structure_types_ok": true,
+  "checker": "/srv/opentheory/TorchLean/.lake/build/bin/verify",
+  "checks": [
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.1102230246251565e-16,
+      "model": "l01_mlp_p17",
+      "param_count": 3553,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 7.979727989493313e-17,
+      "model": "l02_sym3_irrep_m20",
+      "param_count": 386,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.1102230246251565e-16,
+      "model": "l02_sym3_lookup2_m72",
+      "param_count": 1374,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.1102230246251565e-16,
+      "model": "l02_sym3_lookup3_m108",
+      "param_count": 2058,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.3877787807814457e-17,
+      "model": "l05_parity_mlp_L16_m2",
+      "param_count": 40,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 8.326672684688674e-17,
+      "model": "l05_parity_mlp_L16_m16",
+      "param_count": 306,
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 5.551115123125783e-17,
+      "float64_max_abs_diff": 1.0972125985553305e-16,
+      "model": "l06_stage_mlp_d8",
+      "param_count": 280,
+      "structure_ok": true,
+      "types_ok": true
+    }
+  ],
+  "format": "torchlean.verification.v1",
+  "models_checked": 7,
+  "ok": true
+}

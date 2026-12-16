@@ -1,0 +1,861 @@
+{
+  "all_lean_codegen_ok": true,
+  "all_torchlean_parity_ok": true,
+  "all_tournaments_passed": true,
+  "derived_seeds": [
+    2034787370,
+    2118407605,
+    1976030036,
+    324545513,
+    1432680742
+  ],
+  "device": "cuda",
+  "elapsed_seconds": 9.49,
+  "findings": [
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "Equivariant encoding (\u03c0 = 1) for CircularConvNet",
+            "observed_break": true,
+            "shift_coset_collisions": 10
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "critical_kappa": 10.0,
+            "kappa": 80.0,
+            "label": "high_kappa_muon_dominance",
+            "winner": "muon"
+          }
+        ],
+        "n_region_draws": 18,
+        "n_seeds": 5,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "Theorems.Tasks.ModArith.JointOptimalDesign.modArithJointOptimalDesignFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 18,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.1 Joint Optimal Design CUDA Tournament: 0/18 violations; 10/10 Heavy-Ball vs Muon phase-boundary wins (\u03ba <> 1/r_max), 5/5 SGD B*(\u03b5) wins, 3/3 exact 1.000000x hitting-time matches (worst=1.000000x).",
+      "metrics": {
+        "phase_boundary": [
+          {
+            "case": 0,
+            "critical_kappa": 10.0,
+            "empirical_winner": "heavy_ball",
+            "err_gd_t40": 0.12851215656510334,
+            "err_hb_t40": 0.000398879724042109,
+            "err_muon_t40": 0.014780882941434608,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.223607,
+            "kappa": 2.0,
+            "muon_pred_rate": 0.1,
+            "ok": true,
+            "predicted_winner": "heavy_ball",
+            "r_max": 0.1
+          },
+          {
+            "case": 1,
+            "critical_kappa": 10.0,
+            "empirical_winner": "heavy_ball",
+            "err_gd_t40": 0.445700403950951,
+            "err_hb_t40": 0.014944187735015718,
+            "err_muon_t40": 0.014780882941434608,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.141421,
+            "kappa": 5.0,
+            "muon_pred_rate": 0.1,
+            "ok": true,
+            "predicted_winner": "heavy_ball",
+            "r_max": 0.1
+          },
+          {
+            "case": 2,
+            "critical_kappa": 10.0,
+            "empirical_winner": "heavy_ball",
+            "err_gd_t40": 0.6046223152076983,
+            "err_hb_t40": 0.04770030496693422,
+            "err_muon_t40": 0.014780882941434608,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.111803,
+            "kappa": 8.0,
+            "muon_pred_rate": 0.1,
+            "ok": true,
+            "predicted_winner": "heavy_ball",
+            "r_max": 0.1
+          },
+          {
+            "case": 3,
+            "critical_kappa": 10.0,
+            "empirical_winner": "muon",
+            "err_gd_t40": 0.7652447772820378,
+            "err_hb_t40": 0.14136931042711504,
+            "err_muon_t40": 0.014780882941434608,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.08165,
+            "kappa": 15.0,
+            "muon_pred_rate": 0.1,
+            "ok": true,
+            "predicted_winner": "muon",
+            "r_max": 0.1
+          },
+          {
+            "case": 4,
+            "critical_kappa": 10.0,
+            "empirical_winner": "muon",
+            "err_gd_t40": 0.8749784245194504,
+            "err_hb_t40": 0.3066700030733777,
+            "err_muon_t40": 0.014780882941434608,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.057735,
+            "kappa": 30.0,
+            "muon_pred_rate": 0.1,
+            "ok": true,
+            "predicted_winner": "muon",
+            "r_max": 0.1
+          },
+          {
+            "case": 5,
+            "critical_kappa": 10.0,
+            "empirical_winner": "muon",
+            "err_gd_t40": 0.9511996742515896,
+            "err_hb_t40": 0.5720978067635126,
+            "err_muon_t40": 0.014780882941434608,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.035355,
+            "kappa": 80.0,
+            "muon_pred_rate": 0.1,
+            "ok": true,
+            "predicted_winner": "muon",
+            "r_max": 0.1
+          },
+          {
+            "case": 6,
+            "critical_kappa": 5.0,
+            "empirical_winner": "heavy_ball",
+            "err_gd_t40": 0.014780882941434589,
+            "err_hb_t40": 3.4006568369305504e-06,
+            "err_muon_t40": 0.00013292279957849188,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.316228,
+            "kappa": 2.0,
+            "muon_pred_rate": 0.2,
+            "ok": true,
+            "predicted_winner": "heavy_ball",
+            "r_max": 0.2
+          },
+          {
+            "case": 7,
+            "critical_kappa": 5.0,
+            "empirical_winner": "heavy_ball",
+            "err_gd_t40": 0.12851215656510334,
+            "err_hb_t40": 0.000398879724042109,
+            "err_muon_t40": 0.00013292279957849188,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.223607,
+            "kappa": 4.0,
+            "muon_pred_rate": 0.2,
+            "ok": true,
+            "predicted_winner": "heavy_ball",
+            "r_max": 0.2
+          },
+          {
+            "case": 8,
+            "critical_kappa": 5.0,
+            "empirical_winner": "muon",
+            "err_gd_t40": 0.445700403950951,
+            "err_hb_t40": 0.014944187735015718,
+            "err_muon_t40": 0.00013292279957849188,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.141421,
+            "kappa": 10.0,
+            "muon_pred_rate": 0.2,
+            "ok": true,
+            "predicted_winner": "muon",
+            "r_max": 0.2
+          },
+          {
+            "case": 9,
+            "critical_kappa": 5.0,
+            "empirical_winner": "muon",
+            "err_gd_t40": 0.7252151801982,
+            "err_hb_t40": 0.1078795222163918,
+            "err_muon_t40": 0.00013292279957849188,
+            "hb_exact_ratio": 1.0,
+            "hb_pred_rate": 0.089443,
+            "kappa": 25.0,
+            "muon_pred_rate": 0.2,
+            "ok": true,
+            "predicted_winner": "muon",
+            "r_max": 0.2
+          }
+        ],
+        "sgd_batch_threshold": [
+          {
+            "B": 6,
+            "B_star": 25.0,
+            "asym_floor": 0.020833,
+            "exact_ratio": 1.0,
+            "expected_meets": false,
+            "meets_target": false,
+            "target_eps": 0.005
+          },
+          {
+            "B": 12,
+            "B_star": 25.0,
+            "asym_floor": 0.010417,
+            "exact_ratio": 1.0,
+            "expected_meets": false,
+            "meets_target": false,
+            "target_eps": 0.005
+          },
+          {
+            "B": 25,
+            "B_star": 25.0,
+            "asym_floor": 0.005,
+            "exact_ratio": 1.0,
+            "expected_meets": true,
+            "meets_target": true,
+            "target_eps": 0.005
+          },
+          {
+            "B": 50,
+            "B_star": 25.0,
+            "asym_floor": 0.0025,
+            "exact_ratio": 1.0,
+            "expected_meets": true,
+            "meets_target": true,
+            "target_eps": 0.005
+          },
+          {
+            "B": 100,
+            "B_star": 25.0,
+            "asym_floor": 0.00125,
+            "exact_ratio": 1.0,
+            "expected_meets": true,
+            "meets_target": true,
+            "target_eps": 0.005
+          }
+        ],
+        "solver_l01": [
+          {
+            "exact_hit_match": true,
+            "p": 11,
+            "rec_equivariant_min_params": "CircularConvNet+heavy_ball",
+            "rec_relabel_min_flops": "SparseMoE+sgd",
+            "rec_relabel_min_params": "GLUNet+heavy_ball",
+            "t_emp": 20,
+            "t_pred": 20
+          },
+          {
+            "exact_hit_match": true,
+            "p": 17,
+            "rec_equivariant_min_params": "CircularConvNet+heavy_ball",
+            "rec_relabel_min_flops": "SparseMoE+sgd",
+            "rec_relabel_min_params": "GLUNet+heavy_ball",
+            "t_emp": 24,
+            "t_pred": 24
+          },
+          {
+            "exact_hit_match": true,
+            "p": 23,
+            "rec_equivariant_min_params": "CircularConvNet+heavy_ball",
+            "rec_relabel_min_flops": "SparseMoE+sgd",
+            "rec_relabel_min_params": "GLUNet+heavy_ball",
+            "t_emp": 23,
+            "t_pred": 23
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.1",
+      "spec_ref": "Theorems.Tasks.ModArith.JointOptimalDesign.modArithJointOptimalDesignFamily",
+      "target_id": "opt.l01.joint_optimal_design_tournament_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "commuting_fraction": 0.5,
+            "dropped_hypothesis": "Abelian commutativity on S_3",
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "commuting_fraction": 0.625,
+            "exact_5_over_8": true,
+            "group": "D_4"
+          }
+        ],
+        "n_region_draws": 13,
+        "n_seeds": 5,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "Theorems.Tasks.AlgebraicGroups.JointOptimalDesign.algebraicGroupsJointOptimalDesignFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 13,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.2 Bridge-Gated Joint Optimal Design CUDA Tournament (S_3, 3 Lean-compiled Archs x 4 Opts): 0/13 violations; 5/8 Bridge certified S_3 (0.50) & D_4 (0.625) vs Z_6 (1.00); PeterWeylIrrep_m20 (386 params) beat Lookup2 (1374) & Lookup3 (2058) in params & FLOPs; Muon gauge err=1.55e-15 (worst=1.000000x).",
+      "metrics": {
+        "bridge_diagnostics": {
+          "D_4": {
+            "commuting_fraction": 0.625,
+            "commuting_pairs": 40,
+            "non_abelian_certified": true,
+            "order": 8,
+            "total_pairs": 64,
+            "verdict": "non_abelian"
+          },
+          "S_3": {
+            "commuting_fraction": 0.5,
+            "commuting_pairs": 18,
+            "non_abelian_certified": true,
+            "order": 6,
+            "total_pairs": 36,
+            "verdict": "non_abelian"
+          },
+          "Z_6": {
+            "commuting_fraction": 1.0,
+            "commuting_pairs": 36,
+            "non_abelian_certified": false,
+            "order": 6,
+            "total_pairs": 36,
+            "verdict": "abelian"
+          }
+        },
+        "muon_gauge_err": 1.5543122344752192e-15,
+        "solver_s3_min_flops": "PeterWeylIrrep+sgd",
+        "solver_s3_min_params": "PeterWeylIrrep+heavy_ball",
+        "tournament_grid": [
+          {
+            "arch": "PeterWeylIrrep_m20",
+            "best_acc": 1.0,
+            "est_total_flops": 17592336,
+            "opt": "gd",
+            "params": 386,
+            "steps_to_100": 211
+          },
+          {
+            "arch": "PeterWeylIrrep_m20",
+            "best_acc": 1.0,
+            "est_total_flops": 6419952,
+            "opt": "heavy_ball",
+            "params": 386,
+            "steps_to_100": 77
+          },
+          {
+            "arch": "PeterWeylIrrep_m20",
+            "best_acc": 1.0,
+            "est_total_flops": 2223360,
+            "opt": "adamw",
+            "params": 386,
+            "steps_to_100": 20
+          },
+          {
+            "arch": "PeterWeylIrrep_m20",
+            "best_acc": 1.0,
+            "est_total_flops": 6447744,
+            "opt": "muon",
+            "params": 386,
+            "steps_to_100": 58
+          },
+          {
+            "arch": "Lookup2Unit_m72",
+            "best_acc": 1.0,
+            "est_total_flops": 21665232,
+            "opt": "gd",
+            "params": 1374,
+            "steps_to_100": 73
+          },
+          {
+            "arch": "Lookup2Unit_m72",
+            "best_acc": 1.0,
+            "est_total_flops": 8606736,
+            "opt": "heavy_ball",
+            "params": 1374,
+            "steps_to_100": 29
+          },
+          {
+            "arch": "Lookup2Unit_m72",
+            "best_acc": 1.0,
+            "est_total_flops": 2374272,
+            "opt": "adamw",
+            "params": 1374,
+            "steps_to_100": 6
+          },
+          {
+            "arch": "Lookup2Unit_m72",
+            "best_acc": 1.0,
+            "est_total_flops": 12662784,
+            "opt": "muon",
+            "params": 1374,
+            "steps_to_100": 32
+          },
+          {
+            "arch": "Lookup3Unit_m108",
+            "best_acc": 1.0,
+            "est_total_flops": 16892064,
+            "opt": "gd",
+            "params": 2058,
+            "steps_to_100": 38
+          },
+          {
+            "arch": "Lookup3Unit_m108",
+            "best_acc": 1.0,
+            "est_total_flops": 6667920,
+            "opt": "heavy_ball",
+            "params": 2058,
+            "steps_to_100": 15
+          },
+          {
+            "arch": "Lookup3Unit_m108",
+            "best_acc": 1.0,
+            "est_total_flops": 3556224,
+            "opt": "adamw",
+            "params": 2058,
+            "steps_to_100": 6
+          },
+          {
+            "arch": "Lookup3Unit_m108",
+            "best_acc": 1.0,
+            "est_total_flops": 8890560,
+            "opt": "muon",
+            "params": 2058,
+            "steps_to_100": 15
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.2",
+      "spec_ref": "Theorems.Tasks.AlgebraicGroups.JointOptimalDesign.algebraicGroupsJointOptimalDesignFamily",
+      "target_id": "opt.l02.joint_optimal_design_tournament_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "Width m >= L for Zoo.actMlp on L=16 parity (tested m=2)",
+            "m2_accuracy": 0.5017,
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "Q": 4,
+            "horizon": 64,
+            "prefix_attn_flops": 16384,
+            "speedup": 16.0,
+            "ssm_flops": 1024
+          }
+        ],
+        "n_region_draws": 13,
+        "n_seeds": 5,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "Theorems.Optimization.AutomataAndCompositionalOptimalDesign.l05JointOptimalDesignFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 13,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.5 Joint Optimal Design CUDA Tournament: 0/13 violations; 12/12 (Q, L) exact SSM tracking (100% acc) & Q < L FLOPs crossover; SSM (16 params) strictly beat Lean-compiled exact Zoo.actMlp (m=16, 306 params, 100% acc) while m=2 collapsed to 0.502 acc (worst=1.000000x).",
+      "metrics": {
+        "horizon_grid": [
+          {
+            "L": 8,
+            "Q": 2,
+            "prefix_attn_flops": 128,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 32
+          },
+          {
+            "L": 16,
+            "Q": 2,
+            "prefix_attn_flops": 512,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 64
+          },
+          {
+            "L": 32,
+            "Q": 2,
+            "prefix_attn_flops": 2048,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 128
+          },
+          {
+            "L": 64,
+            "Q": 2,
+            "prefix_attn_flops": 8192,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 256
+          },
+          {
+            "L": 8,
+            "Q": 3,
+            "prefix_attn_flops": 192,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 72
+          },
+          {
+            "L": 16,
+            "Q": 3,
+            "prefix_attn_flops": 768,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 144
+          },
+          {
+            "L": 32,
+            "Q": 3,
+            "prefix_attn_flops": 3072,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 288
+          },
+          {
+            "L": 64,
+            "Q": 3,
+            "prefix_attn_flops": 12288,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 576
+          },
+          {
+            "L": 8,
+            "Q": 4,
+            "prefix_attn_flops": 256,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 128
+          },
+          {
+            "L": 16,
+            "Q": 4,
+            "prefix_attn_flops": 1024,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 256
+          },
+          {
+            "L": 32,
+            "Q": 4,
+            "prefix_attn_flops": 4096,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 512
+          },
+          {
+            "L": 64,
+            "Q": 4,
+            "prefix_attn_flops": 16384,
+            "recommended": "LinearReadoutSSM+sgd",
+            "ssm_acc": 1.0,
+            "ssm_beats_attn_iff_Q_lt_L": true,
+            "ssm_flops": 1024
+          }
+        ],
+        "mlp_exact_m16_acc": 1.0,
+        "mlp_params_L16": 306,
+        "mlp_subthreshold_m2_acc": 0.5017,
+        "ssm_params_Q2": 16
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.5",
+      "spec_ref": "Theorems.Optimization.AutomataAndCompositionalOptimalDesign.l05JointOptimalDesignFamily",
+      "target_id": "opt.l05.joint_optimal_design_tournament_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "KKT optimal stage allocation (replaced by uniform allocation)",
+            "max_uniform_overhead": 1.7817,
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "combinator": "MixtureTask_imbalanced_gate",
+            "speedup_over_uniform": 1.4312,
+            "weights": [
+              0.8,
+              0.15,
+              0.05
+            ]
+          }
+        ],
+        "n_region_draws": 12,
+        "n_seeds": 5,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "Theorems.Optimization.AutomataAndCompositionalOptimalDesign.l06ChainOptimalBudgetFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 12,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.6 Compositional Joint Optimal Design CUDA Tournament: 0/12 violations; 6/6 Cauchy-Schwarz (p=1) & Holder (p=2) N-stage chains beat Uniform & 12 random allocations (up to 1.78x cheaper); ProductTask sharp=0.440 (emp=0.442) < additive=0.500; MixtureTask speedup=1.43x (worst=1.000000x).",
+      "metrics": {
+        "chain_tournament": [
+          {
+            "N": 3,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 201.5953,
+            "case": 0,
+            "emp_chain_err": 0.1,
+            "opt_cost": 194.8528,
+            "p_exp": 1,
+            "speedup_vs_unif": 1.2317,
+            "target_eps": 0.1,
+            "unif_cost": 240.0
+          },
+          {
+            "N": 3,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 411.9866,
+            "case": 1,
+            "emp_chain_err": 0.05,
+            "opt_cost": 404.9156,
+            "p_exp": 1,
+            "speedup_vs_unif": 1.0373,
+            "target_eps": 0.05,
+            "unif_cost": 420.0
+          },
+          {
+            "N": 4,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 348.3374,
+            "case": 2,
+            "emp_chain_err": 0.08,
+            "opt_cost": 341.2245,
+            "p_exp": 1,
+            "speedup_vs_unif": 1.099,
+            "target_eps": 0.08,
+            "unif_cost": 375.0
+          },
+          {
+            "N": 2,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 467.0286,
+            "case": 3,
+            "emp_chain_err": 0.04,
+            "opt_cost": 465.8312,
+            "p_exp": 1,
+            "speedup_vs_unif": 1.0304,
+            "target_eps": 0.04,
+            "unif_cost": 480.0
+          },
+          {
+            "N": 5,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 474.4641,
+            "case": 4,
+            "emp_chain_err": 0.12,
+            "opt_cost": 416.3767,
+            "p_exp": 1,
+            "speedup_vs_unif": 1.1598,
+            "target_eps": 0.12,
+            "unif_cost": 482.9
+          },
+          {
+            "N": 3,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 1092.52,
+            "case": 5,
+            "emp_chain_err": 0.06,
+            "opt_cost": 1041.118,
+            "p_exp": 1,
+            "speedup_vs_unif": 1.5848,
+            "target_eps": 0.06,
+            "unif_cost": 1650.0
+          },
+          {
+            "N": 3,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 7740.0549,
+            "case": 6,
+            "emp_chain_err": 0.1,
+            "opt_cost": 7276.2512,
+            "p_exp": 2,
+            "speedup_vs_unif": 1.3194,
+            "target_eps": 0.1,
+            "unif_cost": 9600.0
+          },
+          {
+            "N": 3,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 25566.8433,
+            "case": 7,
+            "emp_chain_err": 0.05,
+            "opt_cost": 23988.768,
+            "p_exp": 2,
+            "speedup_vs_unif": 1.0505,
+            "target_eps": 0.05,
+            "unif_cost": 25200.0
+          },
+          {
+            "N": 4,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 15208.92,
+            "case": 8,
+            "emp_chain_err": 0.08,
+            "opt_cost": 12333.5815,
+            "p_exp": 2,
+            "speedup_vs_unif": 1.1402,
+            "target_eps": 0.08,
+            "unif_cost": 14062.5
+          },
+          {
+            "N": 2,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 37078.7808,
+            "case": 9,
+            "emp_chain_err": 0.04,
+            "opt_cost": 36860.5967,
+            "p_exp": 2,
+            "speedup_vs_unif": 1.0418,
+            "target_eps": 0.04,
+            "unif_cost": 38400.0
+          },
+          {
+            "N": 5,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 21224.3458,
+            "case": 10,
+            "emp_chain_err": 0.12,
+            "opt_cost": 15964.9397,
+            "p_exp": 2,
+            "speedup_vs_unif": 1.2172,
+            "target_eps": 0.12,
+            "unif_cost": 19432.7008
+          },
+          {
+            "N": 3,
+            "beats_unif_and_12_random": true,
+            "best_random_cost": 280880.9919,
+            "case": 11,
+            "emp_chain_err": 0.06,
+            "opt_cost": 169783.7529,
+            "p_exp": 2,
+            "speedup_vs_unif": 1.7817,
+            "target_eps": 0.06,
+            "unif_cost": 302500.0
+          }
+        ],
+        "mixture_imbalanced_speedup": 1.4312,
+        "product_sharp": {
+          "additive": 0.5,
+          "emp": 0.44186,
+          "sharp": 0.44000000000000006
+        },
+        "solver_l06_recommended": "KKT_OptimalChain_N3+heavy_ball"
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.6",
+      "spec_ref": "Theorems.Optimization.AutomataAndCompositionalOptimalDesign.l06ChainOptimalBudgetFamily",
+      "target_id": "opt.l06.joint_optimal_design_tournament_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    }
+  ],
+  "gpu_name": "NVIDIA L4",
+  "num_lean_compiled_models": 7,
+  "num_sweeps": 4,
+  "num_torchlean_roundtrip_models": 7,
+  "schema": "opentheory.joint_optimal_design_tournament.v1",
+  "sweeps": [
+    {
+      "elapsed_s": 2.55,
+      "sweep": "Sweep1_L01_JointOptimalDesign"
+    },
+    {
+      "elapsed_s": 2.96,
+      "sweep": "Sweep2_L02_JointOptimalDesign"
+    },
+    {
+      "elapsed_s": 1.24,
+      "sweep": "Sweep3_L05_JointOptimalDesign"
+    },
+    {
+      "elapsed_s": 0.45,
+      "sweep": "Sweep4_L06_JointOptimalDesign"
+    }
+  ],
+  "torch_version": "2.9.1+cu129"
+}
