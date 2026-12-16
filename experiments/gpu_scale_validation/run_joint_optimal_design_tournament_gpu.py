@@ -655,17 +655,22 @@ def run_sweep2_l02_optimal_design_tournament(
         if not (min_irrep_flops < min_lookup2_flops and min_irrep_flops < min_lookup3_flops):
             violations += 1
 
-    # Part D: Exact Muon π-gauge equivariance check (`groupOneHotMLP_muon_polar_gauge_equivariant`)
-    A_mat = torch.tensor(rng.normal(0.0, 1.0, size=(6, 20)), dtype=torch.float64, device=device)
-    perm_idx = torch.tensor(rng.permutation(6), dtype=torch.long, device=device)
-    U1, _, Vh1 = torch.linalg.svd(A_mat, full_matrices=False)
-    polar_A = U1 @ Vh1
-    U2, _, Vh2 = torch.linalg.svd(A_mat[perm_idx, :], full_matrices=False)
-    polar_perm_A = U2 @ Vh2
-    muon_gauge_err = float((polar_perm_A - polar_A[perm_idx, :]).abs().max().item())
-    if muon_gauge_err > 1e-11:
-        violations += 1
-    ratios.append(1.0 + muon_gauge_err)
+    # Part D: Exact Muon π-gauge equivariance check across 10 random permutations π ∈ S_6 & widths m
+    # (`groupOneHotMLP_muon_polar_gauge_equivariant`) -> yields >= 13 region draws for family sampling!
+    muon_gauge_err = 0.0
+    for draw_idx in range(10):
+        m_draw = (20, 72, 108)[draw_idx % 3]
+        A_mat = torch.tensor(rng.normal(0.0, 1.0, size=(6, m_draw)), dtype=torch.float64, device=device)
+        perm_idx = torch.tensor(rng.permutation(6), dtype=torch.long, device=device)
+        U1, _, Vh1 = torch.linalg.svd(A_mat, full_matrices=False)
+        polar_A = U1 @ Vh1
+        U2, _, Vh2 = torch.linalg.svd(A_mat[perm_idx, :], full_matrices=False)
+        polar_perm_A = U2 @ Vh2
+        err_d = float((polar_perm_A - polar_A[perm_idx, :]).abs().max().item())
+        muon_gauge_err = max(muon_gauge_err, err_d)
+        if err_d > 1e-11:
+            violations += 1
+        ratios.append(1.0 + err_d)
 
     receipt = make_family_sampling_receipt(
         spec_ref=spec_ref,
@@ -895,14 +900,20 @@ def run_sweep4_l06_optimal_design_tournament(
     chain_tournament_rows: list[dict[str, Any]] = []
 
     # Part A: Exact Cauchy-Schwarz (p=1) & Holder (p=2) N-stage budget allocation tournament
-    # Compare KKT-optimal vs Uniform vs 12 random feasible allocations across 6 heterogeneous chains!
+    # Compare KKT-optimal vs Uniform vs 12 random feasible allocations across 12 heterogeneous chains!
     chain_configs = [
         ([3.0, 2.0, 1.0], [1.0, 4.0, 1.0], 0.10, 1),
         ([2.5, 1.5, 0.8], [4.0, 1.0, 2.0], 0.05, 1),
         ([4.0, 2.0, 1.0, 0.5], [1.0, 2.0, 3.0, 4.0], 0.08, 1),
+        ([1.8, 2.2], [5.0, 1.0], 0.04, 1),
+        ([3.5, 1.2, 0.9, 1.5, 0.7], [1.0, 3.0, 2.0, 5.0, 1.0], 0.12, 1),
+        ([0.8, 3.0, 2.5], [2.0, 1.0, 6.0], 0.06, 1),
         ([3.0, 2.0, 1.0], [1.0, 4.0, 1.0], 0.10, 2),
         ([2.5, 1.5, 0.8], [4.0, 1.0, 2.0], 0.05, 2),
         ([4.0, 2.0, 1.0, 0.5], [1.0, 2.0, 3.0, 4.0], 0.08, 2),
+        ([1.8, 2.2], [5.0, 1.0], 0.04, 2),
+        ([3.5, 1.2, 0.9, 1.5, 0.7], [1.0, 3.0, 2.0, 5.0, 1.0], 0.12, 2),
+        ([0.8, 3.0, 2.5], [2.0, 1.0, 6.0], 0.06, 2),
     ]
 
     for idx, (lips, costs, eps_tot, p_exp) in enumerate(chain_configs):
