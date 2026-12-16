@@ -1,0 +1,62 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "caa8ee55746885be8e3e7e11a33de9ae60bf0f257b55fc65f391ba4eb326d045",
+  "counterexample_found": false,
+  "created_at": "2026-12-16T00:07:07Z",
+  "exp_id": "l05-l06-full-predictive-lean-compiled-v1",
+  "files_sha256": {
+    "experiment_script.py": "aabeaa406dd99d609664e0bc72be4456701b69ec72e7f486a859b47bf9312619",
+    "lean_compiled_models.json": "54814cf823842df68a7b459cecaa8c5bcde3bb81936b5cde108659e09d3c4880",
+    "lean_generated/__pycache__/mlp_d16_silu.cpython-312.pyc": "084a22eaf2509413428226d7aadaabfabe3d2c363eefd47d876e717b4c21b955",
+    "lean_generated/__pycache__/mlp_d8_relu.cpython-312.pyc": "b7487144907c2d4d27f3c1a9aec52c1503bfa4ceb1385632d92ff6a80f6dc0f3",
+    "lean_generated/__pycache__/mlp_d8_tanh.cpython-312.pyc": "34b7b70d5c30db57159a6aaed2fa7420e0634627c7a749a4e140716fddfeb0ce",
+    "lean_generated/__pycache__/quad_s3.cpython-312.pyc": "c561f8ecd21e347c3d9459eb8f68da415fefcf040ba83027ddb835431a428c52",
+    "lean_generated/__pycache__/res_d16.cpython-312.pyc": "ba09f3cc5c1aad4c491e81a0a1e6a3a350a469ed0834f8201d39968d6be41a7e",
+    "lean_generated/__pycache__/res_d8.cpython-312.pyc": "80e9876b9dd1e26fdfc8d20e330fafbeb47b525716859974e8f41be63d011f30",
+    "lean_generated/mlp_d16_silu.json": "7ba122aadef7d3d86457448fea37c9f9345015273121fecd9b08c77036e3bd43",
+    "lean_generated/mlp_d16_silu.py": "6a180f73ee776fb1212d8a937da0c1ab2cfb65b88594f0feab8279d8446f9dff",
+    "lean_generated/mlp_d8_relu.json": "4ea1d115eced980c1343fd2e1f9bd15e1941377b6402ed9606e25dcea51789c0",
+    "lean_generated/mlp_d8_relu.py": "fb7d456c0b1784566fca698fdc3e73f2cceb063aa4a01d50e50b811ac4ee8a4d",
+    "lean_generated/mlp_d8_tanh.json": "3bfbabb7d574cfad3bde667ff7cf76afc41f8e8229648b645e65f051d74e562a",
+    "lean_generated/mlp_d8_tanh.py": "703a37b92e532a1bad8b7b996370672060fd7ecc2382bdcd2769ef8286795575",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "lean_generated/quad_s3.json": "f9a1d0bac94a4d01f337a9551d22492819f85c7e9d0dc540134915a9096ac469",
+    "lean_generated/quad_s3.py": "8cb4c619ff171124dea01a168b3fc8a9797e209f5f882925291163f8ae835df3",
+    "lean_generated/res_d16.json": "d6e9d927cd94c70b74504c7e4521e7cf03cf2090dc97b1f8086b3366bc882ba5",
+    "lean_generated/res_d16.py": "36474491c6fd75c8a249dc260e61b95785f81e5d417669d17e141260afa4573b",
+    "lean_generated/res_d8.json": "7646e014453bdedf3bbc365c54679f4a720ffc90e16beec0e351ad71f609f42b",
+    "lean_generated/res_d8.py": "09e9665d63832ea54fd1c8e9e236cf326c5452f48bb57d0700646fc532a85ac9",
+    "metrics.json": "103ab2b0d64da72d077448e640a3bc995da60f9c65649b446a9741acbc316c70",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "e366a9f4bbea86aba6541d834e49f29b943ed5b09c93ac32fd886c190774ca13",
+    "torchlean_verify.json": "8817d9484a54ac5786c3ac94e5dd4e1a469267fcd00f4338df0823496b3fff6e"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1877113245,
+      1317185567,
+      915383805,
+      1048686684,
+      1642590310
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "44487f10c8de3af1a556671311f6637378ce4754",
+    "script_exit_code": 0,
+    "seed": 1877113245,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "Theorems.Approximation.DFASSMTracking.dfaBoundedTaskSSMTrackingFamily",
+  "target_id": "l05.dfa_ssm_tracking_and_monoid_separation_4pillar_gpu",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cuda",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.3",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

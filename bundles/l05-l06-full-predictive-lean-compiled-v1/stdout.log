@@ -1,0 +1,7 @@
+[l05-l06-pred] device=cuda (NVIDIA L4) seeds=[1877113245, 1317185567, 915383805, 1048686684, 1642590310] ot_commit=44487f10c8de3af1a556671311f6637378ce4754
+[l05-l06-pred] Verified 6 Lean-compiled PyTorch modules (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-l05-dfa] L0.5 Exact DFA SSM Tracking & Attention Separation (superseding pre-proof probe `prim.l05.monoid_word_ssm_vs_transformer`): 0/26 violations across Q in [2..16], L in [4..96] + L=256,512 extrap; exact 1.000000x L1/margin stability (worst=1.000000x); 1-layer attention parity error=0.435 vs SSM 0.000.
+[sweep2-l05-opt] L0.5 Monoid/Ring Spectral GD, Heavy-Ball & 4096-Replica SGD Laws: 0/26 violations across |M| in [4..16] + 64,128 extrap (worst=1.000000x).
+[sweep3-l06-closure] L0.6 Sharp 4-Combinator Compositional Closure (superseding pre-proof probe `comp.l06.retrieval_composed_monoid_state_transformer`): 0/26 violations across N in [2..8] + N=12,16 extrap; exact 1.000000x N-stage chain sharpness (worst=1.000000x), sharp ProductTask 1-(1-d1)(1-d2), and exact MixtureTask risk.
+[sweep4-l06-quotient] L0.6 QuotientTask GradientFlow Invariance vs Streaming SGD Orbit-Drift on Lean-compiled `Zoo.actMlp`: 0/26 violations; exact 1.000000x Reynolds norm identity (worst=1.000000x), GF drift < 1e-12 vs Streaming SGD drift > 0.
+[l05-l06-pred] COMPLETE in 7.67s | lean_compiled=6 roundtrip=6 ok=True

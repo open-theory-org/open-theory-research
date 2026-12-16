@@ -1,0 +1,110 @@
+{
+  "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+  "format": "opentheory.lean_codegen_provenance.v1",
+  "models": [
+    {
+      "batch_broadcast_max_abs_diff": 1.3877787807814457e-17,
+      "class_name": "LeanTwoLayerMLP_d8",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_d8_relu",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 8 16 2 .relu",
+      "lean_arch_ref_max_abs_diff": 6.938893903907228e-18,
+      "ok": true,
+      "py_sha256": "fb7d456c0b1784566fca698fdc3e73f2cceb063aa4a01d50e50b811ac4ee8a4d",
+      "rel_py_path": "lean_generated/mlp_d8_relu.py",
+      "rel_receipt_path": "lean_generated/mlp_d8_relu.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 3.469446951953614e-17,
+      "class_name": "LeanQuotientMLP_d16",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_d16_silu",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 16 32 1 .silu",
+      "lean_arch_ref_max_abs_diff": 6.938893903907228e-18,
+      "ok": true,
+      "py_sha256": "6a180f73ee776fb1212d8a937da0c1ab2cfb65b88594f0feab8279d8446f9dff",
+      "rel_py_path": "lean_generated/mlp_d16_silu.py",
+      "rel_receipt_path": "lean_generated/mlp_d16_silu.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 0.0,
+      "class_name": "LeanQuotientMLP_d8",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_d8_tanh",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 8 16 1 .tanh",
+      "lean_arch_ref_max_abs_diff": 0.0,
+      "ok": true,
+      "py_sha256": "703a37b92e532a1bad8b7b996370672060fd7ecc2382bdcd2769ef8286795575",
+      "rel_py_path": "lean_generated/mlp_d8_tanh.py",
+      "rel_receipt_path": "lean_generated/mlp_d8_tanh.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 5.551115123125783e-17,
+      "class_name": "LeanResidualStage_d8",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "res_d8",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.residualMlp 8 16",
+      "lean_arch_ref_max_abs_diff": 2.7755575615628914e-17,
+      "ok": true,
+      "py_sha256": "09e9665d63832ea54fd1c8e9e236cf326c5452f48bb57d0700646fc532a85ac9",
+      "rel_py_path": "lean_generated/res_d8.py",
+      "rel_receipt_path": "lean_generated/res_d8.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 5.551115123125783e-17,
+      "class_name": "LeanResidualStage_d16",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "res_d16",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.residualMlp 16 32",
+      "lean_arch_ref_max_abs_diff": 1.1102230246251565e-16,
+      "ok": true,
+      "py_sha256": "36474491c6fd75c8a249dc260e61b95785f81e5d417669d17e141260afa4573b",
+      "rel_py_path": "lean_generated/res_d16.py",
+      "rel_receipt_path": "lean_generated/res_d16.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 6.938893903907228e-17,
+      "class_name": "LeanMonoidQuadMLP_S3",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "quad_s3",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.quadMlp 12 20 6",
+      "lean_arch_ref_max_abs_diff": 1.3877787807814457e-17,
+      "ok": true,
+      "py_sha256": "8cb4c619ff171124dea01a168b3fc8a9797e209f5f882925291163f8ae835df3",
+      "rel_py_path": "lean_generated/quad_s3.py",
+      "rel_receipt_path": "lean_generated/quad_s3.json"
+    }
+  ],
+  "models_compiled": 6,
+  "ok": true,
+  "open_theory_commit": "44487f10c8de3af1a556671311f6637378ce4754",
+  "optim_parity": {
+    "max_abs_diffs": {
+      "adam": 0.0,
+      "adamw": 0.0,
+      "momentum": 0.0,
+      "sgd": 0.0
+    },
+    "ok": true,
+    "tol": 1e-12
+  },
+  "ref_tol": 1e-12
+}

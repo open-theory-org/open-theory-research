@@ -1,0 +1,531 @@
+{
+  "all_lean_codegen_ok": true,
+  "all_torchlean_parity_ok": true,
+  "derived_seeds": [
+    1877113245,
+    1317185567,
+    915383805,
+    1048686684,
+    1642590310
+  ],
+  "device": "cuda",
+  "elapsed_seconds": 7.67,
+  "findings": [
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Approximation",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "L1 perturbation <= margin (tested eps=1.2)",
+            "flip_rate": 1.0,
+            "observed_break": true
+          },
+          {
+            "attn_err": 0.4346,
+            "dropped_hypothesis": "Recurrent SSM state (replaced by 1-layer causal attention on L=32 parity)",
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "L": 256,
+            "Q": 16,
+            "err_exact": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "L": 512,
+            "Q": 24,
+            "err_exact": 0.0,
+            "ratio": 1.0
+          }
+        ],
+        "n_region_draws": 24,
+        "n_seeds": 24,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Approximation.dfaToSSM_wellPosed_zero_ennRisk",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 24,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.5 Exact DFA SSM Tracking & Attention Separation (superseding pre-proof probe `prim.l05.monoid_word_ssm_vs_transformer`): 0/26 violations across Q in [2..16], L in [4..96] + L=256,512 extrap; exact 1.000000x L1/margin stability (worst=1.000000x); 1-layer attention parity error=0.435 vs SSM 0.000.",
+      "metrics": {
+        "attn_parity_err": 0.4345703125,
+        "draws": [
+          {
+            "A": 4,
+            "L": 4,
+            "Q": 4,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 3,
+            "L": 96,
+            "Q": 8,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 2,
+            "L": 4,
+            "Q": 4,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 3,
+            "L": 4,
+            "Q": 12,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 3,
+            "L": 4,
+            "Q": 8,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 2,
+            "L": 16,
+            "Q": 4,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 4,
+            "L": 8,
+            "Q": 8,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "A": 3,
+            "L": 16,
+            "Q": 4,
+            "err_exact": 0.0,
+            "err_pert": 0.0,
+            "ratio": 1.0
+          }
+        ],
+        "extrapolation": [
+          {
+            "L": 256,
+            "Q": 16,
+            "err_exact": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "L": 512,
+            "Q": 24,
+            "err_exact": 0.0,
+            "ratio": 1.0
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.5",
+      "spec_ref": "OpenTheory.Theorems.Approximation.dfaToSSM_wellPosed_zero_ennRisk",
+      "supersedes_target_id": "prim.l05.monoid_word_ssm_vs_transformer",
+      "target_id": "l05.dfa_ssm_tracking_and_monoid_separation_4pillar_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "critical damping beta=(1-sqrt(r))^2 (tested beta=1.25)",
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "hb_err": 3.9979955110402976e-19,
+            "m_ord": 64,
+            "ratio": 1.0
+          },
+          {
+            "hb_err": 2.8417955380381776e-19,
+            "m_ord": 128,
+            "ratio": 1.0
+          }
+        ],
+        "n_region_draws": 24,
+        "n_seeds": 24,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Approximation.MonoidWordSeparation",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 24,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.5 Monoid/Ring Spectral GD, Heavy-Ball & 4096-Replica SGD Laws: 0/26 violations across |M| in [4..16] + 64,128 extrap (worst=1.000000x).",
+      "metrics": {
+        "draws": [
+          {
+            "hb_err": 3.774758283725532e-15,
+            "m_ord": 8,
+            "r": 0.0201,
+            "ratio": 1.0,
+            "sgd_rel": 0.0001
+          },
+          {
+            "hb_err": 1.5070410197548512e-17,
+            "m_ord": 6,
+            "r": 0.0493,
+            "ratio": 1.0,
+            "sgd_rel": 0.0004
+          },
+          {
+            "hb_err": 8.215650382226158e-15,
+            "m_ord": 16,
+            "r": 0.0304,
+            "ratio": 1.0,
+            "sgd_rel": 0.0006
+          },
+          {
+            "hb_err": 1.1123914289701275e-16,
+            "m_ord": 6,
+            "r": 0.0467,
+            "ratio": 1.0,
+            "sgd_rel": 0.0029
+          },
+          {
+            "hb_err": 3.241764495731658e-17,
+            "m_ord": 4,
+            "r": 0.0573,
+            "ratio": 1.0,
+            "sgd_rel": 0.0033
+          },
+          {
+            "hb_err": 8.743006318923108e-16,
+            "m_ord": 6,
+            "r": 0.039,
+            "ratio": 1.0,
+            "sgd_rel": 0.0023
+          },
+          {
+            "hb_err": 1.4710455076283324e-15,
+            "m_ord": 16,
+            "r": 0.0178,
+            "ratio": 1.0,
+            "sgd_rel": 0.0023
+          },
+          {
+            "hb_err": 1.6930901125533637e-15,
+            "m_ord": 8,
+            "r": 0.0251,
+            "ratio": 1.0,
+            "sgd_rel": 0.0003
+          }
+        ],
+        "extrapolation": [
+          {
+            "hb_err": 3.9979955110402976e-19,
+            "m_ord": 64,
+            "ratio": 1.0
+          },
+          {
+            "hb_err": 2.8417955380381776e-19,
+            "m_ord": 128,
+            "ratio": 1.0
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.5",
+      "spec_ref": "OpenTheory.Theorems.Approximation.MonoidWordSeparation",
+      "target_id": "l05.monoid_ring_gd_sgd_and_bridge_4pillar_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Robustness",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "actual": 0.5,
+            "claimed": 0.2,
+            "dropped_hypothesis": "stage Lipschitz L_i (true L=4 > claimed L=1)",
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "N": 12,
+            "ratio": 1.0
+          },
+          {
+            "N": 16,
+            "ratio": 1.0
+          }
+        ],
+        "n_region_draws": 24,
+        "n_seeds": 24,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Robustness.CompositionalClosure.chainEval_ennRisk_le",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 24,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.6 Sharp 4-Combinator Compositional Closure (superseding pre-proof probe `comp.l06.retrieval_composed_monoid_state_transformer`): 0/26 violations across N in [2..8] + N=12,16 extrap; exact 1.000000x N-stage chain sharpness (worst=1.000000x), sharp ProductTask 1-(1-d1)(1-d2), and exact MixtureTask risk.",
+      "metrics": {
+        "draws": [
+          {
+            "N": 5,
+            "prod_rel": 0.0011,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 5,
+            "prod_rel": 0.0029,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 8,
+            "prod_rel": 0.0027,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 2,
+            "prod_rel": 0.0023,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 4,
+            "prod_rel": 0.0034,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 2,
+            "prod_rel": 0.0005,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 2,
+            "prod_rel": 0.0011,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          },
+          {
+            "N": 3,
+            "prod_rel": 0.0023,
+            "ratio_chain": 1.0,
+            "th_prod_lt_add": true
+          }
+        ],
+        "extrapolation": [
+          {
+            "N": 12,
+            "ratio": 1.0
+          },
+          {
+            "N": 16,
+            "ratio": 1.0
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.6",
+      "spec_ref": "OpenTheory.Theorems.Robustness.CompositionalClosure.chainEval_ennRisk_le",
+      "supersedes_target_id": "comp.l06.retrieval_composed_monoid_state_transformer",
+      "target_id": "l06.n_stage_chain_product_mixture_closure_4pillar_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "G-invariant init (random asymmetric init)",
+            "init_drift": 0.6413,
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "gf_orbit_drift": 8.673617379884035e-19,
+            "n_orbits": 4,
+            "ratio": 1.0
+          },
+          {
+            "gf_orbit_drift": 1.3877787807814457e-17,
+            "n_orbits": 8,
+            "ratio": 1.0
+          }
+        ],
+        "n_region_draws": 24,
+        "n_seeds": 24,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Optimization.QuotientTaskGFvsStreamSGD",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 24,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.6 QuotientTask GradientFlow Invariance vs Streaming SGD Orbit-Drift on Lean-compiled `Zoo.actMlp`: 0/26 violations; exact 1.000000x Reynolds norm identity (worst=1.000000x), GF drift < 1e-12 vs Streaming SGD drift > 0.",
+      "metrics": {
+        "draws": [
+          {
+            "d": 8,
+            "gf_orbit_drift": 2.9544509200229996e-18,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.000278
+          },
+          {
+            "d": 16,
+            "gf_orbit_drift": 2.7755575615628914e-17,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.048145
+          },
+          {
+            "d": 8,
+            "gf_orbit_drift": 1.0408340855860843e-17,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.023717
+          },
+          {
+            "d": 16,
+            "gf_orbit_drift": 2.6020852139652106e-18,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.009256
+          },
+          {
+            "d": 8,
+            "gf_orbit_drift": 1.0408340855860843e-17,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.010525
+          },
+          {
+            "d": 16,
+            "gf_orbit_drift": 5.204170427930421e-18,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.024343
+          },
+          {
+            "d": 8,
+            "gf_orbit_drift": 1.1102230246251565e-16,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.229918
+          },
+          {
+            "d": 16,
+            "gf_orbit_drift": 6.938893903907228e-18,
+            "ratio_reynolds": 1.0,
+            "sgd_orbit_drift": 0.0024
+          }
+        ],
+        "extrapolation": [
+          {
+            "gf_orbit_drift": 8.673617379884035e-19,
+            "n_orbits": 4,
+            "ratio": 1.0
+          },
+          {
+            "gf_orbit_drift": 1.3877787807814457e-17,
+            "n_orbits": 8,
+            "ratio": 1.0
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.6",
+      "spec_ref": "OpenTheory.Theorems.Optimization.QuotientTaskGFvsStreamSGD",
+      "target_id": "l06.quotient_task_gf_vs_streaming_sgd_4pillar_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    }
+  ],
+  "gpu_name": "NVIDIA L4",
+  "num_lean_compiled_models": 6,
+  "num_sweeps": 4,
+  "num_torchlean_roundtrip_models": 6,
+  "schema": "opentheory.l05_l06_predictive_validation.v1",
+  "sweeps": [
+    {
+      "elapsed_s": 2.44,
+      "sweep": "Sweep1_L05_DFA_SSM_Tracking"
+    },
+    {
+      "elapsed_s": 0.47,
+      "sweep": "Sweep2_L05_Monoid_Opt_SGD"
+    },
+    {
+      "elapsed_s": 0.97,
+      "sweep": "Sweep3_L06_CompositionalClosure"
+    },
+    {
+      "elapsed_s": 1.42,
+      "sweep": "Sweep4_L06_QuotientGFvsStreamSGD"
+    }
+  ],
+  "torch_version": "2.9.1+cu129"
+}
