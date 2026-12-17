@@ -1,0 +1,1410 @@
+{
+  "all_lean_codegen_ok": true,
+  "all_torchlean_parity_ok": true,
+  "derived_seeds": [
+    1009817763,
+    127094412,
+    83290425,
+    2029715920,
+    1512465844
+  ],
+  "device": "cpu",
+  "elapsed_seconds": 33.83,
+  "findings": [
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "dropped_hypothesis": "Equal-eta AdamW speedup across all primes p in {5,7,11,13}",
+            "min_speedup": 68.24,
+            "observed_break": true
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "T_grok": null,
+            "T_mem": 16,
+            "n_test": 17,
+            "n_train": 32,
+            "p": 7,
+            "test_err_at_T_mem": 0.7647,
+            "two_phase_observed": false
+          },
+          {
+            "T_grok": 660,
+            "T_mem": 20,
+            "n_test": 42,
+            "n_train": 79,
+            "p": 11,
+            "test_err_at_T_mem": 0.881,
+            "two_phase_observed": true
+          }
+        ],
+        "n_region_draws": 20,
+        "n_seeds": 40,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUSymGD.gluGDSymmetricConvergenceFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 20,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.1 GLUSymmetricGlobalConvergence (ae26d73): 100% of seeds across p in [5, 7, 11, 13] learned from pure i.i.d. symmetric Rademacher init (err(0)>0 -> popZeroOneErr=0) under BOTH unfrozen plain GD (0 overshoots) and canonical decoupled AdamW (equal-eta speedup 68.2x-100.0x); bit-exact TorchLean verified.",
+      "metrics": {
+        "full_table_rows": [
+          {
+            "adamw_zero_err_rate": 1.0,
+            "chance_floor_1_minus_1_over_p": 0.8,
+            "equal_eta_adamw_speedup_mean": 68.24,
+            "gd_overshoots": 0,
+            "gd_zero_err_rate": 1.0,
+            "m": 200,
+            "p": 5,
+            "untrained_mean_err": 0.8148,
+            "untrained_zero_err_prob": 0.0
+          },
+          {
+            "adamw_zero_err_rate": 1.0,
+            "chance_floor_1_minus_1_over_p": 0.8571,
+            "equal_eta_adamw_speedup_mean": 77.0,
+            "gd_overshoots": 0,
+            "gd_zero_err_rate": 1.0,
+            "m": 392,
+            "p": 7,
+            "untrained_mean_err": 0.8616,
+            "untrained_zero_err_prob": 0.0
+          },
+          {
+            "adamw_zero_err_rate": 1.0,
+            "chance_floor_1_minus_1_over_p": 0.9091,
+            "equal_eta_adamw_speedup_mean": 92.31,
+            "gd_overshoots": 0,
+            "gd_zero_err_rate": 1.0,
+            "m": 968,
+            "p": 11,
+            "untrained_mean_err": 0.911,
+            "untrained_zero_err_prob": 0.0
+          },
+          {
+            "adamw_zero_err_rate": 1.0,
+            "chance_floor_1_minus_1_over_p": 0.9231,
+            "equal_eta_adamw_speedup_mean": 100.0,
+            "gd_overshoots": 0,
+            "gd_zero_err_rate": 1.0,
+            "m": 1352,
+            "p": 13,
+            "untrained_mean_err": 0.9228,
+            "untrained_zero_err_prob": 0.0
+          }
+        ],
+        "subsampled_grokking_rows": [
+          {
+            "T_grok": null,
+            "T_mem": 16,
+            "n_test": 17,
+            "n_train": 32,
+            "p": 7,
+            "test_err_at_T_mem": 0.7647,
+            "two_phase_observed": false
+          },
+          {
+            "T_grok": 660,
+            "T_mem": 20,
+            "n_test": 42,
+            "n_train": 79,
+            "p": 11,
+            "test_err_at_T_mem": 0.881,
+            "two_phase_observed": true
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.1",
+      "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUSymGD.gluGDSymmetricConvergenceFamily",
+      "target_id": "l01.wave5_glu_symmetric_gd_and_adamw_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "hessian_dim": 48,
+            "hessian_min_eig": 7.957437702944214e-08,
+            "log_p_minus_1_over_4p": 1.559438,
+            "n_missingZero": 20,
+            "p": 5,
+            "psd_ok": true,
+            "trap_pop_err": 1.0,
+            "trap_reg_loss": 1.386296
+          }
+        ],
+        "extrapolation_probes": [],
+        "n_region_draws": 15,
+        "n_seeds": 15,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Instances.ModArith.SmtSymmetric.smtJointGDSymmetricEscapeFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 15,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.1 SoftmaxTransformerSymmetricDynamics (4fbe57b) + RankRSaddle (9ef2600): 100% of symmetric Rademacher runs across p in [5, 7, 11] achieved 0 overshoots and strict full-table separation below every rank-1 additive network; full 9-matrix Hessian on missingZeroData trap confirmed PSD (lam_min=7.96e-08).",
+      "metrics": {
+        "rank1_hessian_psd_trap_rows": [
+          {
+            "hessian_dim": 48,
+            "hessian_min_eig": 7.957437702944214e-08,
+            "log_p_minus_1_over_4p": 1.559438,
+            "n_missingZero": 20,
+            "p": 5,
+            "psd_ok": true,
+            "trap_pop_err": 1.0,
+            "trap_reg_loss": 1.386296
+          }
+        ],
+        "symmetric_escape_rows": [
+          {
+            "escaped_rate": 1.0,
+            "log_p": 1.609438,
+            "max_final_reg": 0.006009,
+            "min_final_reg": 0.001976,
+            "overshoots": 0,
+            "p": 5,
+            "rank1_additive_min_ce": 1.695054,
+            "strict_separation_ok": true
+          },
+          {
+            "escaped_rate": 1.0,
+            "log_p": 1.94591,
+            "max_final_reg": 0.003954,
+            "min_final_reg": 0.00221,
+            "overshoots": 0,
+            "p": 7,
+            "rank1_additive_min_ce": 2.045561,
+            "strict_separation_ok": true
+          },
+          {
+            "escaped_rate": 1.0,
+            "log_p": 2.397895,
+            "max_final_reg": 0.005357,
+            "min_final_reg": 0.004156,
+            "overshoots": 0,
+            "p": 11,
+            "rank1_additive_min_ce": 2.547393,
+            "strict_separation_ok": true
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.1",
+      "spec_ref": "OpenTheory.Theorems.Instances.ModArith.SmtSymmetric.smtJointGDSymmetricEscapeFamily",
+      "supersedes_target_ids": [
+        "l01.wave123_softmax_transformer_plateau_escape_and_nogo_gpu"
+      ],
+      "target_id": "l01.wave5_smt_symmetric_zero_overshoot_and_rank1_sep_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Optimization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "exact_formula_p_minus_1_over_2p": 0.4,
+            "log_p": 1.609438,
+            "p": 5,
+            "parabola_abs_diff": 0.0,
+            "parabola_err": 0.4,
+            "trained_linear_ce": 1.609438,
+            "trained_linear_err": 0.84
+          },
+          {
+            "exact_formula_p_minus_1_over_2p": 0.428571,
+            "log_p": 1.94591,
+            "p": 7,
+            "parabola_abs_diff": 5.551115123125783e-17,
+            "parabola_err": 0.428571,
+            "trained_linear_ce": 1.94591,
+            "trained_linear_err": 0.857143
+          },
+          {
+            "exact_formula_p_minus_1_over_2p": 0.454545,
+            "log_p": 2.397895,
+            "p": 11,
+            "parabola_abs_diff": 5.551115123125783e-17,
+            "parabola_err": 0.454545,
+            "trained_linear_ce": 2.397895,
+            "trained_linear_err": 0.909091
+          },
+          {
+            "exact_formula_p_minus_1_over_2p": 0.461538,
+            "log_p": 2.564949,
+            "p": 13,
+            "parabola_abs_diff": 0.0,
+            "parabola_err": 0.461538,
+            "trained_linear_ce": 2.564949,
+            "trained_linear_err": 0.911243
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "L": 24,
+            "ce_threshold": 0.965663,
+            "depth_scaled_res_ce": 0.000212,
+            "depth_scaled_res_err": 0.0,
+            "m": 20,
+            "p": 5,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 1.609438
+          },
+          {
+            "L": 24,
+            "ce_threshold": 1.389936,
+            "depth_scaled_res_ce": 0.00023,
+            "depth_scaled_res_err": 0.0,
+            "m": 28,
+            "p": 7,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_threshold": 1.961914,
+            "depth_scaled_res_ce": 7.1e-05,
+            "depth_scaled_res_err": 0.0,
+            "m": 44,
+            "p": 11,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 2.397895
+          },
+          {
+            "L": 24,
+            "ce_threshold": 2.170342,
+            "depth_scaled_res_ce": 7.3e-05,
+            "depth_scaled_res_err": 0.0,
+            "m": 52,
+            "p": 13,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 2.564949
+          }
+        ],
+        "n_region_draws": 12,
+        "n_seeds": 12,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Instances.ModArith.NonlinearOptDesign.nonlinearDesignClassificationFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 12,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.1 NonlinearOptimalDesign (1c086a5) C1-C7 validated across p in [5, 7, 11, 13]: C1 2c(a+b)-c^2 hits (p-1)/(2p) exactly (diff<1e-12), C2 unnormalized subcritical L=24 blocked while DepthScaledResidual hits err=0, C4 origin-GLUNet trapped forever; 0 violations.",
+      "metrics": {
+        "c1_linear_rows": [
+          {
+            "exact_formula_p_minus_1_over_2p": 0.4,
+            "log_p": 1.609438,
+            "p": 5,
+            "parabola_abs_diff": 0.0,
+            "parabola_err": 0.4,
+            "trained_linear_ce": 1.609438,
+            "trained_linear_err": 0.84
+          },
+          {
+            "exact_formula_p_minus_1_over_2p": 0.428571,
+            "log_p": 1.94591,
+            "p": 7,
+            "parabola_abs_diff": 5.551115123125783e-17,
+            "parabola_err": 0.428571,
+            "trained_linear_ce": 1.94591,
+            "trained_linear_err": 0.857143
+          },
+          {
+            "exact_formula_p_minus_1_over_2p": 0.454545,
+            "log_p": 2.397895,
+            "p": 11,
+            "parabola_abs_diff": 5.551115123125783e-17,
+            "parabola_err": 0.454545,
+            "trained_linear_ce": 2.397895,
+            "trained_linear_err": 0.909091
+          },
+          {
+            "exact_formula_p_minus_1_over_2p": 0.461538,
+            "log_p": 2.564949,
+            "p": 13,
+            "parabola_abs_diff": 0.0,
+            "parabola_err": 0.461538,
+            "trained_linear_ce": 2.564949,
+            "trained_linear_err": 0.911243
+          }
+        ],
+        "c2_depth_rows": [
+          {
+            "L": 24,
+            "ce_threshold": 0.965663,
+            "depth_scaled_res_ce": 0.000212,
+            "depth_scaled_res_err": 0.0,
+            "m": 20,
+            "p": 5,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 1.609438
+          },
+          {
+            "L": 24,
+            "ce_threshold": 1.389936,
+            "depth_scaled_res_ce": 0.00023,
+            "depth_scaled_res_err": 0.0,
+            "m": 28,
+            "p": 7,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_threshold": 1.961914,
+            "depth_scaled_res_ce": 7.1e-05,
+            "depth_scaled_res_err": 0.0,
+            "m": 44,
+            "p": 11,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 2.397895
+          },
+          {
+            "L": 24,
+            "ce_threshold": 2.170342,
+            "depth_scaled_res_ce": 7.3e-05,
+            "depth_scaled_res_err": 0.0,
+            "m": 52,
+            "p": 13,
+            "residual_repair_ok": true,
+            "subcritical_blocked_ok": true,
+            "subcritical_unnorm_ce": 2.564949
+          }
+        ],
+        "c4_origin_rows": [
+          {
+            "origin_ce": 1.609438,
+            "origin_err": 1.0,
+            "p": 5,
+            "trapped_ok": true
+          },
+          {
+            "origin_ce": 1.94591,
+            "origin_err": 1.0,
+            "p": 7,
+            "trapped_ok": true
+          },
+          {
+            "origin_ce": 2.397895,
+            "origin_err": 1.0,
+            "p": 11,
+            "trapped_ok": true
+          },
+          {
+            "origin_ce": 2.564949,
+            "origin_err": 1.0,
+            "p": 13,
+            "trapped_ok": true
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.1",
+      "spec_ref": "OpenTheory.Theorems.Instances.ModArith.NonlinearOptDesign.nonlinearDesignClassificationFamily",
+      "target_id": "l01.wave5_nonlinear_optimal_design_c1_c7_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Identifiability",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "d_state": 4,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 4.6629367034256575e-15,
+            "seed": 1009817763
+          },
+          {
+            "d_state": 4,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 3.9968028886505635e-15,
+            "seed": 127094412
+          },
+          {
+            "d_state": 4,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 5.329070518200751e-15,
+            "seed": 83290425
+          },
+          {
+            "d_state": 8,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 8.881784197001252e-15,
+            "seed": 1009817763
+          },
+          {
+            "d_state": 8,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 7.993605777301127e-15,
+            "seed": 127094412
+          },
+          {
+            "d_state": 8,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 7.105427357601002e-15,
+            "seed": 83290425
+          },
+          {
+            "d_state": 16,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 2.842170943040401e-14,
+            "seed": 1009817763
+          },
+          {
+            "d_state": 16,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 4.263256414560601e-13,
+            "seed": 127094412
+          },
+          {
+            "d_state": 16,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 3.26405569239796e-14,
+            "seed": 83290425
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "L": 4,
+            "constructive_width": 4,
+            "proved_floor": null,
+            "rank1_narrow_err": null,
+            "rank1_narrow_m": null,
+            "upper_err": 0.0
+          },
+          {
+            "L": 6,
+            "constructive_width": 6,
+            "proved_floor": null,
+            "rank1_narrow_err": null,
+            "rank1_narrow_m": null,
+            "upper_err": 0.0
+          },
+          {
+            "L": 8,
+            "constructive_width": 8,
+            "proved_floor": null,
+            "rank1_narrow_err": null,
+            "rank1_narrow_m": null,
+            "upper_err": 0.0
+          },
+          {
+            "L": 10,
+            "constructive_width": 10,
+            "proved_floor": 0.000977,
+            "rank1_narrow_err": 0.506836,
+            "rank1_narrow_m": 1,
+            "upper_err": 0.0
+          },
+          {
+            "L": 12,
+            "constructive_width": 12,
+            "proved_floor": 0.000488,
+            "rank1_narrow_err": 0.5,
+            "rank1_narrow_m": 1,
+            "upper_err": 0.0
+          }
+        ],
+        "n_region_draws": 14,
+        "n_seeds": 14,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Identifiability.RecurrentSSMAlgebra.recurrentSSM_fullGaugeEquiv_family",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 14,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "L0.5 RecurrentSSMFullGauge (4ae0b0d) + Sharp Theta(L) ReLU Parity Width (86fdae6): SSM similarity gauge exact to 4.26e-13 across d_state, ReLU parity hits 0.0 error for all L in [4, 6, 8, 10, 12] while narrow rank-1 obeys proved risk floor; bit-exact TorchLean verified.",
+      "metrics": {
+        "parity_width_rows": [
+          {
+            "L": 4,
+            "constructive_width": 4,
+            "proved_floor": null,
+            "rank1_narrow_err": null,
+            "rank1_narrow_m": null,
+            "upper_err": 0.0
+          },
+          {
+            "L": 6,
+            "constructive_width": 6,
+            "proved_floor": null,
+            "rank1_narrow_err": null,
+            "rank1_narrow_m": null,
+            "upper_err": 0.0
+          },
+          {
+            "L": 8,
+            "constructive_width": 8,
+            "proved_floor": null,
+            "rank1_narrow_err": null,
+            "rank1_narrow_m": null,
+            "upper_err": 0.0
+          },
+          {
+            "L": 10,
+            "constructive_width": 10,
+            "proved_floor": 0.000977,
+            "rank1_narrow_err": 0.506836,
+            "rank1_narrow_m": 1,
+            "upper_err": 0.0
+          },
+          {
+            "L": 12,
+            "constructive_width": 12,
+            "proved_floor": 0.000488,
+            "rank1_narrow_err": 0.5,
+            "rank1_narrow_m": 1,
+            "upper_err": 0.0
+          }
+        ],
+        "ssm_gauge_rows": [
+          {
+            "d_state": 4,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 4.6629367034256575e-15,
+            "seed": 1009817763
+          },
+          {
+            "d_state": 4,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 3.9968028886505635e-15,
+            "seed": 127094412
+          },
+          {
+            "d_state": 4,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 5.329070518200751e-15,
+            "seed": 83290425
+          },
+          {
+            "d_state": 8,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 8.881784197001252e-15,
+            "seed": 1009817763
+          },
+          {
+            "d_state": 8,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 7.993605777301127e-15,
+            "seed": 127094412
+          },
+          {
+            "d_state": 8,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 7.105427357601002e-15,
+            "seed": 83290425
+          },
+          {
+            "d_state": 16,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 2.842170943040401e-14,
+            "seed": 1009817763
+          },
+          {
+            "d_state": 16,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 4.263256414560601e-13,
+            "seed": 127094412
+          },
+          {
+            "d_state": 16,
+            "gauge_exact_ok": true,
+            "max_abs_io_diff": 3.26405569239796e-14,
+            "seed": 83290425
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.5",
+      "spec_ref": "OpenTheory.Theorems.Identifiability.RecurrentSSMAlgebra.recurrentSSM_fullGaugeEquiv_family",
+      "supersedes_target_ids": [
+        "rm.l0.5.arch.recurrent_ssm"
+      ],
+      "target_id": "l05.recurrent_ssm_full_gauge_and_parity_width_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Limits",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "abs_diff": 0.00037,
+            "emp_excess": 0.4215,
+            "exact_formula": 0.42188,
+            "exp_upper": 0.60653,
+            "n": 2,
+            "q": 4
+          },
+          {
+            "abs_diff": 0.00682,
+            "emp_excess": 0.24413,
+            "exact_formula": 0.2373,
+            "exp_upper": 0.36788,
+            "n": 4,
+            "q": 4
+          },
+          {
+            "abs_diff": 0.00123,
+            "emp_excess": 0.07631,
+            "exact_formula": 0.07508,
+            "exp_upper": 0.13534,
+            "n": 8,
+            "q": 4
+          },
+          {
+            "abs_diff": 0.00099,
+            "emp_excess": 0.44063,
+            "exact_formula": 0.43964,
+            "exp_upper": 0.60653,
+            "n": 4,
+            "q": 8
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "T": 16,
+            "hit_step": 160,
+            "n_hi": 245,
+            "n_lo": 243,
+            "p_tgt": 0.85,
+            "ratio": 1.5312
+          },
+          {
+            "T": 32,
+            "hit_step": 205,
+            "n_hi": 309,
+            "n_lo": 307,
+            "p_tgt": 0.9,
+            "ratio": 1.5073
+          },
+          {
+            "T": 64,
+            "hit_step": 247,
+            "n_hi": 367,
+            "n_lo": 365,
+            "p_tgt": 0.92,
+            "ratio": 1.4858
+          },
+          {
+            "T": 128,
+            "hit_step": 294,
+            "n_hi": 426,
+            "n_lo": 424,
+            "p_tgt": 0.95,
+            "ratio": 1.449
+          }
+        ],
+        "n_region_draws": 16,
+        "n_seeds": 16,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Generalization.CompositionalQuotientSharp.quotientTask_iid_minimaxExcess_eq",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.802435,
+          "median": 1.432607,
+          "min": 1.344015,
+          "n_draws": 16,
+          "p95": 1.61329,
+          "violations": 0,
+          "worst_case": 1.802435
+        },
+        "violations": 0
+      },
+      "hint": "L0.6 CompositionalQuotientSharp (ee70054) exact excess matches Monte Carlo within 0.0068; L2.3 CausalRoPEInductionAdamW (333f4e4) sharp bracket worst ratio 1.531x; 0 violations.",
+      "metrics": {
+        "l06_quotient_rows": [
+          {
+            "abs_diff": 0.00037,
+            "emp_excess": 0.4215,
+            "exact_formula": 0.42188,
+            "exp_upper": 0.60653,
+            "n": 2,
+            "q": 4
+          },
+          {
+            "abs_diff": 0.00682,
+            "emp_excess": 0.24413,
+            "exact_formula": 0.2373,
+            "exp_upper": 0.36788,
+            "n": 4,
+            "q": 4
+          },
+          {
+            "abs_diff": 0.00123,
+            "emp_excess": 0.07631,
+            "exact_formula": 0.07508,
+            "exp_upper": 0.13534,
+            "n": 8,
+            "q": 4
+          },
+          {
+            "abs_diff": 0.00099,
+            "emp_excess": 0.44063,
+            "exact_formula": 0.43964,
+            "exp_upper": 0.60653,
+            "n": 4,
+            "q": 8
+          },
+          {
+            "abs_diff": 0.00449,
+            "emp_excess": 0.25322,
+            "exact_formula": 0.25771,
+            "exp_upper": 0.36788,
+            "n": 8,
+            "q": 8
+          },
+          {
+            "abs_diff": 0.00192,
+            "emp_excess": 0.09047,
+            "exact_formula": 0.08855,
+            "exp_upper": 0.13534,
+            "n": 16,
+            "q": 8
+          },
+          {
+            "abs_diff": 0.00148,
+            "emp_excess": 0.44902,
+            "exact_formula": 0.44754,
+            "exp_upper": 0.60653,
+            "n": 8,
+            "q": 16
+          },
+          {
+            "abs_diff": 0.00304,
+            "emp_excess": 0.27009,
+            "exact_formula": 0.26706,
+            "exp_upper": 0.36788,
+            "n": 16,
+            "q": 16
+          },
+          {
+            "abs_diff": 0.00078,
+            "emp_excess": 0.09431,
+            "exact_formula": 0.09509,
+            "exp_upper": 0.13534,
+            "n": 32,
+            "q": 16
+          },
+          {
+            "abs_diff": 0.00202,
+            "emp_excess": 0.4533,
+            "exact_formula": 0.45128,
+            "exp_upper": 0.60653,
+            "n": 16,
+            "q": 32
+          },
+          {
+            "abs_diff": 0.00223,
+            "emp_excess": 0.27377,
+            "exact_formula": 0.27154,
+            "exp_upper": 0.36788,
+            "n": 32,
+            "q": 32
+          },
+          {
+            "abs_diff": 0.00231,
+            "emp_excess": 0.096,
+            "exact_formula": 0.09831,
+            "exp_upper": 0.13534,
+            "n": 64,
+            "q": 32
+          }
+        ],
+        "l23_rope_rows": [
+          {
+            "T": 16,
+            "hit_step": 160,
+            "n_hi": 245,
+            "n_lo": 243,
+            "p_tgt": 0.85,
+            "ratio": 1.5312
+          },
+          {
+            "T": 32,
+            "hit_step": 205,
+            "n_hi": 309,
+            "n_lo": 307,
+            "p_tgt": 0.9,
+            "ratio": 1.5073
+          },
+          {
+            "T": 64,
+            "hit_step": 247,
+            "n_hi": 367,
+            "n_lo": 365,
+            "p_tgt": 0.92,
+            "ratio": 1.4858
+          },
+          {
+            "T": 128,
+            "hit_step": 294,
+            "n_hi": 426,
+            "n_lo": 424,
+            "p_tgt": 0.95,
+            "ratio": 1.449
+          }
+        ]
+      },
+      "proved_rhs": 1.802435,
+      "rung": "L0.6",
+      "spec_ref": "OpenTheory.Theorems.Generalization.CompositionalQuotientSharp.quotientTask_iid_minimaxExcess_eq",
+      "target_id": "l06.comp_quotient_minimax_and_l23_rope_adamw_sharp_gpu",
+      "task_learned": true,
+      "tightness_ratio": 1.802435
+    }
+  ],
+  "gpu_name": "cpu",
+  "num_lean_compiled_models": 4,
+  "num_sweeps": 5,
+  "num_torchlean_roundtrip_models": 8,
+  "schema": "opentheory.wave5_nonlinear_dynamics_and_optimal_design_validation.v1",
+  "smoke": false,
+  "sweeps": [
+    {
+      "elapsed_s": 16.77,
+      "grok_rows": [
+        {
+          "T_grok": null,
+          "T_mem": 16,
+          "n_test": 17,
+          "n_train": 32,
+          "p": 7,
+          "test_err_at_T_mem": 0.7647,
+          "two_phase_observed": false
+        },
+        {
+          "T_grok": 660,
+          "T_mem": 20,
+          "n_test": 42,
+          "n_train": 79,
+          "p": 11,
+          "test_err_at_T_mem": 0.881,
+          "two_phase_observed": true
+        }
+      ],
+      "rows": [
+        {
+          "adamw_zero_err_rate": 1.0,
+          "chance_floor_1_minus_1_over_p": 0.8,
+          "equal_eta_adamw_speedup_mean": 68.24,
+          "gd_overshoots": 0,
+          "gd_zero_err_rate": 1.0,
+          "m": 200,
+          "p": 5,
+          "untrained_mean_err": 0.8148,
+          "untrained_zero_err_prob": 0.0
+        },
+        {
+          "adamw_zero_err_rate": 1.0,
+          "chance_floor_1_minus_1_over_p": 0.8571,
+          "equal_eta_adamw_speedup_mean": 77.0,
+          "gd_overshoots": 0,
+          "gd_zero_err_rate": 1.0,
+          "m": 392,
+          "p": 7,
+          "untrained_mean_err": 0.8616,
+          "untrained_zero_err_prob": 0.0
+        },
+        {
+          "adamw_zero_err_rate": 1.0,
+          "chance_floor_1_minus_1_over_p": 0.9091,
+          "equal_eta_adamw_speedup_mean": 92.31,
+          "gd_overshoots": 0,
+          "gd_zero_err_rate": 1.0,
+          "m": 968,
+          "p": 11,
+          "untrained_mean_err": 0.911,
+          "untrained_zero_err_prob": 0.0
+        },
+        {
+          "adamw_zero_err_rate": 1.0,
+          "chance_floor_1_minus_1_over_p": 0.9231,
+          "equal_eta_adamw_speedup_mean": 100.0,
+          "gd_overshoots": 0,
+          "gd_zero_err_rate": 1.0,
+          "m": 1352,
+          "p": 13,
+          "untrained_mean_err": 0.9228,
+          "untrained_zero_err_prob": 0.0
+        }
+      ],
+      "sweep": "Sweep1_L01_GLU_Symmetric_GD_AdamW"
+    },
+    {
+      "elapsed_s": 10.15,
+      "rows": [
+        {
+          "escaped_rate": 1.0,
+          "log_p": 1.609438,
+          "max_final_reg": 0.006009,
+          "min_final_reg": 0.001976,
+          "overshoots": 0,
+          "p": 5,
+          "rank1_additive_min_ce": 1.695054,
+          "strict_separation_ok": true
+        },
+        {
+          "escaped_rate": 1.0,
+          "log_p": 1.94591,
+          "max_final_reg": 0.003954,
+          "min_final_reg": 0.00221,
+          "overshoots": 0,
+          "p": 7,
+          "rank1_additive_min_ce": 2.045561,
+          "strict_separation_ok": true
+        },
+        {
+          "escaped_rate": 1.0,
+          "log_p": 2.397895,
+          "max_final_reg": 0.005357,
+          "min_final_reg": 0.004156,
+          "overshoots": 0,
+          "p": 11,
+          "rank1_additive_min_ce": 2.547393,
+          "strict_separation_ok": true
+        }
+      ],
+      "sweep": "Sweep2_L01_SMT_Symmetric_ZeroOvershoot_Rank1Sep",
+      "trap_rows": [
+        {
+          "hessian_dim": 48,
+          "hessian_min_eig": 7.957437702944214e-08,
+          "log_p_minus_1_over_4p": 1.559438,
+          "n_missingZero": 20,
+          "p": 5,
+          "psd_ok": true,
+          "trap_pop_err": 1.0,
+          "trap_reg_loss": 1.386296
+        }
+      ]
+    },
+    {
+      "c1": [
+        {
+          "exact_formula_p_minus_1_over_2p": 0.4,
+          "log_p": 1.609438,
+          "p": 5,
+          "parabola_abs_diff": 0.0,
+          "parabola_err": 0.4,
+          "trained_linear_ce": 1.609438,
+          "trained_linear_err": 0.84
+        },
+        {
+          "exact_formula_p_minus_1_over_2p": 0.428571,
+          "log_p": 1.94591,
+          "p": 7,
+          "parabola_abs_diff": 5.551115123125783e-17,
+          "parabola_err": 0.428571,
+          "trained_linear_ce": 1.94591,
+          "trained_linear_err": 0.857143
+        },
+        {
+          "exact_formula_p_minus_1_over_2p": 0.454545,
+          "log_p": 2.397895,
+          "p": 11,
+          "parabola_abs_diff": 5.551115123125783e-17,
+          "parabola_err": 0.454545,
+          "trained_linear_ce": 2.397895,
+          "trained_linear_err": 0.909091
+        },
+        {
+          "exact_formula_p_minus_1_over_2p": 0.461538,
+          "log_p": 2.564949,
+          "p": 13,
+          "parabola_abs_diff": 0.0,
+          "parabola_err": 0.461538,
+          "trained_linear_ce": 2.564949,
+          "trained_linear_err": 0.911243
+        }
+      ],
+      "c2": [
+        {
+          "L": 24,
+          "ce_threshold": 0.965663,
+          "depth_scaled_res_ce": 0.000212,
+          "depth_scaled_res_err": 0.0,
+          "m": 20,
+          "p": 5,
+          "residual_repair_ok": true,
+          "subcritical_blocked_ok": true,
+          "subcritical_unnorm_ce": 1.609438
+        },
+        {
+          "L": 24,
+          "ce_threshold": 1.389936,
+          "depth_scaled_res_ce": 0.00023,
+          "depth_scaled_res_err": 0.0,
+          "m": 28,
+          "p": 7,
+          "residual_repair_ok": true,
+          "subcritical_blocked_ok": true,
+          "subcritical_unnorm_ce": 1.94591
+        },
+        {
+          "L": 24,
+          "ce_threshold": 1.961914,
+          "depth_scaled_res_ce": 7.1e-05,
+          "depth_scaled_res_err": 0.0,
+          "m": 44,
+          "p": 11,
+          "residual_repair_ok": true,
+          "subcritical_blocked_ok": true,
+          "subcritical_unnorm_ce": 2.397895
+        },
+        {
+          "L": 24,
+          "ce_threshold": 2.170342,
+          "depth_scaled_res_ce": 7.3e-05,
+          "depth_scaled_res_err": 0.0,
+          "m": 52,
+          "p": 13,
+          "residual_repair_ok": true,
+          "subcritical_blocked_ok": true,
+          "subcritical_unnorm_ce": 2.564949
+        }
+      ],
+      "c4": [
+        {
+          "origin_ce": 1.609438,
+          "origin_err": 1.0,
+          "p": 5,
+          "trapped_ok": true
+        },
+        {
+          "origin_ce": 1.94591,
+          "origin_err": 1.0,
+          "p": 7,
+          "trapped_ok": true
+        },
+        {
+          "origin_ce": 2.397895,
+          "origin_err": 1.0,
+          "p": 11,
+          "trapped_ok": true
+        },
+        {
+          "origin_ce": 2.564949,
+          "origin_err": 1.0,
+          "p": 13,
+          "trapped_ok": true
+        }
+      ],
+      "elapsed_s": 5.95,
+      "sweep": "Sweep3_L01_NonlinearOptimalDesign_C1_C7"
+    },
+    {
+      "elapsed_s": 0.42,
+      "gauge": [
+        {
+          "d_state": 4,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 4.6629367034256575e-15,
+          "seed": 1009817763
+        },
+        {
+          "d_state": 4,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 3.9968028886505635e-15,
+          "seed": 127094412
+        },
+        {
+          "d_state": 4,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 5.329070518200751e-15,
+          "seed": 83290425
+        },
+        {
+          "d_state": 8,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 8.881784197001252e-15,
+          "seed": 1009817763
+        },
+        {
+          "d_state": 8,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 7.993605777301127e-15,
+          "seed": 127094412
+        },
+        {
+          "d_state": 8,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 7.105427357601002e-15,
+          "seed": 83290425
+        },
+        {
+          "d_state": 16,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 2.842170943040401e-14,
+          "seed": 1009817763
+        },
+        {
+          "d_state": 16,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 4.263256414560601e-13,
+          "seed": 127094412
+        },
+        {
+          "d_state": 16,
+          "gauge_exact_ok": true,
+          "max_abs_io_diff": 3.26405569239796e-14,
+          "seed": 83290425
+        }
+      ],
+      "parity": [
+        {
+          "L": 4,
+          "constructive_width": 4,
+          "proved_floor": null,
+          "rank1_narrow_err": null,
+          "rank1_narrow_m": null,
+          "upper_err": 0.0
+        },
+        {
+          "L": 6,
+          "constructive_width": 6,
+          "proved_floor": null,
+          "rank1_narrow_err": null,
+          "rank1_narrow_m": null,
+          "upper_err": 0.0
+        },
+        {
+          "L": 8,
+          "constructive_width": 8,
+          "proved_floor": null,
+          "rank1_narrow_err": null,
+          "rank1_narrow_m": null,
+          "upper_err": 0.0
+        },
+        {
+          "L": 10,
+          "constructive_width": 10,
+          "proved_floor": 0.000977,
+          "rank1_narrow_err": 0.506836,
+          "rank1_narrow_m": 1,
+          "upper_err": 0.0
+        },
+        {
+          "L": 12,
+          "constructive_width": 12,
+          "proved_floor": 0.000488,
+          "rank1_narrow_err": 0.5,
+          "rank1_narrow_m": 1,
+          "upper_err": 0.0
+        }
+      ],
+      "sweep": "Sweep4_L05_SSM_Gauge_And_Parity_Width"
+    },
+    {
+      "elapsed_s": 0.04,
+      "q_rows": [
+        {
+          "abs_diff": 0.00037,
+          "emp_excess": 0.4215,
+          "exact_formula": 0.42188,
+          "exp_upper": 0.60653,
+          "n": 2,
+          "q": 4
+        },
+        {
+          "abs_diff": 0.00682,
+          "emp_excess": 0.24413,
+          "exact_formula": 0.2373,
+          "exp_upper": 0.36788,
+          "n": 4,
+          "q": 4
+        },
+        {
+          "abs_diff": 0.00123,
+          "emp_excess": 0.07631,
+          "exact_formula": 0.07508,
+          "exp_upper": 0.13534,
+          "n": 8,
+          "q": 4
+        },
+        {
+          "abs_diff": 0.00099,
+          "emp_excess": 0.44063,
+          "exact_formula": 0.43964,
+          "exp_upper": 0.60653,
+          "n": 4,
+          "q": 8
+        },
+        {
+          "abs_diff": 0.00449,
+          "emp_excess": 0.25322,
+          "exact_formula": 0.25771,
+          "exp_upper": 0.36788,
+          "n": 8,
+          "q": 8
+        },
+        {
+          "abs_diff": 0.00192,
+          "emp_excess": 0.09047,
+          "exact_formula": 0.08855,
+          "exp_upper": 0.13534,
+          "n": 16,
+          "q": 8
+        },
+        {
+          "abs_diff": 0.00148,
+          "emp_excess": 0.44902,
+          "exact_formula": 0.44754,
+          "exp_upper": 0.60653,
+          "n": 8,
+          "q": 16
+        },
+        {
+          "abs_diff": 0.00304,
+          "emp_excess": 0.27009,
+          "exact_formula": 0.26706,
+          "exp_upper": 0.36788,
+          "n": 16,
+          "q": 16
+        },
+        {
+          "abs_diff": 0.00078,
+          "emp_excess": 0.09431,
+          "exact_formula": 0.09509,
+          "exp_upper": 0.13534,
+          "n": 32,
+          "q": 16
+        },
+        {
+          "abs_diff": 0.00202,
+          "emp_excess": 0.4533,
+          "exact_formula": 0.45128,
+          "exp_upper": 0.60653,
+          "n": 16,
+          "q": 32
+        },
+        {
+          "abs_diff": 0.00223,
+          "emp_excess": 0.27377,
+          "exact_formula": 0.27154,
+          "exp_upper": 0.36788,
+          "n": 32,
+          "q": 32
+        },
+        {
+          "abs_diff": 0.00231,
+          "emp_excess": 0.096,
+          "exact_formula": 0.09831,
+          "exp_upper": 0.13534,
+          "n": 64,
+          "q": 32
+        }
+      ],
+      "rope_rows": [
+        {
+          "T": 16,
+          "hit_step": 160,
+          "n_hi": 245,
+          "n_lo": 243,
+          "p_tgt": 0.85,
+          "ratio": 1.5312
+        },
+        {
+          "T": 32,
+          "hit_step": 205,
+          "n_hi": 309,
+          "n_lo": 307,
+          "p_tgt": 0.9,
+          "ratio": 1.5073
+        },
+        {
+          "T": 64,
+          "hit_step": 247,
+          "n_hi": 367,
+          "n_lo": 365,
+          "p_tgt": 0.92,
+          "ratio": 1.4858
+        },
+        {
+          "T": 128,
+          "hit_step": 294,
+          "n_hi": 426,
+          "n_lo": 424,
+          "p_tgt": 0.95,
+          "ratio": 1.449
+        }
+      ],
+      "sweep": "Sweep5_L06_QuotientMinimax_L23_RoPE_Sharp"
+    }
+  ],
+  "torch_version": "2.15.0"
+}

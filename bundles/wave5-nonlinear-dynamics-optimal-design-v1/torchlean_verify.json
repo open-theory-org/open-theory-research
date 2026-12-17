@@ -1,0 +1,74 @@
+{
+  "all_dyadic_parity_ok": true,
+  "all_structure_types_ok": true,
+  "checker": "/Users/matthieu/open-theory/.lake/packages/TorchLean/.lake/build/bin/verify",
+  "checks": [
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.457167719820518e-16,
+      "model": "LeanCompiled_ZooGLUNet_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.7763568394002505e-15,
+      "model": "ExactLeanGLUNet_AdamW_p5",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 8.881784197001252e-15,
+      "float64_max_abs_diff": 3.552713678800501e-15,
+      "model": "ExactLeanSoftmaxTransformer_Symmetric_p5",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 1.1102230246251565e-16,
+      "float64_max_abs_diff": 8.326672684688674e-17,
+      "model": "LeanCompiled_SmoothSiLUMLP_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "LeanCompiled_ResidualBlock_d16",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 2.7755575615628914e-17,
+      "model": "LeanCompiled_ReLUParityMLP_L8",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 0.0,
+      "model": "Constructive_ExactParityReLU_L8",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 9.71445146547012e-17,
+      "model": "RecurrentSSMStepCell_d8",
+      "structure_ok": true,
+      "types_ok": true
+    }
+  ],
+  "format": "torchlean.verification.v1",
+  "models_checked": 8,
+  "ok": true
+}

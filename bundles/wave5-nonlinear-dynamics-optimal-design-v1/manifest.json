@@ -1,0 +1,52 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "b19f4315c102958b3a47639b2f0ca331de5303c29a12c9aa4290a06fa7e8745a",
+  "counterexample_found": false,
+  "created_at": "2026-12-17T03:17:11Z",
+  "exp_id": "wave5-nonlinear-dynamics-optimal-design-v1",
+  "files_sha256": {
+    "experiment_script.py": "079eafc654bf030054120d7e9326c5bc5b281488d1a5d802df31fc581a496957",
+    "lean_compiled_models.json": "8c53eab6560b2cc8e88631d1971c38c28b4d0f6f4f308ab03ea9785467689a44",
+    "lean_generated/glu_p11.json": "f7947a9026464ab2cf033af8a7016a1befe4eb3fb548864ec83dbfe02837ab0a",
+    "lean_generated/glu_p11.py": "84e6c8d2b76f365bc623675f3ea120e2f3905eef275188d797976081a7f2ecc6",
+    "lean_generated/mlp_relu_l8.json": "3f2e858c4d39523f2292a3eb462eb7dfe8e9fa2ba67d165add69fd4cba55cc23",
+    "lean_generated/mlp_relu_l8.py": "fe88065e26a3f1546458625928855fb9655a81bddff8beabf0ceabfd96a97ab7",
+    "lean_generated/mlp_silu_p11.json": "0507967c5c709021fab1eed774b0688db849ab65e47cb45809c36d486a255cbb",
+    "lean_generated/mlp_silu_p11.py": "3ef89c2074696ad13e45e127c98b1ff909993a4691726ca7d8a66b416e4c4959",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "lean_generated/res_d16.json": "3ed27dd733d29d6b94635daf44ec9c14a2e1f78e482444034724630ce8a42953",
+    "lean_generated/res_d16.py": "57e0842452ba26f8be3e0d134bbd1ca5beef68e258e0ac5929e9b00b37bb345d",
+    "metrics.json": "0c3ca290acfb554f389f2d33a77e519f1190b2cc6a5a7e7ffdb333bee13e04e2",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "fc8a0c74ab2a279dfb9f4f95150d20dcfc9385422c78ffd54636fcb20e88ec05",
+    "torchlean_verify.json": "cb2f5e791c281e2829b5af9b75e45e48e7f1d67688b196acdec6b72a0bcd078c"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1009817763,
+      127094412,
+      83290425,
+      2029715920,
+      1512465844
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "1c086a5d1eb43bede69fd5e3569e4d758ddb50b8",
+    "script_exit_code": 0,
+    "seed": 1009817763,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUSymGD.gluGDSymmetricConvergenceFamily",
+  "target_id": "l01.wave5_glu_symmetric_gd_and_adamw_gpu",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cpu",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.16",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

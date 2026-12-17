@@ -1,0 +1,28 @@
+[wave5-gpu] smoke=False device=cpu (cpu) seeds=[1009817763, 127094412, 83290425, 2029715920, 1512465844] ot_commit=1c086a5d1eb43bede69fd5e3569e4d758ddb50b8
+[wave5-gpu] Verified 4 Lean-compiled PyTorch modules (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-glu] p= 5 m= 200: init_err=0.815 | GD_zero=1.00 (overshoot=0) | AdamW_zero=1.00 | eq_eta_speedup=68.2x
+[sweep1-glu] p= 7 m= 392: init_err=0.862 | GD_zero=1.00 (overshoot=0) | AdamW_zero=1.00 | eq_eta_speedup=77.0x
+[sweep1-glu] p=11 m= 968: init_err=0.911 | GD_zero=1.00 (overshoot=0) | AdamW_zero=1.00 | eq_eta_speedup=92.3x
+[sweep1-glu] p=13 m=1352: init_err=0.923 | GD_zero=1.00 (overshoot=0) | AdamW_zero=1.00 | eq_eta_speedup=100.0x
+[sweep1-grok] p= 7 n=32/49: T_mem=16 (test_err=0.7647058823529411) -> T_grok=None
+[sweep1-grok] p=11 n=79/121: T_mem=20 (test_err=0.8809523809523809) -> T_grok=660
+[sweep2-smt-trap] p=5: reg=1.3863 <= 1.5594 | pop_err=1.0000 | H_dim=48 lam_min=7.957e-08 psd_ok=True
+[sweep2-smt] p= 5: escaped=5/5 overshoots=0 | max_reg=0.0060 < rank1_min=1.6951 (log p=1.6094)
+[sweep2-smt] p= 7: escaped=5/5 overshoots=0 | max_reg=0.0040 < rank1_min=2.0456 (log p=1.9459)
+[sweep2-smt] p=11: escaped=5/5 overshoots=0 | max_reg=0.0054 < rank1_min=2.5474 (log p=2.3979)
+[sweep3-c2] p=5 L=24: unnorm_subcrit_CE=1.6094 > thresh=0.9657 | depth_scaled_ResNet_err=0.0000 (CE=0.0002)
+[sweep3-c2] p=7 L=24: unnorm_subcrit_CE=1.9459 > thresh=1.3899 | depth_scaled_ResNet_err=0.0000 (CE=0.0002)
+[sweep3-c2] p=11 L=24: unnorm_subcrit_CE=2.3979 > thresh=1.9619 | depth_scaled_ResNet_err=0.0000 (CE=0.0001)
+[sweep3-c2] p=13 L=24: unnorm_subcrit_CE=2.5649 > thresh=2.1703 | depth_scaled_ResNet_err=0.0000 (CE=0.0001)
+[sweep3-c1-c4] C1 parabola exact diff max=5.55e-17 | C4 all trapped=True
+[sweep4-l05] L= 4: constructive_ReLU_err=0.0000 | rank1_m=1_err=None (floor=0.00000)
+[sweep4-l05] L= 6: constructive_ReLU_err=0.0000 | rank1_m=1_err=None (floor=0.00000)
+[sweep4-l05] L= 8: constructive_ReLU_err=0.0000 | rank1_m=1_err=None (floor=0.00000)
+[sweep4-l05] L=10: constructive_ReLU_err=0.0000 | rank1_m=1_err=0.5068359375 (floor=0.00098)
+[sweep4-l05] L=12: constructive_ReLU_err=0.0000 | rank1_m=1_err=0.5 (floor=0.00049)
+[sweep5-l06] Quotient minimax max |emp - exact| = 0.0068
+[sweep5-l23-rope] T= 16 p=0.85: n_lo=243 hit=160 n_hi=245 ratio=1.531x
+[sweep5-l23-rope] T= 32 p=0.9: n_lo=307 hit=205 n_hi=309 ratio=1.507x
+[sweep5-l23-rope] T= 64 p=0.92: n_lo=365 hit=247 n_hi=367 ratio=1.486x
+[sweep5-l23-rope] T=128 p=0.95: n_lo=424 hit=294 n_hi=426 ratio=1.449x
+[wave5-gpu] COMPLETE in 33.83s | lean_compiled=4 roundtrip=8 ok=True
