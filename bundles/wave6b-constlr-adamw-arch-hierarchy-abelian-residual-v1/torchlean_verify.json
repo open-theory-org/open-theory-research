@@ -1,0 +1,42 @@
+{
+  "all_dyadic_parity_ok": true,
+  "all_structure_types_ok": true,
+  "checker": "/Users/matthieu/open-theory/.lake/packages/TorchLean/.lake/build/bin/verify",
+  "checks": [
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "lean_compiled_glu_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 4.163336342344337e-17,
+      "model": "trained_glu_4cycle_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 4.440892098500626e-16,
+      "model": "lean_compiled_res_d16",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.1102230246251565e-16,
+      "model": "lean_compiled_relu_parity_l8",
+      "structure_ok": true,
+      "types_ok": true
+    }
+  ],
+  "format": "torchlean.verification.v1",
+  "models_checked": 4,
+  "ok": true
+}

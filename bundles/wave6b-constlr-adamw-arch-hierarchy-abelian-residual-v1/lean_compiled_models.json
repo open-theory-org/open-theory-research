@@ -1,0 +1,65 @@
+{
+  "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+  "format": "opentheory.lean_codegen_provenance.v1",
+  "models": [
+    {
+      "batch_broadcast_max_abs_diff": 1.3877787807814457e-17,
+      "class_name": "LeanGatedFFN_p11",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "glu_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 22 44 11",
+      "lean_arch_ref_max_abs_diff": 5.551115123125783e-17,
+      "ok": true,
+      "py_sha256": "f115d1513b069f4ebd76d46b87661395fdb5c33c309320422dcd6611cc0b3dff",
+      "rel_py_path": "lean_generated/glu_p11.py",
+      "rel_receipt_path": "lean_generated/glu_p11.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 1.734723475976807e-18,
+      "class_name": "LeanReLUParity_L8",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_relu_l8",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 8 16 2 .relu",
+      "lean_arch_ref_max_abs_diff": 5.551115123125783e-17,
+      "ok": true,
+      "py_sha256": "d0774a36f892dac6f71e99b864b7c671d1f8a66bd507d6db85e32fc14e5262f3",
+      "rel_py_path": "lean_generated/mlp_relu_l8.py",
+      "rel_receipt_path": "lean_generated/mlp_relu_l8.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 0.0,
+      "class_name": "LeanResidualBlock_d16",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "res_d16",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.residualMlp 16 16",
+      "lean_arch_ref_max_abs_diff": 5.551115123125783e-17,
+      "ok": true,
+      "py_sha256": "693bd15bb53ff7babec73667f7a35063ab473ddda313448cd45b12a4e1ce407f",
+      "rel_py_path": "lean_generated/res_d16.py",
+      "rel_receipt_path": "lean_generated/res_d16.json"
+    }
+  ],
+  "models_compiled": 3,
+  "ok": true,
+  "open_theory_commit": "c6ac07db36a42d548cfb700e7a67a427bd87c786",
+  "optim_parity": {
+    "max_abs_diffs": {
+      "adam": 0.0,
+      "adamw": 0.0,
+      "momentum": 0.0,
+      "sgd": 0.0
+    },
+    "ok": true,
+    "tol": 1e-12
+  },
+  "ref_tol": 1e-12
+}

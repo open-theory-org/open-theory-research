@@ -1,0 +1,22 @@
+[wave6] device=cpu seeds=[1201986226, 676766005, 607515575, 1597865913, 684953647] ot_commit=c6ac07db36a42d548cfb700e7a67a427bd87c786
+[wave6] Verified 3 Lean-compiled models (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-4cycle] p=11: 5/5 anti-NTK (dW/W0>=295129938961079x) & 5/5 exact popZeroOneErr=0.0 on 15 unseen pairs
+[sweep1-4cycle] p=13: 5/5 anti-NTK (dW/W0>=322999184045177x) & 5/5 exact popZeroOneErr=0.0 on 21 unseen pairs
+[sweep1-4cycle] p=19: 5/5 anti-NTK (dW/W0>=396549903940051x) & 5/5 exact popZeroOneErr=0.0 on 44 unseen pairs
+[sweep2-2phase] p=11: 5/5 equal-scale dW/W0>=2.1x | plateau>=1..5 (0% unseen) -> T_grok=9 (100% unseen)
+[sweep2-2phase] p=13: 5/5 equal-scale dW/W0>=2.3x | plateau>=1..4 (0% unseen) -> T_grok=9 (100% unseen)
+[sweep2-2phase] p=19: 5/5 equal-scale dW/W0>=2.8x | plateau>=1..5 (0% unseen) -> T_grok=9 (100% unseen)
+[sweep3-adamw] p=11: 5/5 constant-lr AdamW(0.9,0.999,1e-8) popZeroOneErr=0.0 in <=7 steps
+[sweep3-adamw] p=13: 5/5 constant-lr AdamW(0.9,0.999,1e-8) popZeroOneErr=0.0 in <=5 steps
+[sweep3-adamw] p=19: 5/5 constant-lr AdamW(0.9,0.999,1e-8) popZeroOneErr=0.0 in <=7 steps
+[sweep4-hierarchy] p=11: 5/5 GLUNet=1.000, SMT+W_res=1.000, QuadMLP K_same<K_diff (self-square barrier)
+[sweep4-hierarchy] p=13: 5/5 GLUNet=1.000, SMT+W_res=1.000, QuadMLP K_same<K_diff (self-square barrier)
+[sweep4-hierarchy] p=19: 5/5 GLUNet=1.000, SMT+W_res=1.000, QuadMLP K_same<K_diff (self-square barrier)
+[sweep5a-abelian] G=Z5xZ5    (|G|=25): 5/5 exact popZeroOneErr=0.0 on 75 unseen pairs
+[sweep5a-abelian] G=Z3xZ3xZ3 (|G|=27): 5/5 exact popZeroOneErr=0.0 on 88 unseen pairs
+[sweep5a-abelian] G=Z11      (|G|=11): 5/5 exact popZeroOneErr=0.0 on 15 unseen pairs
+[sweep5b-res-sqrtL] L=3: 5/5 1/sqrt(L) residual gated net exact popZeroOneErr=0.0 on unseen pairs
+[sweep5b-res-sqrtL] L=5: 5/5 1/sqrt(L) residual gated net exact popZeroOneErr=0.0 on unseen pairs
+[sweep5b-res-sqrtL] L=8: 5/5 1/sqrt(L) residual gated net exact popZeroOneErr=0.0 on unseen pairs
+[sweep5c-l05-thr] L in {4,6,8}: exact 0.0 pointwise error for 2k-width ReLU realizing k-width THR o THR Parity
+[wave6] COMPLETE in 11.06s | lean_compiled=3 roundtrip=4 tl_ok=True findings_ok=True

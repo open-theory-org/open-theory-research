@@ -1,0 +1,50 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "057b172bfa593ee17ca39619fbb222fb8cda8054f43ff3c7eda6a4fbbd7a7d03",
+  "counterexample_found": false,
+  "created_at": "2026-12-17T12:46:58Z",
+  "exp_id": "wave6b-constlr-adamw-arch-hierarchy-abelian-residual-v1",
+  "files_sha256": {
+    "experiment_script.py": "cd3ff8d08358b50543aa629bcece2f6cc0399f51dd762dd38a946dc957d48771",
+    "lean_compiled_models.json": "f6cca1d17aebb3f004c1d0616a5b181a3ce66f79f6568ec7b63bd937f4859121",
+    "lean_generated/glu_p11.json": "ed087897b6a153b52041ed0673f7a419ff9a8b5c67e25098c8bf0b8f5efaa137",
+    "lean_generated/glu_p11.py": "f115d1513b069f4ebd76d46b87661395fdb5c33c309320422dcd6611cc0b3dff",
+    "lean_generated/mlp_relu_l8.json": "1154b3438776bbfc0070c1728ee1f77048aecc828f219967741d7c1fb4d471ec",
+    "lean_generated/mlp_relu_l8.py": "d0774a36f892dac6f71e99b864b7c671d1f8a66bd507d6db85e32fc14e5262f3",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "lean_generated/res_d16.json": "c03596383c25ab5f88a52ae0e986112724c35cf9fa4e258006e8c2c46e8c1f8f",
+    "lean_generated/res_d16.py": "693bd15bb53ff7babec73667f7a35063ab473ddda313448cd45b12a4e1ce407f",
+    "metrics.json": "72171806c09d691621a83ad76087e09eb5ffeb58c2da98a958070398257efd6c",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "8bbd9c312098cf756e318dc3947106034e12ea796e9f375202a48284423d9a18",
+    "torchlean_verify.json": "2c00c6ccd5412c0f46de7e92269891b03d2ecc55af4db4ad94f2ae5135f53f9b"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1201986226,
+      676766005,
+      607515575,
+      1597865913,
+      684953647
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "c6ac07db36a42d548cfb700e7a67a427bd87c786",
+    "script_exit_code": 0,
+    "seed": 1201986226,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUConstLR.gluConstLRAdamWRandomSubsetFamily",
+  "target_id": "l01.wave6b_constlr_adamw_arch_hierarchy_abelian_residual",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cpu",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.16",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}
