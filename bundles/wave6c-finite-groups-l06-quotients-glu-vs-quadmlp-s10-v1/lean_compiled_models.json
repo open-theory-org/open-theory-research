@@ -1,0 +1,50 @@
+{
+  "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+  "format": "opentheory.lean_codegen_provenance.v1",
+  "models": [
+    {
+      "batch_broadcast_max_abs_diff": 5.551115123125783e-17,
+      "class_name": "LeanGatedFFN_D7",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "glu_d7",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 28 56 14",
+      "lean_arch_ref_max_abs_diff": 3.469446951953614e-17,
+      "ok": true,
+      "py_sha256": "c3fcb03a66ec4d10bdb88b001f9f90ba83dc22e9932cb03daae31e9e2b5cd618",
+      "rel_py_path": "lean_generated/glu_d7.py",
+      "rel_receipt_path": "lean_generated/glu_d7.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 2.42861286636753e-17,
+      "class_name": "LeanRectGLU_S5Sign",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "glu_quot_s5",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 240 64 2",
+      "lean_arch_ref_max_abs_diff": 2.42861286636753e-17,
+      "ok": true,
+      "py_sha256": "3da6cc4b28488949878747230bf2f224b0dfcb6207b4166e1b21fccf04f28787",
+      "rel_py_path": "lean_generated/glu_quot_s5.py",
+      "rel_receipt_path": "lean_generated/glu_quot_s5.json"
+    }
+  ],
+  "models_compiled": 2,
+  "ok": true,
+  "open_theory_commit": "20fa5c8a01772032a5f43a6a0d74ee62fd4ee82c",
+  "optim_parity": {
+    "max_abs_diffs": {
+      "adam": 0.0,
+      "adamw": 0.0,
+      "momentum": 0.0,
+      "sgd": 0.0
+    },
+    "ok": true,
+    "tol": 1e-12
+  },
+  "ref_tol": 1e-12
+}

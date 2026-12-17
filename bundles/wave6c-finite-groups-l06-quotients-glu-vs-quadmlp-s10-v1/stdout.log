@@ -1,0 +1,7 @@
+[wave6c] device=cpu seeds=[1661957638, 336513140, 751081009, 2061154417, 395119437] ot_commit=20fa5c8a01772032a5f43a6a0d74ee62fd4ee82c
+[wave6c] Verified 2 Lean-compiled models (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-finite-groups] 20/20 draws (ZMod 16 even, XOR Z2^4, D7, D10) + D3xZ3 countermodel (alpha=1/3): ok=True viol=0
+[sweep2-l06-quotients] S5->Z2: 5/5 | G->*H: 10/10 | phiBad countermodel (485/4 vs 2983/32): exact=True, trained_misclass=5/5
+[sweep3-glu-vs-quadmlp-gd1] 12/12 finite-scale 1-step GD kernel separations across p in {13,19,29,65}: ok=True viol=0
+[sweep4-s10-ce-floor-pareto] 12/12 S10 CE >= log(p)-2^-60 + 3/3 exact Pareto ratios (p >= 10^6): ok=True
+[wave6c] COMPLETE in 12.49s | lean_compiled=2 roundtrip=3 tl_ok=True findings_ok=True

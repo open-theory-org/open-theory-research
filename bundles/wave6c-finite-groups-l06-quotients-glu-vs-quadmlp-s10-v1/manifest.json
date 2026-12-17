@@ -1,0 +1,48 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "495eca0c1737d755ca947b4eb5c355565010c139869f54173f7ef1339df869e2",
+  "counterexample_found": false,
+  "created_at": "2026-12-17T16:33:18Z",
+  "exp_id": "wave6c-finite-groups-l06-quotients-glu-vs-quadmlp-s10-v1",
+  "files_sha256": {
+    "experiment_script.py": "02854ef22efe19939758daa30e5099a56f94b33e1ad87b55aa08d5801fce0940",
+    "lean_compiled_models.json": "5797fae7f66494eb1e03ae371d874f4ffeaaa2c9ec513b4f1806ddbeb3cbd72c",
+    "lean_generated/glu_d7.json": "29c5e023f44593f71a911079179f2a886c37b492eba37abb97be27c5c011dcdf",
+    "lean_generated/glu_d7.py": "c3fcb03a66ec4d10bdb88b001f9f90ba83dc22e9932cb03daae31e9e2b5cd618",
+    "lean_generated/glu_quot_s5.json": "1f7cd4dab7a63f493f8d5789b0a87029eb93f1b93580b16cafec8fdef9bd6cbb",
+    "lean_generated/glu_quot_s5.py": "3da6cc4b28488949878747230bf2f224b0dfcb6207b4166e1b21fccf04f28787",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "metrics.json": "0263c104f77c53f2b03f6b7e1db48457e93d08ecf13a606d5cc415d5a6586998",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "b463d04d3be7c5462d1ba1caa5548c3c2a45c7fd5bc1b907b1369f22f85d5d1f",
+    "torchlean_verify.json": "fd12a42c300c350da8412c7f1b723d14dde7a234bff9bf63440ccc6533fb677e"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1661957638,
+      336513140,
+      751081009,
+      2061154417,
+      395119437
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "20fa5c8a01772032a5f43a6a0d74ee62fd4ee82c",
+    "script_exit_code": 0,
+    "seed": 1661957638,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Instances.AlgebraicGroups.FiniteGroup4Cycle.finiteGroupRandomSubsetFamily",
+  "target_id": "l01_l02_l06.wave6c_finite_groups_quotients_glu_vs_quadmlp_s10",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cpu",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.16",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}
