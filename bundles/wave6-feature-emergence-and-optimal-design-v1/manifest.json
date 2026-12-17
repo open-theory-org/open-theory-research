@@ -1,0 +1,50 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "5b6f8798a1f8ea047f0d32306422a99f5be7f85c0a18f8b95fc43ace34e7d1ca",
+  "counterexample_found": false,
+  "created_at": "2026-12-17T11:39:17Z",
+  "exp_id": "wave6-feature-emergence-and-optimal-design-v1",
+  "files_sha256": {
+    "experiment_script.py": "994f377c00043c64e31df37e3eb32d987d59632e5cedab2570ac729fb2314ca2",
+    "lean_compiled_models.json": "ac989fa81275dc010d1f08f174fd9399177144918f3385f65831d02d5322a887",
+    "lean_generated/glu_p11.json": "d8363094de972bb0b228a803b29f0aec99080f6f13163795c02a5a90f4212577",
+    "lean_generated/glu_p11.py": "b245d925ab1c3c973a23bd754539802e3ed6b1fa859a4068a9f542e1ff48028a",
+    "lean_generated/mlp_relu_l5.json": "dd65ec8061a599fad41693a1a1565f51ddd77ed70367b8d502ef027b0b315dce",
+    "lean_generated/mlp_relu_l5.py": "06316a633aefb11d508f86fbacf3afd782f49cf2d25efe4791f62611607d68f4",
+    "lean_generated/mlp_silu_p11.json": "46c99d940923a12597c9604ce2d590c405eb917d261e3e25da5b68311bfb35ec",
+    "lean_generated/mlp_silu_p11.py": "d8053204bd8d28dfb37cdfb0e3c08ac50fc83b1efe1bd3b3c6c309b483a58c19",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "metrics.json": "e837a01ea7770610692cce67700ce248dd3d09cb7a040f92d39fa2ec62f1aec7",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "1be24d77f5c0d617ea802422545aca62603da30a6678ef3dbe98ed0ea29f85f9",
+    "torchlean_verify.json": "739729850abdc153995516a0a9b182324c6baf221c52e706efd07bafb8e2ac45"
+  },
+  "provenance": {
+    "derived_seeds": [
+      1625661873,
+      1252193798,
+      1780258150,
+      668522103,
+      229967411
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "57c1855a8cde855a8ed26b6af32aeadddea1c1de",
+    "script_exit_code": 0,
+    "seed": 1625661873,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUEmerge.gluRandomSubsetEmergenceFamily",
+  "target_id": "l01.wave6_glu_end_to_end_feature_emergence",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cpu",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.16",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "compiler": "tools/export_pytorch.lean -> TorchLean Export.IRPyTorch.emit",
+  "format": "opentheory.lean_codegen_provenance.v1",
+  "models": [
+    {
+      "batch_broadcast_max_abs_diff": 6.288372600415926e-17,
+      "class_name": "LeanGatedFFN_Wave6_p11",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "glu_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.gluNet 22 64 11",
+      "lean_arch_ref_max_abs_diff": 6.938893903907228e-17,
+      "ok": true,
+      "py_sha256": "b245d925ab1c3c973a23bd754539802e3ed6b1fa859a4068a9f542e1ff48028a",
+      "rel_py_path": "lean_generated/glu_p11.py",
+      "rel_receipt_path": "lean_generated/glu_p11.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 5.551115123125783e-17,
+      "class_name": "LeanSiLUMLP_Wave6_p11",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 5,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_silu_p11",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 22 44 11 .silu",
+      "lean_arch_ref_max_abs_diff": 1.1102230246251565e-16,
+      "ok": true,
+      "py_sha256": "d8053204bd8d28dfb37cdfb0e3c08ac50fc83b1efe1bd3b3c6c309b483a58c19",
+      "rel_py_path": "lean_generated/mlp_silu_p11.py",
+      "rel_receipt_path": "lean_generated/mlp_silu_p11.json"
+    },
+    {
+      "batch_broadcast_max_abs_diff": 2.7755575615628914e-17,
+      "class_name": "LeanReLUParity_L5",
+      "frozen_linear_node_ids": [],
+      "ir_node_count": 4,
+      "ir_well_formed": true,
+      "ir_well_shaped": true,
+      "key": "mlp_relu_l5",
+      "lean_arch_name": "OpenTheory.Objects.Architecture.Zoo.actMlp 5 8 2 .relu",
+      "lean_arch_ref_max_abs_diff": 5.551115123125783e-17,
+      "ok": true,
+      "py_sha256": "06316a633aefb11d508f86fbacf3afd782f49cf2d25efe4791f62611607d68f4",
+      "rel_py_path": "lean_generated/mlp_relu_l5.py",
+      "rel_receipt_path": "lean_generated/mlp_relu_l5.json"
+    }
+  ],
+  "models_compiled": 3,
+  "ok": true,
+  "open_theory_commit": "57c1855a8cde855a8ed26b6af32aeadddea1c1de",
+  "optim_parity": {
+    "max_abs_diffs": {
+      "adam": 0.0,
+      "adamw": 0.0,
+      "momentum": 0.0,
+      "sgd": 0.0
+    },
+    "ok": true,
+    "tol": 1e-12
+  },
+  "ref_tol": 1e-12
+}

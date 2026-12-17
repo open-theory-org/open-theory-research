@@ -1,0 +1,17 @@
+[wave6] device=cpu seeds=[1625661873, 1252193798, 1780258150, 668522103, 229967411] ot_commit=57c1855a8cde855a8ed26b6af32aeadddea1c1de
+[wave6] Verified 3 Lean-compiled models (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-emerge] p= 7 m=2400 n=43/49: 5/5 exact pop_err=0.0000 | mean_wg_move=2.7e+15x | max_CE=7.85e-05
+[sweep1-emerge] p=11 m=4000 n=106/121: 5/5 exact pop_err=0.0000 | mean_wg_move=5.2e+16x | max_CE=6.99e-11
+[sweep1-emerge] p=13 m=5500 n=149/169: 5/5 exact pop_err=0.0000 | mean_wg_move=1.6e+17x | max_CE=4.23e-16
+[sweep2-twophase] p= 7 m=2400 n=43/49: 4/4 ok | plateau_unseen_err>=1.000 -> T_grok=[45, 43, 44, 43] (pop_err=0.0000)
+[sweep2-twophase] p=11 m=4500 n=106/121: 4/4 ok | plateau_unseen_err>=1.000 -> T_grok=[44, 44, 43, 43] (pop_err=0.0000)
+[sweep2-twophase] p=13 m=8500 n=149/169: 4/4 ok | plateau_unseen_err>=1.000 -> T_grok=[44, 44, 44, 44] (pop_err=0.0000)
+[sweep2-adamw-probe] p= 7 const-LR AdamW: T_mem=1 (unseen_err=0.9) -> T_grok=None (wg_move=3.87x)
+[sweep2-adamw-probe] p=11 const-LR AdamW: T_mem=1 (unseen_err=0.9166666666666666) -> T_grok=66 (wg_move=5.18x)
+[sweep3-optdesign] p= 7 n=42/49 gen_level=0.0179: 4/4 S1-S5 excluded & S8 wins (s8_CE<=1.93e-06)
+[sweep3-optdesign] p=11 n=103/121 gen_level=0.0186: 4/4 S1-S5 excluded & S8 wins (s8_CE<=1.55e-05)
+[sweep3-optdesign] p=13 n=144/169 gen_level=0.0185: 4/4 S1-S5 excluded & S8 wins (s8_CE<=4.22e-14)
+[sweep4-smt] p=5 full-table 9-mat RoPE SMT: 3/3 exact pop_err=0 & CE<=0.0200
+[sweep4-smt] p=7 full-table 9-mat RoPE SMT: 3/3 exact pop_err=0 & CE<=0.0102
+[sweep4-l05] L=2..6 nonneg-W2 m=L-1 lower bound & exact THR->2k ReLU reduction: 5/5 ok | max_thr_diff=3.22e-12
+[wave6] COMPLETE in 8.69s | lean_compiled=3 roundtrip=6 tl_ok=True findings_ok=True

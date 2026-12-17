@@ -1,0 +1,58 @@
+{
+  "all_dyadic_parity_ok": true,
+  "all_structure_types_ok": true,
+  "checker": "/Users/matthieu/open-theory/.lake/packages/TorchLean/.lake/build/bin/verify",
+  "checks": [
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "LeanCompiled_ZooGLUNet_Wave6_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.7763568394002505e-14,
+      "model": "Emerged_2Step_GLUNet_p7_m256",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 7.888609052210118e-31,
+      "model": "TwoPhaseGrokked_EqualScale_GLUNet_p7_m256",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 1.1102230246251565e-16,
+      "float64_max_abs_diff": 2.220446049250313e-16,
+      "model": "LeanCompiled_SiLUMLP_Wave6_p11",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 1.6696713456276768e-17,
+      "model": "LeanCompiled_ReLUParity_L5",
+      "structure_ok": true,
+      "types_ok": true
+    },
+    {
+      "dyadic_bitwise_compare_ok": true,
+      "dyadic_max_abs_diff": 0.0,
+      "float64_max_abs_diff": 7.105427357601002e-15,
+      "model": "THR_to_2k_ReLU_Parity_L5",
+      "structure_ok": true,
+      "types_ok": true
+    }
+  ],
+  "format": "torchlean.verification.v1",
+  "models_checked": 6,
+  "ok": true
+}
