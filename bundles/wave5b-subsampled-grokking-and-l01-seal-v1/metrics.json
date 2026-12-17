@@ -1,0 +1,669 @@
+{
+  "all_lean_codegen_ok": true,
+  "all_torchlean_parity_ok": true,
+  "derived_seeds": [
+    849653656,
+    158912029,
+    565509157,
+    1394877679,
+    1499647941
+  ],
+  "device": "cpu",
+  "elapsed_seconds": 20.28,
+  "findings": [
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Generalization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "gauge_max_diff": 0.0,
+            "luck_trials": 40,
+            "single_unseen_luck_rate": 0.15
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "T_grok": 770,
+            "T_mem": 17,
+            "n_test": 42,
+            "n_train": 79,
+            "p": 11,
+            "test_err_at_T_mem": 0.9048,
+            "two_phase_ok": true
+          },
+          {
+            "T_grok": 470,
+            "T_mem": 19,
+            "n_test": 59,
+            "n_train": 110,
+            "p": 13,
+            "test_err_at_T_mem": 0.9661,
+            "two_phase_ok": true
+          },
+          {
+            "T_grok": 570,
+            "T_mem": 7,
+            "n_test": 11,
+            "n_train": 38,
+            "p": 7,
+            "test_err_at_T_mem": 0.9091,
+            "two_phase_ok": true
+          }
+        ],
+        "n_region_draws": 18,
+        "n_seeds": 18,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUSubsampled.gluSubsampleGDBarrierFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 18,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "GLUSubsampledFeatureGrokking (b7744a4): (V_4)^m gauge exact (0.00e+00); 15/15 wide/NTK runs memorize S with unseen error near chance; single-unseen luck=0.150; 3/3 subsampled weight-decay runs exhibit two-phase grokking T_mem < T_grok to 0.0 unseen error.",
+      "metrics": {
+        "gauge_diff": 0.0,
+        "grok_rows": [
+          {
+            "T_grok": 770,
+            "T_mem": 17,
+            "n_test": 42,
+            "n_train": 79,
+            "p": 11,
+            "test_err_at_T_mem": 0.9048,
+            "two_phase_ok": true
+          },
+          {
+            "T_grok": 470,
+            "T_mem": 19,
+            "n_test": 59,
+            "n_train": 110,
+            "p": 13,
+            "test_err_at_T_mem": 0.9661,
+            "two_phase_ok": true
+          },
+          {
+            "T_grok": 570,
+            "T_mem": 7,
+            "n_test": 11,
+            "n_train": 38,
+            "p": 7,
+            "test_err_at_T_mem": 0.9091,
+            "two_phase_ok": true
+          }
+        ],
+        "ntk_rows": [
+          {
+            "m": 200,
+            "n_train": 16,
+            "p": 5,
+            "pop_err": 0.28,
+            "seed": 849653656,
+            "test_err": 0.7778,
+            "train_err": 0.0
+          },
+          {
+            "m": 200,
+            "n_train": 16,
+            "p": 5,
+            "pop_err": 0.24,
+            "seed": 158912029,
+            "test_err": 0.6667,
+            "train_err": 0.0
+          },
+          {
+            "m": 200,
+            "n_train": 16,
+            "p": 5,
+            "pop_err": 0.32,
+            "seed": 565509157,
+            "test_err": 0.8889,
+            "train_err": 0.0
+          },
+          {
+            "m": 200,
+            "n_train": 16,
+            "p": 5,
+            "pop_err": 0.28,
+            "seed": 1394877679,
+            "test_err": 0.7778,
+            "train_err": 0.0
+          },
+          {
+            "m": 200,
+            "n_train": 16,
+            "p": 5,
+            "pop_err": 0.28,
+            "seed": 1499647941,
+            "test_err": 0.7778,
+            "train_err": 0.0
+          },
+          {
+            "m": 392,
+            "n_train": 32,
+            "p": 7,
+            "pop_err": 0.3265,
+            "seed": 849653656,
+            "test_err": 0.9412,
+            "train_err": 0.0
+          },
+          {
+            "m": 392,
+            "n_train": 32,
+            "p": 7,
+            "pop_err": 0.3469,
+            "seed": 158912029,
+            "test_err": 1.0,
+            "train_err": 0.0
+          },
+          {
+            "m": 392,
+            "n_train": 32,
+            "p": 7,
+            "pop_err": 0.3265,
+            "seed": 565509157,
+            "test_err": 0.9412,
+            "train_err": 0.0
+          },
+          {
+            "m": 392,
+            "n_train": 32,
+            "p": 7,
+            "pop_err": 0.3061,
+            "seed": 1394877679,
+            "test_err": 0.8824,
+            "train_err": 0.0
+          },
+          {
+            "m": 392,
+            "n_train": 32,
+            "p": 7,
+            "pop_err": 0.2857,
+            "seed": 1499647941,
+            "test_err": 0.8235,
+            "train_err": 0.0
+          },
+          {
+            "m": 968,
+            "n_train": 79,
+            "p": 11,
+            "pop_err": 0.3223,
+            "seed": 849653656,
+            "test_err": 0.9286,
+            "train_err": 0.0
+          },
+          {
+            "m": 968,
+            "n_train": 79,
+            "p": 11,
+            "pop_err": 0.2975,
+            "seed": 158912029,
+            "test_err": 0.8571,
+            "train_err": 0.0
+          },
+          {
+            "m": 968,
+            "n_train": 79,
+            "p": 11,
+            "pop_err": 0.3306,
+            "seed": 565509157,
+            "test_err": 0.9524,
+            "train_err": 0.0
+          },
+          {
+            "m": 968,
+            "n_train": 79,
+            "p": 11,
+            "pop_err": 0.281,
+            "seed": 1394877679,
+            "test_err": 0.8095,
+            "train_err": 0.0
+          },
+          {
+            "m": 968,
+            "n_train": 79,
+            "p": 11,
+            "pop_err": 0.3058,
+            "seed": 1499647941,
+            "test_err": 0.881,
+            "train_err": 0.0
+          }
+        ],
+        "single_unseen_luck_rate": 0.15
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.1",
+      "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUSubsampled.gluSubsampleGDBarrierFamily",
+      "supersedes_target_ids": [
+        "nl_dyn.l01.adamw_superthreshold_generalization_or_countermodel"
+      ],
+      "target_id": "l01.wave5b_glu_subsampled_grokking_and_ntk_barrier",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    },
+    {
+      "bound_direction": "upper",
+      "bound_satisfied": true,
+      "claim_kind": "quantitative_bound",
+      "empirical_lhs": 1.0,
+      "family": "Generalization",
+      "family_sampling": {
+        "boundary_probes": [
+          {
+            "L": 24,
+            "ce_thresh": 0.96566,
+            "depth_scaled_res_ce": 0.00023,
+            "depth_scaled_res_err": 0.0,
+            "p": 5,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 1.60944
+          },
+          {
+            "L": 24,
+            "ce_thresh": 0.96566,
+            "depth_scaled_res_ce": 0.00027,
+            "depth_scaled_res_err": 0.0,
+            "p": 5,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 1.60944
+          },
+          {
+            "L": 24,
+            "ce_thresh": 0.96566,
+            "depth_scaled_res_ce": 0.00019,
+            "depth_scaled_res_err": 0.0,
+            "p": 5,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 1.60944
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.38994,
+            "depth_scaled_res_ce": 0.00029,
+            "depth_scaled_res_err": 0.0,
+            "p": 7,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 1.94591
+          }
+        ],
+        "extrapolation_probes": [
+          {
+            "L": 24,
+            "ce_thresh": 1.38994,
+            "depth_scaled_res_ce": 0.00022,
+            "depth_scaled_res_err": 0.0,
+            "p": 7,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.38994,
+            "depth_scaled_res_ce": 0.0003,
+            "depth_scaled_res_err": 0.0,
+            "p": 7,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.96191,
+            "depth_scaled_res_ce": 6e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 11,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 2.3979
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.96191,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 11,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 2.3979
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.96191,
+            "depth_scaled_res_ce": 0.0001,
+            "depth_scaled_res_err": 0.0,
+            "p": 11,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 2.3979
+          },
+          {
+            "L": 24,
+            "ce_thresh": 2.17034,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 13,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 2.56495
+          },
+          {
+            "L": 24,
+            "ce_thresh": 2.17034,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 13,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 2.56495
+          },
+          {
+            "L": 24,
+            "ce_thresh": 2.17034,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 13,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 2.56495
+          }
+        ],
+        "n_region_draws": 12,
+        "n_seeds": 12,
+        "protocol": "opentheory.family_sampling.v1",
+        "seed_derivation": "sha256(spec_ref)",
+        "spec_ref": "OpenTheory.Theorems.Instances.ModArith.Task1LargeDepthResidualRepair.task1DepthScaledResidualAdamWFamily",
+        "tightness_distribution": {
+          "bound_direction": "upper",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n_draws": 12,
+          "p95": 1.0,
+          "violations": 0,
+          "worst_case": 1.0
+        },
+        "violations": 0
+      },
+      "hint": "Task1LargeDepthNoGo (18dcac4) + Task1LargeDepthResidualRepair (3e450c1): 12/12 draws across p in {5,7,11,13} at L=24 confirm unnormalized 2mB<1 stays stuck > (1-2/p)log p while DepthScaledResidualMLP hits 0.0000 error under canonical AdamW; bit-exact TorchLean verified.",
+      "metrics": {
+        "depth_rows": [
+          {
+            "L": 24,
+            "ce_thresh": 0.96566,
+            "depth_scaled_res_ce": 0.00023,
+            "depth_scaled_res_err": 0.0,
+            "p": 5,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 1.60944
+          },
+          {
+            "L": 24,
+            "ce_thresh": 0.96566,
+            "depth_scaled_res_ce": 0.00027,
+            "depth_scaled_res_err": 0.0,
+            "p": 5,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 1.60944
+          },
+          {
+            "L": 24,
+            "ce_thresh": 0.96566,
+            "depth_scaled_res_ce": 0.00019,
+            "depth_scaled_res_err": 0.0,
+            "p": 5,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 1.60944
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.38994,
+            "depth_scaled_res_ce": 0.00029,
+            "depth_scaled_res_err": 0.0,
+            "p": 7,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.38994,
+            "depth_scaled_res_ce": 0.00022,
+            "depth_scaled_res_err": 0.0,
+            "p": 7,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.38994,
+            "depth_scaled_res_ce": 0.0003,
+            "depth_scaled_res_err": 0.0,
+            "p": 7,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 1.94591
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.96191,
+            "depth_scaled_res_ce": 6e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 11,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 2.3979
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.96191,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 11,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 2.3979
+          },
+          {
+            "L": 24,
+            "ce_thresh": 1.96191,
+            "depth_scaled_res_ce": 0.0001,
+            "depth_scaled_res_err": 0.0,
+            "p": 11,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 2.3979
+          },
+          {
+            "L": 24,
+            "ce_thresh": 2.17034,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 13,
+            "seed": 849653656,
+            "subcritical_unnorm_ce": 2.56495
+          },
+          {
+            "L": 24,
+            "ce_thresh": 2.17034,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 13,
+            "seed": 158912029,
+            "subcritical_unnorm_ce": 2.56495
+          },
+          {
+            "L": 24,
+            "ce_thresh": 2.17034,
+            "depth_scaled_res_ce": 7e-05,
+            "depth_scaled_res_err": 0.0,
+            "p": 13,
+            "seed": 565509157,
+            "subcritical_unnorm_ce": 2.56495
+          }
+        ]
+      },
+      "proved_rhs": 1.0,
+      "rung": "L0.1",
+      "spec_ref": "OpenTheory.Theorems.Instances.ModArith.Task1LargeDepthResidualRepair.task1DepthScaledResidualAdamWFamily",
+      "supersedes_target_ids": [
+        "nl_dyn.l01.deep_silu_adamw_grokking_dichotomy"
+      ],
+      "target_id": "l01.wave5b_task1_large_depth_nogo_and_residual_repair",
+      "task_learned": true,
+      "tightness_ratio": 1.0
+    }
+  ],
+  "num_lean_compiled_models": 3,
+  "num_sweeps": 2,
+  "num_torchlean_roundtrip_models": 4,
+  "schema": "opentheory.wave5b_subsampled_grokking_and_l01_seal.v1",
+  "sweeps": [
+    {
+      "elapsed_s": 0.73,
+      "grok_rows": [
+        {
+          "T_grok": 770,
+          "T_mem": 17,
+          "n_test": 42,
+          "n_train": 79,
+          "p": 11,
+          "test_err_at_T_mem": 0.9048,
+          "two_phase_ok": true
+        },
+        {
+          "T_grok": 470,
+          "T_mem": 19,
+          "n_test": 59,
+          "n_train": 110,
+          "p": 13,
+          "test_err_at_T_mem": 0.9661,
+          "two_phase_ok": true
+        },
+        {
+          "T_grok": 570,
+          "T_mem": 7,
+          "n_test": 11,
+          "n_train": 38,
+          "p": 7,
+          "test_err_at_T_mem": 0.9091,
+          "two_phase_ok": true
+        }
+      ],
+      "sweep": "Sweep1_Subsampled_GLUNet_Grokking"
+    },
+    {
+      "elapsed_s": 15.46,
+      "rows": [
+        {
+          "L": 24,
+          "ce_thresh": 0.96566,
+          "depth_scaled_res_ce": 0.00023,
+          "depth_scaled_res_err": 0.0,
+          "p": 5,
+          "seed": 849653656,
+          "subcritical_unnorm_ce": 1.60944
+        },
+        {
+          "L": 24,
+          "ce_thresh": 0.96566,
+          "depth_scaled_res_ce": 0.00027,
+          "depth_scaled_res_err": 0.0,
+          "p": 5,
+          "seed": 158912029,
+          "subcritical_unnorm_ce": 1.60944
+        },
+        {
+          "L": 24,
+          "ce_thresh": 0.96566,
+          "depth_scaled_res_ce": 0.00019,
+          "depth_scaled_res_err": 0.0,
+          "p": 5,
+          "seed": 565509157,
+          "subcritical_unnorm_ce": 1.60944
+        },
+        {
+          "L": 24,
+          "ce_thresh": 1.38994,
+          "depth_scaled_res_ce": 0.00029,
+          "depth_scaled_res_err": 0.0,
+          "p": 7,
+          "seed": 849653656,
+          "subcritical_unnorm_ce": 1.94591
+        },
+        {
+          "L": 24,
+          "ce_thresh": 1.38994,
+          "depth_scaled_res_ce": 0.00022,
+          "depth_scaled_res_err": 0.0,
+          "p": 7,
+          "seed": 158912029,
+          "subcritical_unnorm_ce": 1.94591
+        },
+        {
+          "L": 24,
+          "ce_thresh": 1.38994,
+          "depth_scaled_res_ce": 0.0003,
+          "depth_scaled_res_err": 0.0,
+          "p": 7,
+          "seed": 565509157,
+          "subcritical_unnorm_ce": 1.94591
+        },
+        {
+          "L": 24,
+          "ce_thresh": 1.96191,
+          "depth_scaled_res_ce": 6e-05,
+          "depth_scaled_res_err": 0.0,
+          "p": 11,
+          "seed": 849653656,
+          "subcritical_unnorm_ce": 2.3979
+        },
+        {
+          "L": 24,
+          "ce_thresh": 1.96191,
+          "depth_scaled_res_ce": 7e-05,
+          "depth_scaled_res_err": 0.0,
+          "p": 11,
+          "seed": 158912029,
+          "subcritical_unnorm_ce": 2.3979
+        },
+        {
+          "L": 24,
+          "ce_thresh": 1.96191,
+          "depth_scaled_res_ce": 0.0001,
+          "depth_scaled_res_err": 0.0,
+          "p": 11,
+          "seed": 565509157,
+          "subcritical_unnorm_ce": 2.3979
+        },
+        {
+          "L": 24,
+          "ce_thresh": 2.17034,
+          "depth_scaled_res_ce": 7e-05,
+          "depth_scaled_res_err": 0.0,
+          "p": 13,
+          "seed": 849653656,
+          "subcritical_unnorm_ce": 2.56495
+        },
+        {
+          "L": 24,
+          "ce_thresh": 2.17034,
+          "depth_scaled_res_ce": 7e-05,
+          "depth_scaled_res_err": 0.0,
+          "p": 13,
+          "seed": 158912029,
+          "subcritical_unnorm_ce": 2.56495
+        },
+        {
+          "L": 24,
+          "ce_thresh": 2.17034,
+          "depth_scaled_res_ce": 7e-05,
+          "depth_scaled_res_err": 0.0,
+          "p": 13,
+          "seed": 565509157,
+          "subcritical_unnorm_ce": 2.56495
+        }
+      ],
+      "sweep": "Sweep2_LargeDepth_NoGo_And_ResidualRepair"
+    }
+  ],
+  "torch_version": "2.15.0"
+}

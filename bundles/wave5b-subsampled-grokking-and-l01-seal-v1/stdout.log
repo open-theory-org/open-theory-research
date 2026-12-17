@@ -1,0 +1,15 @@
+[wave5b] device=cpu seeds=[849653656, 158912029, 565509157, 1394877679, 1499647941] ot_commit=6be252df385ade1c69670ab611313cbbe7972411
+[wave5b] Verified 3 Lean-compiled models (optim_parity={'sgd': 0.0, 'momentum': 0.0, 'adam': 0.0, 'adamw': 0.0})
+[sweep1-gauge] (V_4)^m max logit diff = 0.00e+00
+[sweep1-ntk] p= 5 m= 200 n=16/25: 5/5 train_err=0.0000 | mean_unseen_test_err=0.7778 (chance=0.8000)
+[sweep1-ntk] p= 7 m= 392 n=32/49: 5/5 train_err=0.0000 | mean_unseen_test_err=0.9177 (chance=0.8571)
+[sweep1-ntk] p=11 m= 968 n=79/121: 5/5 train_err=0.0000 | mean_unseen_test_err=0.8857 (chance=0.9091)
+[sweep1-luck] p=5 n=24/25 single-unseen luck rate = 6/40 = 0.150 (theory ~ 1/p = 0.200)
+[sweep1-grok] p=11 n=79/121: T_mem=17 (unseen_err=0.9048) -> T_grok=770 (unseen_err=0.0000) ok=True
+[sweep1-grok] p=13 n=110/169: T_mem=19 (unseen_err=0.9661) -> T_grok=470 (unseen_err=0.0000) ok=True
+[sweep1-grok] p= 7 n=38/49: T_mem=7 (unseen_err=0.9091) -> T_grok=570 (unseen_err=0.0000) ok=True
+[sweep2-depth] p= 5 L=24: 3/3 subcrit_CE>0.966 | 3/3 DepthScaledResNet err=0.0000
+[sweep2-depth] p= 7 L=24: 3/3 subcrit_CE>1.390 | 3/3 DepthScaledResNet err=0.0000
+[sweep2-depth] p=11 L=24: 3/3 subcrit_CE>1.962 | 3/3 DepthScaledResNet err=0.0000
+[sweep2-depth] p=13 L=24: 3/3 subcrit_CE>2.170 | 3/3 DepthScaledResNet err=0.0000
+[wave5b] COMPLETE in 20.28s | lean_compiled=3 roundtrip=4 ok=True

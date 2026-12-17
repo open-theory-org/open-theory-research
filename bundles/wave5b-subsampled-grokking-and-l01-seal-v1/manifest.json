@@ -1,0 +1,50 @@
+{
+  "assurance_level": "specified",
+  "bundle_sha256": "8b813021e88707ae44a218effe5947230a86c6cfdcbce46ab5b193ba16866a29",
+  "counterexample_found": false,
+  "created_at": "2026-12-17T04:34:40Z",
+  "exp_id": "wave5b-subsampled-grokking-and-l01-seal-v1",
+  "files_sha256": {
+    "experiment_script.py": "8a023c8176f2448037cb29df553b24e9c796b870354f4805c052825f2c95ecb8",
+    "lean_compiled_models.json": "4e11d06b7813e8fd5470ca3802fb505a51a2f65f73e80ec7f4a62981103fa161",
+    "lean_generated/glu_p11.json": "207de330f9750b7c35e5f14b5f3be7b7a1f90813785df6e2529262b15ab0d932",
+    "lean_generated/glu_p11.py": "84e6c8d2b76f365bc623675f3ea120e2f3905eef275188d797976081a7f2ecc6",
+    "lean_generated/mlp_silu_p11.json": "2e4ab6bc76770544fac01184f9679a9097d17142c78d1ec419ccd5ce623a386f",
+    "lean_generated/mlp_silu_p11.py": "3ef89c2074696ad13e45e127c98b1ff909993a4691726ca7d8a66b416e4c4959",
+    "lean_generated/optim_parity.json": "89c9821d251513060c5108b89e9fa7ada5b0c37f233ea896c043ffb4911830d4",
+    "lean_generated/res_d16.json": "b8fc7252c8d405225dcf08252a77ecea152ce3afc3cb2579642ffa863353e940",
+    "lean_generated/res_d16.py": "57e0842452ba26f8be3e0d134bbd1ca5beef68e258e0ac5929e9b00b37bb345d",
+    "metrics.json": "3247732479b68f5c2c1609668596a7e8d0b289a58eb9d041ae5444207cfae722",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "dca41584ae14e588bd2ac4a4ea16832d2bd1b7e9635447ef67f6cd86ec294172",
+    "torchlean_verify.json": "8fce85fed6bb034c22dd44649157d7d0bdeb9ca106a023859af27bcca6d04e0e"
+  },
+  "provenance": {
+    "derived_seeds": [
+      849653656,
+      158912029,
+      565509157,
+      1394877679,
+      1499647941
+    ],
+    "disallowed_pickle_files": [],
+    "drand_round": null,
+    "extra_args": [],
+    "open_theory_commit": "6be252df385ade1c69670ab611313cbbe7972411",
+    "script_exit_code": 0,
+    "seed": 849653656,
+    "seed_derivation": "sha256(spec_ref)",
+    "torchlean_commit": "1c08e752b722e3fd331bb487253ec5880ca0703c"
+  },
+  "schema": "opentheory.experiment_bundle.v1",
+  "spec_ref": "OpenTheory.Theorems.Instances.ModArith.GLUSubsampled.gluSubsampleGDBarrierFamily",
+  "target_id": "l01.wave5b_glu_subsampled_grokking_and_ntk_barrier",
+  "trust_boundaries": {
+    "deterministic_mode": true,
+    "device": "cpu",
+    "lean_kernel_certificate_checked": false,
+    "python_runtime": "3.12.16",
+    "pytorch_autograd_outside_kernel": true,
+    "torchlean_ir_parity_checked": true
+  }
+}
